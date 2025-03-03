@@ -1,0 +1,13 @@
+<div class="card tour-card col-md-3 car-card">
+    <img src="{{ url_for('static', filename='uploads/' + (car.image or 'default_car.jpg')) }}" class="img-fluid w-100 h-100" style="object-fit: cover;" alt="{{ car.name }}">
+    <div class="card-body">
+        <div class="card-title">{{ car.name }}</div>
+       
+        <p class="card-text">
+            <span class="me-2"><i class="fa fa-users"></i> {{ car.capacity }} Pax</span>
+           
+            {% if car.luggage_space %}<span class="me-2"><i class="fa fa-suitcase"></i> {{ car.luggage_space }}</span>{% endif %}
+        </p>
+        <a href="{{ url_for('main.request_quote') }}" class="btn primary_btn">Request a Quote</a>
+    </div>
+</div>

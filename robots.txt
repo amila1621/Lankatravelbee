@@ -1,0 +1,13 @@
+User-agent: *
+Disallow: /admin/
+
+
+
+# Allow all other pages
+Allow: /
+
+
+Disallow: /*.cgi$
+
+# Sitemap link
+Sitemap: https://lankatravelbee.com/sitemap.xml

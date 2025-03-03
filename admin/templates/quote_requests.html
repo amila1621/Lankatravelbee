@@ -1,0 +1,27 @@
+{% extends "admin_base.html" %}
+
+{% block content %}
+<h1>Quote Requests</h1>
+<table class="table">
+    <thead>
+        <tr>
+            <th>Name</th>
+            <th>Email</th>
+            <th>From</th>
+            <th>To</th>
+            <th>Created At</th>
+        </tr>
+    </thead>
+    <tbody>
+        {% for request in requests %}
+        <tr>
+            <td>{{ request.customer_name }}</td>
+            <td>{{ request.customer_email }}</td>
+            <td>{{ request.start_date }}</td>
+            <td>{{ request.end_date }}</td>
+            <td>{{ request.created_at }}</td>
+        </tr>
+        {% endfor %}
+    </tbody>
+</table>
+{% endblock %}

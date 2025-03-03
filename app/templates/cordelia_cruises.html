@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block title %}Cordelia Cruises - Lankagetaways{% endblock %}
+{% block inner_hero_background %}/static/images/Cordelia.avif{% endblock %}
+{% block inner_hero_title %}Cordelia Cruises Experience{% endblock %}
+{% block inner_hero_subtitle %}Embark on an unforgettable journey with Cordelia Cruises, offered exclusively through Lanka Getaways. Our partnership brings you the best of luxury cruising combined with our exceptional service.{% endblock %}
+
+
+{% block content %}
+
+
+<section class="cruise-info py-5">
+    <div class="container">
+       
+       
+        
+        <div class="row">
+            {% for tour in popular_tours if tour.type == TourType.SPECIAL_TOUR %}
+            <div class="col-md-3 mb-4">
+                {% include 'partials/tour_card.html' %}
+            </div>
+            {% endfor %}
+        </div>
+        
+        <a href="{{ url_for('main.request_quote') }}" class="btn btn-primary mt-3">Book Your Cruise Now</a>
+    </div>
+</section>
+{% endblock %}

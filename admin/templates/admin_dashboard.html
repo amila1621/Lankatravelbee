@@ -1,0 +1,71 @@
+{% extends "admin_base.html" %} {% block content %}
+<h1 class="mb-4">Admin Dashboard</h1>
+
+<div class="row">
+  <div class="col-md-3 mb-4">
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title">Cars</h5>
+        <p class="card-text">Manage your car inventory</p>
+        <a
+          href="{{ url_for('admin_blueprint.manage_cars') }}"
+          class="btn btn-primary"
+          >Manage Cars</a
+        >
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3 mb-4">
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title">Tours</h5>
+        <p class="card-text">Manage your tour packages</p>
+        <a
+          href="{{ url_for('admin_blueprint.manage_tours') }}"
+          class="btn btn-primary"
+          >Manage Tours</a
+        >
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3 mb-4">
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title">Tour Categories</h5>
+        <p class="card-text">Manage tour categories</p>
+        <a
+          href="{{ url_for('admin_blueprint.manage_tour_categories') }}"
+          class="btn btn-primary"
+          >Manage Tour Categories</a
+        >
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3 mb-4">
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title">Bookings</h5>
+        <p class="card-text">View and manage bookings</p>
+        <a
+          href="{{ url_for('admin_blueprint.manage_bookings') }}"
+          class="btn btn-primary"
+          >Manage Bookings</a
+        >
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3 mb-4">
+    <div class="card">
+      <div class="card-body">
+        <h5 class="card-title">Blog Posts</h5>
+        <p class="card-text">Manage your blog content</p>
+        <a
+          href="{{ url_for('admin_blueprint.manage_blogs') }}"
+          class="btn btn-primary"
+          >Manage Blogs</a
+        >
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

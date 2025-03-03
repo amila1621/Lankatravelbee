@@ -1,0 +1,14 @@
+<div class="card m-0 tour-card">
+    <div class="card_image">
+    <img src="{{ url_for('static', filename='uploads/' + (car.image or 'default_car.jpg')) }}" class="img-fluid w-100 h-100" style="object-fit: cover;" alt="{{ car.name }}">
+    </div>
+    <div class="card-body">
+        <div class="card-title">{{ car.name }}</div>
+        <p class="card-text">{{ car.description }}</p>
+        <ul class="list-unstyled">
+            <li><i class="fas fa-users"></i> Capacity: {{ car.capacity }}</li>
+            <li><i class="fas fa-dollar-sign"></i> Price per Day Start form: ${{ car.price_per_day }}</li>
+        </ul>
+        <a href="{{ url_for('main.request_quote' , car_id=car.id) }}" class="btn primary_btn rounded-pill">Request a Quote</a>
+    </div>
+</div>

@@ -1,0 +1,124 @@
+{% extends "base.html" %}
+{% block title %}Lanka Travel Bee - Your Trusted Sri Lankan Travel Partner{% endblock %}
+{% block description %}Discover the wonders of Sri Lanka with Lanka Travel Bee. Immerse yourself in authentic experiences, enjoy personalized travel services, and embark on unforgettable adventures across our beautiful island paradise.{% endblock %}
+{% block inner_hero_background %}/static/images/about-us.avif{% endblock %}
+{% block inner_hero_title %}Our Story{% endblock %}
+{% block inner_hero_subtitle %}{% endblock %}
+{% block content %}
+
+<section class="about-us py-5">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-md-6">
+                <h2 class="mb-4">Welcome to Lanka Travel Bee</h2>
+                <p>Lanka Travel Bee emerged from a deep-rooted passion for showcasing the unparalleled beauty and rich cultural tapestry of Sri Lanka. Our mission is to create extraordinary journeys that leave lasting impressions on travelers from across the globe.</p>
+                <p>At Lanka Travel Bee, we believe that travel is more than just visiting new places—it's about discovering experiences that resonate with your soul. Founded by a passionate team of travel enthusiasts with over a decade of experience in the tourism industry, we are committed to showcasing the very best of Sri Lanka, from its rich cultural heritage to its pristine natural beauty.</p>
+                <p>We firmly believe that the essence of Sri Lanka is best experienced through the eyes of local experts. Our team of seasoned travel enthusiasts takes pride in unveiling hidden treasures and curating authentic experiences that truly capture the spirit of our island paradise. We are dedicated to crafting bespoke itineraries that align perfectly with your unique interests and desires, ensuring each journey is as individual as you are.</p>
+            </div>
+            <div class="col-md-6">
+                <img src="{{ url_for('static', filename='images/kandy-dalada-maligawa.avif') }}" alt="Lanka Travel Bee team" class="img-fluid rounded">
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+
+<section class="our-mission py-5 bg-light">
+    
+    <div class="container">
+    <div class="row">
+    <div class="col-md-6">
+        <h2 class="mb-4">Our Mission</h2>
+        <p class="">To inspire and create unforgettable journeys that leave a lasting positive impact on both travelers and the communities we engage with.</p>
+        <p class=""><strong>Discover Sri Lanka's Best</strong><br>
+        We create unforgettable journeys, support local communities, and preserve our heritage.<br>
+        <em>Your bridge to authentic Sri Lankan experiences.</em></p>
+    </div>
+    
+    <div class="col-md-6">
+        <h2 class="mb-4">Our Vision</h2>
+        <p class="">To be Sri Lanka's most trusted travel partner, offering authentic and meaningful travel experiences that connect travelers with the true essence of our island.</p>
+    </div>
+    
+    <div class="col-md-6">
+        <h2 class="mb-4">What We Do</h2>
+        <p>We specialize in creating tailor-made itineraries that cater to the unique preferences of each traveler. Whether you're seeking adventure, relaxation, cultural immersion, or a blend of everything, we've got you covered. From the majestic temples of Kandy to the serene beaches of the southern coast, we curate every trip with care and passion, ensuring that your journey is as seamless as it is unforgettable.</p>
+    </div>
+    
+     <div class="col-md-6">
+        <h2 class=" mb-4">Why Choose Us?</h2>
+        <ul>
+            <li><strong>Personalized Service:</strong> We listen to your needs and design custom travel plans that suit your style.</li>
+            <li><strong>Local Expertise:</strong> Our team is made up of locals who know Sri Lanka inside out, ensuring that you experience the hidden gems most tourists miss.</li>
+            <li><strong>Sustainable Travel:</strong> We believe in responsible tourism, which means supporting local communities and preserving Sri Lanka's natural environment.</li>
+            <li><strong>Unparalleled Support:</strong> From the moment you book until your return home, we're with you every step of the way.</li>
+        </ul>
+    </div>
+    
+    </div>
+    
+    
+    </div>
+    
+    
+</section>
+
+
+
+<section class="ceo-message py-5 bg-light">
+    <div class="container">
+        <h2 class=" mb-4">A Message from Our CEO</h2>
+        <div class="row">
+            <div class="col-md-8">
+                <blockquote class="blockquote">
+                    <p>Welcome to Lanka Travel Bee! As the CEO of Lanka Travel Bee, I am excited to offer you an unforgettable journey through the breathtaking beauty of Sri Lanka. Our mission is simple: to make your travel experience truly unique, seamless, and filled with unforgettable memories.</p>
+                    <p>Whether you're here to immerse yourself in Sri Lanka's rich culture, explore its pristine beaches, or experience the serenity of its hill country, we are dedicated to making your trip exceptional. At Lanka Travel Bee, we understand that every traveler is different. That's why our team of experts works closely with you to craft personalized itineraries, ensuring that you experience Sri Lanka in a way that suits your interests and preferences.</p>
+                    <p>We are committed to providing excellent service, from the moment you begin planning your trip to the time you return home. Our love for this beautiful island is what drives us to offer authentic, curated experiences that reflect the heart and soul of Sri Lanka.</p>
+                    <p>Thank you for choosing us as your travel partner. We can't wait to show you the wonders of our island paradise.</p>
+                    <footer class="blockquote-footer">Warm regards, <cite title="Source Title">Damithra Croos, CEO, Lanka Travel Bee</footer>
+                </blockquote>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!--<section class="our-team py-5">-->
+<!--    <div class="container">-->
+<!--        <h2 class=" mb-5">Meet Our Team</h2>-->
+<!--        <div class="row">-->
+<!--            {% for member in team_members %}-->
+<!--            <div class="col-md-4 mb-4">-->
+<!--                <div class="card">-->
+<!--                    <img src="{{ member.image }}" alt="{{ member.name }}" class="card-img-top">-->
+<!--                    <div class="card-body text-center">-->
+<!--                        <h5 class="card-title">{{ member.name }}</h5>-->
+<!--                        <p class="card-text">{{ member.position }}</p>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--            {% endfor %}-->
+<!--        </div>-->
+<!--    </div>-->
+<!--</section>-->
+
+<!--<section class="testimonials py-5 bg-light">-->
+<!--    <div class="container">-->
+<!--        <h2 class=" mb-5">What Our Customers Say</h2>-->
+<!--        <div class="row">-->
+<!--            {% for testimonial in testimonials %}-->
+<!--            <div class="col-md-4 mb-4">-->
+<!--                <div class="card">-->
+<!--                    <div class="card-body">-->
+<!--                        <p class="card-text">"{{ testimonial.content }}"</p>-->
+<!--                        <footer class="blockquote-footer">{{ testimonial.author }}</footer>-->
+<!--                    </div>-->
+<!--                </div>-->
+<!--            </div>-->
+<!--            {% endfor %}-->
+<!--        </div>-->
+<!--    </div>-->
+<!--</section>-->
+
+{% endblock %}

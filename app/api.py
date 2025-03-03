@@ -1,0 +1,317 @@
+# app/api.py
+from flask import Blueprint, jsonify, request
+from .models import Tour, Car, Blog, TourSubCategory, TourParentCategory
+from .extensions import db
+
+api = Blueprint('api', __name__, url_prefix='/api')
+
+# Error handling
+@api.errorhandler(404)
+def resource_not_found(e):
+    return jsonify(error=str(e)), 404
+
+@api.errorhandler(500)
+def internal_server_error(e):
+    return jsonify(error=str(e)), 500
+
+@api.route('/tours')
+def get_tours():
+    """Get all tours with optional filtering"""
+    category = request.args.get('category')
+    subcategory = request.args.get('subcategory')
+    
+    query = Tour.query
+    
+    if category:
+        query = query.join(TourSubCategory).join(TourParentCategory).filter(
+            TourParentCategory.slug == category
+        )
+    
+    if subcategory:
+        query = query.join(TourSubCategory).filter(
+            TourSubCategory.slug == subcategory
+        )
+    
+    tours = query.all()
+    result = []
+    
+    for tour in tours:
+        result.append({
+            'id': tour.id,
+            'title': tour.title,
+            'subtitle': tour.subtitle,
+            'slug': tour.slug,
+            'duration': tour.duration,
+            'image': tour.image,
+            'category': tour.subcategory.parent_category.name,
+            'subcategory': tour.subcategory.name
+        })
+    
+    return jsonify(result)
+
+@api.route('/tour/<slug>')
+def get_tour(slug):
+    """Get detailed information for a specific tour"""
+    tour = Tour.query.filter_by(slug=slug).first_or_404()
+    
+    # Increment the view count
+    tour.views += 1
+    db.session.commit()
+    
+    # Get tour days
+    tour_days = []
+    for day in tour.days:
+        tour_days.append({
+            'day_number': day.day_number,
+            'title': day.title,
+            'description': day.description
+        })
+    
+    result = {
+        'id': tour.id,
+        'title': tour.title,
+        'subtitle': tour.subtitle,
+        'description': tour.description,
+        'itinerary': tour.itinerary,
+        'inclusions': tour.inclusions,
+        'exclusions': tour.exclusions,
+        'additional_info': tour.additional_info,
+        'image': tour.image,
+        'duration': tour.duration,
+        'days': tour_days,
+        'category': tour.subcategory.parent_category.name,
+        'category_slug': tour.subcategory.parent_category.slug,
+        'subcategory': tour.subcategory.name,
+        'subcategory_slug': tour.subcategory.slug
+    }
+    
+    return jsonify(result)
+
+
+# In app/api.py
+@api.route('/cars')
+def get_cars():
+    """Get all cars with optional filtering"""
+    category = request.args.get('category')
+    
+    query = Car.query
+    
+    if category:
+        query = query.filter(Car.category == category)
+    
+    cars = query.all()
+    result = []
+    
+    for car in cars:
+        result.append({
+            'id': car.id,
+            'name': car.name,
+            'capacity': car.capacity,
+            'price_per_day': car.price_per_day,
+            'image': car.image,
+            'category': car.category,
+            'has_ac': car.has_ac,
+            'has_usb': car.has_usb,
+            'has_player': car.has_player,
+            'has_bluetooth': car.has_bluetooth,
+            'luggage_space': car.luggage_space
+        })
+    
+    return jsonify(result)
+
+@api.route('/car/<int:car_id>')
+def get_car(car_id):
+    """Get detailed information for a specific car"""
+    car = Car.query.get_or_404(car_id)
+    
+    result = {
+        'id': car.id,
+        'name': car.name,
+        'capacity': car.capacity,
+        'price_per_day': car.price_per_day,
+        'image': car.image,
+        'category': car.category,
+        'has_ac': car.has_ac,
+        'has_usb': car.has_usb,
+        'has_player': car.has_player,
+        'has_bluetooth': car.has_bluetooth,
+        'luggage_space': car.luggage_space
+    }
+    
+    return jsonify(result)
+
+
+# In app/api.py
+@api.route('/blogs')
+def get_blogs():
+    """Get all blogs with pagination"""
+    page = request.args.get('page', 1, type=int)
+    per_page = request.args.get('per_page', 10, type=int)
+    
+    blogs = Blog.query.order_by(Blog.created_at.desc()).paginate(page=page, per_page=per_page, error_out=False)
+    
+    result = {
+        'items': [],
+        'total': blogs.total,
+        'pages': blogs.pages,
+        'page': blogs.page
+    }
+    
+    for blog in blogs.items:
+        result['items'].append({
+            'id': blog.id,
+            'title': blog.title,
+            'slug': blog.slug,
+            'feature_image': blog.feature_image,
+            'meta_description': blog.meta_description,
+            'created_at': blog.created_at.strftime('%Y-%m-%d'),
+            'updated_at': blog.updated_at.strftime('%Y-%m-%d')
+        })
+    
+    return jsonify(result)
+
+@api.route('/blog/<slug>')
+def get_blog(slug):
+    """Get detailed information for a specific blog post"""
+    blog = Blog.query.filter_by(slug=slug).first_or_404()
+    
+    result = {
+        'id': blog.id,
+        'title': blog.title,
+        'slug': blog.slug,
+        'content': blog.content,
+        'feature_image': blog.feature_image,
+        'gallery_image_1': blog.gallery_image_1,
+        'gallery_image_2': blog.gallery_image_2,
+        'gallery_image_3': blog.gallery_image_3,
+        'meta_description': blog.meta_description,
+        'meta_keywords': blog.meta_keywords,
+        'created_at': blog.created_at.strftime('%Y-%m-%d'),
+        'updated_at': blog.updated_at.strftime('%Y-%m-%d')
+    }
+    
+    return jsonify(result)
+
+
+
+# In app/api.py
+@api.route('/tour-categories')
+def get_tour_categories():
+    """Get all tour categories with their subcategories"""
+    categories = TourParentCategory.query.filter_by(display_in_menu=True).all()
+    result = []
+    
+    for category in categories:
+
+        tour_count = db.session.query(Tour).join(
+            TourSubCategory, Tour.subcategory_id == TourSubCategory.id
+        ).filter(
+            TourSubCategory.parent_category_id == category.id
+        ).count()
+
+        subcategories = []
+        for subcategory in category.subcategories:
+            subcategory_tour_count = db.session.query(Tour).filter(
+                Tour.subcategory_id == subcategory.id
+            ).count()
+
+            subcategories.append({
+                'id': subcategory.id,
+                'name': subcategory.name,
+                'slug': subcategory.slug,
+                'image': subcategory.image,
+                'tourCount': subcategory_tour_count
+            })
+            
+        result.append({
+            'id': category.id,
+            'name': category.name,
+            'slug': category.slug,
+            'subcategories': subcategories,
+             'tourCount': tour_count,
+        })
+    
+    return jsonify(result)
+
+
+
+# In app/api.py
+@api.route('/request-quote', methods=['POST'])
+def request_quote():
+    """Submit a quote request"""
+    data = request.json
+    
+    # Validate required fields
+    required_fields = ['first_name', 'last_name', 'email', 'phone', 'date_from', 'date_to', 'num_adults', 'country']
+    for field in required_fields:
+        if field not in data:
+            return jsonify({'error': f'Missing required field: {field}'}), 400
+    
+    # Create a new quote request
+    new_quote = QuoteRequest(
+        first_name=data['first_name'],
+        last_name=data['last_name'],
+        email=data['email'],
+        phone=data['phone'],
+        date_from=data['date_from'],
+        date_to=data['date_to'],
+        num_adults=data['num_adults'],
+        num_children=data.get('num_children', 0),
+        country=data['country'],
+        message=data.get('message', ''),
+        car_id=data.get('car_id'),
+        tour_id=data.get('tour_id')
+    )
+    
+    db.session.add(new_quote)
+    db.session.commit()
+    
+    return jsonify({'success': True, 'message': 'Quote request submitted successfully'})
+
+@api.route('/contact', methods=['POST'])
+def contact_submission():
+    """Submit a contact form"""
+    data = request.json
+    
+    # Validate required fields
+    required_fields = ['name', 'email', 'subject', 'message']
+    for field in required_fields:
+        if field not in data:
+            return jsonify({'error': f'Missing required field: {field}'}), 400
+    
+    # Create a new contact submission
+    new_contact = Contact(
+        name=data['name'],
+        email=data['email'],
+        subject=data['subject'],
+        message=data['message']
+    )
+    
+    db.session.add(new_contact)
+    db.session.commit()
+    
+    return jsonify({'success': True, 'message': 'Contact form submitted successfully'})
+
+
+
+# In app/api.py
+@api.route('/search-suggestions')
+def search_suggestions():
+    """Get search suggestions based on query"""
+    query = request.args.get('q', '')
+    
+    if not query or len(query) < 2:
+        return jsonify([])
+    
+    # Search in tours
+    tour_results = Tour.query.filter(Tour.title.ilike(f'%{query}%')).limit(5).all()
+    tour_suggestions = [{'type': 'tour', 'title': tour.title, 'slug': tour.slug} for tour in tour_results]
+    
+    # Search in blogs
+    blog_results = Blog.query.filter(Blog.title.ilike(f'%{query}%')).limit(5).all()
+    blog_suggestions = [{'type': 'blog', 'title': blog.title, 'slug': blog.slug} for blog in blog_results]
+    
+    # Combine results
+    results = tour_suggestions + blog_suggestions
+    
+    return jsonify(results)

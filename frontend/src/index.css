@@ -1,0 +1,39 @@
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --primary-color: #5b8e2d;
+  --primary-color-hover: #2c691d;
+  --secondary-color: #dafb90;
+  --accent-color: #282828;
+  --accent-color-hover: #444444;
+  --background-color: #9f9989;
+  --text-color: #1b1c20;
+  --text-color-hover: #000000;
+  --border-color: #103616;
+}
+
+/* Base styles that use these variables */
+body {
+  background-color: #FFFFFF;
+  color: var(--text-color);
+}
+
+/* You can also add utility classes for easy access */
+.bg-primary {
+  background-color: var(--primary-color);
+}
+
+.bg-secondary {
+  background-color: var(--secondary-color);
+}
+
+.text-primary {
+  color: var(--primary-color);
+}
+
+.border-primary {
+  border-color: var(--primary-color);
+}

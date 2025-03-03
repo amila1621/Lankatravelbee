@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}Sitemap - Lanka Travel Bee{% endblock %}
+
+{% block inner_hero_title %}Sitemap{% endblock %}
+{% block inner_hero_subtitle %}Navigate our website with ease{% endblock %}
+
+{% block content %}
+<div class="container my-5">
+    <h1>Sitemap</h1>
+    <ul class="list-unstyled">
+        <li><a href="{{ url_for('main.home') }}">Home</a></li>
+        <li>
+            <h2>Our Tours</h2>
+            <ul>
+                {% for parent_category in parent_categories %}
+                    <li><a href="{{ url_for('main.tour_packages', category_slug=parent_category.slug) }}">{{ parent_category.name }} Tours</a></li>
+                {% endfor %}
+                <li><a href="{{ url_for('main.tour_packages') }}">All Tours</a></li>
+            </ul>
+        </li>
+        <li><a href="{{ url_for('main.car_rentals') }}">Rent a Car</a></li>
+        <li><a href="{{ url_for('main.blog_list') }}">Blog</a></li>
+        <li><a href="{{ url_for('main.about') }}">About</a></li>
+        <li><a href="{{ url_for('main.contact') }}">Contact</a></li>
+        <li><a href="{{ url_for('main.request_quote') }}">Request a Quote</a></li>
+        <li><a href="{{ url_for('terms_and_conditions') }}">Terms and Conditions</a></li>
+        <li><a href="{{ url_for('privacy_policy') }}">Privacy Policy</a></li>
+    </ul>
+</div>
+{% endblock %}
