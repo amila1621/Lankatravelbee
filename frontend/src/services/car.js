@@ -28,6 +28,8 @@ export const CarService = {
   getCarById: async (id) => {
     try {
       const response = await api.get(`/car/${id}`);
+      // Expected response now includes features
+      // features: { bluetooth: boolean, wifi: boolean, gps: boolean, etc... }
       return response.data;
     } catch (error) {
       console.error(`Error fetching car with id ${id}:`, error);

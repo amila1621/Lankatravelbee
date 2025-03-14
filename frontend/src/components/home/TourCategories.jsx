@@ -81,17 +81,17 @@ const TourCategories = () => {
   }
 
   return (
-    <div className="py-12 px-4 bg-white">
-      <div className="max-w-6xl mx-auto">
+    <div className="py-12 px-6 bg-white">
+      <div className="max-w-6xl mx-auto ">
         <motion.div 
           initial={{ opacity: 0, y: 20 }}
           animate={{ opacity: 1, y: 0 }}
           className="text-center mb-10"
         >
-          <h2 className="text-3xl sm:text-4xl md:text-5xl font-bold text-gray-800 mb-4">
+          <h2 className="text-3xl font-bold text-gray-800 tracking-tight">
             Explore Our Tour Packages
           </h2>
-          <p className="text-gray-600 text-sm sm:text-base max-w-2xl mx-auto px-4 font-light">
+          <p className="text-gray-600 font-light">
             Find your perfect Sri Lankan adventure from our carefully curated tour categories
           </p>
         </motion.div>
@@ -204,19 +204,10 @@ const TourCategories = () => {
         >
           <Link
             to="/tour-packages"
-            className="inline-flex items-center gap-2 text-lime-600 hover:text-lime-700 font-medium 
-              text-lg transition-colors"
+            className="inline-block bg-lime-600 hover:bg-lime-700 text-white font-semibold py-3 px-8 rounded-full transition-colors shadow-md"
           >
-            <span>View All Tour Packages</span>
-            <svg 
-              xmlns="http://www.w3.org/2000/svg" 
-              className="h-5 w-5" 
-              fill="none" 
-              viewBox="0 0 24 24" 
-              stroke="currentColor"
-            >
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
-            </svg>
+            View All Tour Packages
+            
           </Link>
         </motion.div>
       </div>

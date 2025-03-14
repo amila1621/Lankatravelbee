@@ -35,7 +35,7 @@ class Car(db.Model):
     has_usb = db.Column(db.Boolean, default=False)
     has_player = db.Column(db.Boolean, default=False)
     has_bluetooth = db.Column(db.Boolean, default=False)
-    luggage_space = db.Column(db.String(50))
+    luggage_space = db.Column(db.String(50))  # Changed from Boolean to String(50)
 
     def __repr__(self):
         return f'<Car {self.name}>'

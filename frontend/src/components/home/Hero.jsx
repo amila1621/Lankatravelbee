@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { motion } from 'framer-motion';
 
 const Hero = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -30,7 +31,7 @@ const Hero = () => {
   }, [slides.length]);
 
   return (
-    <div className="relative h-screen w-full overflow-hidden">
+    <div className="relative h-[100svh] w-full overflow-hidden">
       {/* Slide background images */}
       {slides.map((slide, index) => (
         <div
@@ -42,62 +43,73 @@ const Hero = () => {
         />
       ))}
       
-      {/* Dark overlay */}
-      <div className="absolute inset-0 bg-black bg-opacity-40" />
+      {/* Enhanced gradient overlay */}
+      <div className="absolute inset-0 bg-gradient-to-b from-black/40 via-black/50 to-black/70 md:bg-black/50" />
       
       {/* Content */}
-      <div className="relative z-10 flex h-full items-center justify-center text-center px-4">
+      <div className="relative z-10 flex h-full items-center justify-center text-center px-4 pb-20 md:pb-0">
         <div className="max-w-4xl">
-          <h1 className="text-4xl md:text-6xl font-bold text-white mb-4 transition-all duration-1000">
+          <motion.span
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="inline-block text-white/90 uppercase tracking-[0.2em] text-sm md:text-base mb-4 font-medium"
+          >
+            Welcome to Sri Lanka
+          </motion.span>
+          <motion.h1 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="text-4xl sm:text-5xl md:text-7xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-white to-white/80 mb-4 md:mb-6 leading-tight tracking-tight"
+          >
             {slides[currentSlide].title}
-          </h1>
-          <p className="text-xl md:text-2xl text-white mb-8">
+          </motion.h1>
+          <motion.p 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ delay: 0.2 }}
+            className="text-lg sm:text-xl md:text-2xl text-white/90 mb-6 md:mb-8 font-light tracking-wide"
+          >
             {slides[currentSlide].subtitle}
-          </p>
-          <p className="text-lg text-white mb-10">
-            Tailored Travel Experiences Since 2020
-          </p>
+          </motion.p>
+          <motion.p 
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            transition={{ delay: 0.4 }}
+            className="text-base md:text-lg text-white/80 mb-10 md:mb-12 font-light tracking-wider"
+          >
+            Crafting Unforgettable Journeys Since 2020
+          </motion.p>
           
-          {/* Search bar */}
-          <div className="max-w-2xl mx-auto mb-8">
-            <div className="flex bg-white rounded-full overflow-hidden shadow-lg">
-              <input
-                type="text"
-                placeholder="Search for destinations, tours, activities..."
-                className="w-full px-6 py-4 outline-none text-gray-700"
-              />
-              <button className="bg-lime-600 text-white px-6 hover:bg-lime-700 transition-colors">
-                Search
-              </button>
-            </div>
-          </div>
-          
-          {/* CTA Buttons */}
-          <div className="flex flex-col sm:flex-row justify-center gap-4">
+          {/* CTA Buttons with enhanced styling */}
+          <div className="flex flex-col sm:flex-row justify-center gap-4 sm:gap-6 px-4 sm:px-0">
             <Link
               to="/tour-packages"
-              className="bg-lime-700 hover:bg-lime-700 text-white font-semibold py-3 px-8 rounded-full transition-colors shadow-md"
+              className="group bg-lime-600 hover:bg-lime-700 active:bg-lime-800 text-white font-medium py-4 sm:py-3.5 px-8 rounded-xl sm:rounded-full transition-all shadow-md hover:shadow-lg text-lg tracking-wide w-full sm:w-auto"
             >
               Explore Tours
+              <span className="inline-block ml-2 transition-transform group-hover:translate-x-1">→</span>
             </Link>
             <Link
               to="/request-quote"
-              className="bg-transparent hover:bg-white/10 text-white font-semibold py-3 px-8 rounded-full border-2 border-white transition-colors shadow-md"
+              className="group bg-white/10 backdrop-blur hover:bg-white/20 active:bg-white/30 text-white font-medium py-4 sm:py-3.5 px-8 rounded-xl sm:rounded-full border-2 border-white/30 hover:border-white/50 transition-all shadow-md hover:shadow-lg text-lg tracking-wide w-full sm:w-auto"
             >
               Get Custom Quote
+              <span className="inline-block ml-2 transition-transform group-hover:translate-x-1">→</span>
             </Link>
           </div>
         </div>
       </div>
       
-      {/* Slide indicators */}
-      <div className="absolute bottom-10 left-0 right-0 flex justify-center gap-2 z-10">
+      {/* Enhanced slide indicators for mobile - moved up since scroll indicator is removed */}
+      <div className="absolute bottom-10 left-0 right-0 flex justify-center gap-3 z-10">
         {slides.map((_, index) => (
           <button
             key={index}
             onClick={() => setCurrentSlide(index)}
-            className={`w-3 h-3 rounded-full ${
-              currentSlide === index ? 'bg-white' : 'bg-white/50'
+            className={`w-2.5 h-2.5 sm:w-3 sm:h-3 rounded-full transition-all ${
+              currentSlide === index 
+                ? 'bg-white w-6 sm:w-8' 
+                : 'bg-white/50 hover:bg-white/70'
             }`}
             aria-label={`Go to slide ${index + 1}`}
           />
@@ -107,4 +119,4 @@ const Hero = () => {
   );
 };
 
-export default Hero;  
+export default Hero;

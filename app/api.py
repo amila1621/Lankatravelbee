@@ -92,32 +92,54 @@ def get_tour(slug):
 @api.route('/cars')
 def get_cars():
     """Get all cars with optional filtering"""
-    category = request.args.get('category')
+    try:
+        print("Fetching cars from database...")
+        category = request.args.get('category')
+        query = Car.query
+        
+        if category:
+            query = query.filter(Car.category == category)
+        
+        cars = query.all()
+        print(f"Found {len(cars)} cars")
+        
+        if not cars:
+            return jsonify({'cars': [], 'message': 'No cars found'}), 200
+            
+        result = []
+        for car in cars:
+            try:
+                car_data = {
+                    'id': car.id,
+                    'name': str(car.name) if car.name else '',
+                    'seats': int(car.capacity) if car.capacity else 0,
+                    'price_per_day': float(car.price_per_day) if car.price_per_day else 0.0,
+                    'image_url': str(car.image) if car.image else '',
+                    'category': str(car.category.value) if car.category else 'Uncategorized',
+                    'features': {
+                        'ac': bool(car.has_ac),
+                        'usb': bool(car.has_usb),
+                        'player': bool(car.has_player),
+                        'bluetooth': bool(car.has_bluetooth),
+                        'luggage_space': bool(car.luggage_space is not None and car.luggage_space != '')
+                    }
+                }
+                result.append(car_data)
+            except Exception as e:
+                print(f"Error processing car {car.id}: {str(e)}")
+                continue
+        
+        return jsonify({'cars': result})
     
-    query = Car.query
-    
-    if category:
-        query = query.filter(Car.category == category)
-    
-    cars = query.all()
-    result = []
-    
-    for car in cars:
-        result.append({
-            'id': car.id,
-            'name': car.name,
-            'capacity': car.capacity,
-            'price_per_day': car.price_per_day,
-            'image': car.image,
-            'category': car.category,
-            'has_ac': car.has_ac,
-            'has_usb': car.has_usb,
-            'has_player': car.has_player,
-            'has_bluetooth': car.has_bluetooth,
-            'luggage_space': car.luggage_space
-        })
-    
-    return jsonify(result)
+    except Exception as e:
+        import traceback
+        print(f"Error in get_cars: {str(e)}")
+        print(traceback.format_exc())
+        return jsonify({
+            'error': 'Internal server error',
+            'message': str(e),
+            'type': str(type(e).__name__)
+        }), 500
 
 @api.route('/car/<int:car_id>')
 def get_car(car_id):
@@ -315,3 +337,47 @@ def search_suggestions():
     results = tour_suggestions + blog_suggestions
     
     return jsonify(results)
+
+@api.route('/category-tours/<int:category_id>')
+def get_category_tours(category_id):
+    """Get tours by category ID with pagination"""
+    try:
+        page = request.args.get('page', 1, type=int)
+        per_page = request.args.get('per_page', 12, type=int)
+        
+        # Query tours by category
+        query = Tour.query.join(TourSubCategory).join(TourParentCategory).filter(
+            TourParentCategory.id == category_id
+        )
+        
+        # Get total count
+        total_tours = query.count()
+        
+        # Get paginated results
+        tours = query.paginate(page=page, per_page=per_page, error_out=False)
+        
+        result = {
+            'tours': [],
+            'total': total_tours,
+            'pages': tours.pages,
+            'current_page': page,
+            'has_more': page < tours.pages
+        }
+        
+        for tour in tours.items:
+            result['tours'].append({
+                'id': tour.id,
+                'title': tour.title,
+                'subtitle': tour.subtitle,
+                'slug': tour.slug,
+                'duration': tour.duration,
+                'image': tour.image,
+                'category': tour.subcategory.parent_category.name,
+                'subcategory': tour.subcategory.name,
+                'price': tour.price
+            })
+        
+        return jsonify(result)
+        
+    except Exception as e:
+        return jsonify({'error': str(e)}), 500

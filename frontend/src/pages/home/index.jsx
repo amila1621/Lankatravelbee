@@ -28,11 +28,13 @@ const HomePage = () => {
 
       <SpecialEventBanners />
       
+        {/* Car Rental Showcase */}
+        <CarRentalShowcase />
+      
       {/* Featured Tours */}
       <FeaturedTours />
       
-      {/* Car Rental Showcase */}
-      <CarRentalShowcase />
+    
       
       {/* Destination Highlights */}
       {/* <DestinationHighlights /> */}

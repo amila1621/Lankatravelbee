@@ -303,8 +303,8 @@ const FeaturedTours = () => {
     return (
       <section className="py-16 px-4">
         <div className="container mx-auto text-center">
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-4">Popular Tour Packages</h2>
-          <p className="text-gray-600 mb-8">
+          <h2 className="text-3xl font-bold text-gray-800 tracking-tight">Popular Tour Packages</h2>
+          <p className="text-gray-600 font-light">
             No tours available at the moment. Please check back later or request a custom tour.
           </p>
           <Link
@@ -322,13 +322,14 @@ const FeaturedTours = () => {
     <section className="py-16 px-4 bg-gray-50">
       <div className="container mx-auto">
         <div className="text-center mb-12">
-          <h2 className="text-3xl md:text-4xl font-bold text-gray-800 mb-4">
-            <span className="inline-block relative">
+          <h2 className="text-3xl font-bold text-gray-800 tracking-tight">
+            
               Popular Tour Packages
-              <span className="absolute -bottom-2 left-0 w-full h-1 bg-lime-500 rounded"></span>
-            </span>
+             
+            
           </h2>
-          <p className="text-gray-600 max-w-2xl mx-auto mt-6">
+          <p className="text-gray-600 font-light">
+
             Discover our most popular tours with unique experiences that showcase the best of Sri Lanka's
             natural beauty, rich culture, and warm hospitality.
           </p>

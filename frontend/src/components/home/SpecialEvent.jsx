@@ -132,9 +132,9 @@ const SpecialEventSlider = () => {
             <h2 className="text-3xl font-bold text-gray-800 tracking-tight">
               Special Programs
             </h2>
-            <p className="text-gray-600">Unique experiences for our guests</p>
+            <p className="text-gray-600 font-light">Unique experiences for our guests</p>
           </div>
-          <Link 
+          {/* <Link 
             to="/special-events" 
             className="text-lime-600 font-medium hover:text-lime-700 flex items-center transition-colors"
           >
@@ -142,7 +142,7 @@ const SpecialEventSlider = () => {
             <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 ml-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
             </svg>
-          </Link>
+          </Link> */}
         </div>
         
         {/* Mobile slider view (shows one and part of next) */}
