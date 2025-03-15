@@ -1,21 +1,416 @@
+import React, { useState, useEffect } from 'react';
+import DatePicker from 'react-datepicker';
+import DOMPurify from 'dompurify';
+import { motion } from 'framer-motion';
+import { useNavigate } from 'react-router-dom';
+import "react-datepicker/dist/react-datepicker.css";
+
 export const RequestQuote = () => {
-    return (
-        <footer className="bg-gray-800 text-white py-8">
-          <div className="container mx-auto px-4">
-            <div className="flex flex-wrap justify-between">
-              <div className="w-full md:w-1/4 mb-6 md:mb-0">
-                <h3 className="text-xl font-semibold mb-4">Lanka Travel Bee</h3>
-                <p>Your trusted partner for Sri Lankan adventures.</p>
-              </div>
-              {/* Other footer content */}
-            </div>
-            <div className="border-t border-gray-700 mt-8 pt-8 text-center">
-              <p>© {new Date().getFullYear()} Lanka Travel Bee. All rights reserved.</p>
-            </div>
-          </div>
-        </footer>
-      );
+  const navigate = useNavigate();
+  const [formData, setFormData] = useState({
+    first_name: '',
+    last_name: '',
+    country: '',
+    email: '',
+    phone: '',
+    num_adults: 1,
+    num_children: 0,
+    date_from: new Date(),
+    date_to: new Date(),
+    message: '',
+    car_id: '',
+    tour_id: '',
+    car_name: '',
+    tour_name: ''
+  });
+  const [showAlert, setShowAlert] = useState(false);
+  const [alertMessage, setAlertMessage] = useState('');
+  const [isLoading, setIsLoading] = useState(false);
+  const [errors, setErrors] = useState({});
+  const [submitCount, setSubmitCount] = useState(0);
+  const [lastSubmitTime, setLastSubmitTime] = useState(null);
+
+  const handleInputChange = (e) => {
+    const { name, value } = e.target;
+    setFormData(prevState => ({
+      ...prevState,
+      [name]: value
+    }));
   };
 
+  const handleDateChange = (date, field) => {
+    setFormData(prev => ({
+      ...prev,
+      [field]: date
+    }));
+  };
 
-  export default RequestQuote;
+  const validateForm = () => {
+    const newErrors = {};
+    if (!formData.first_name.trim()) newErrors.first_name = 'First name is required';
+    if (!formData.last_name.trim()) newErrors.last_name = 'Last name is required';
+    if (!formData.email.trim()) newErrors.email = 'Email is required';
+    if (!/^\S+@\S+\.\S+$/.test(formData.email)) newErrors.email = 'Invalid email format';
+    if (!formData.phone.trim()) newErrors.phone = 'Phone number is required';
+    if (!formData.message.trim()) newErrors.message = 'Message is required';
+    
+    setErrors(newErrors);
+    return Object.keys(newErrors).length === 0;
+  };
+
+  // Sanitize input data
+  const sanitizeData = (data) => {
+    const sanitizedData = {};
+    Object.keys(data).forEach(key => {
+      if (typeof data[key] === 'string') {
+        sanitizedData[key] = DOMPurify.sanitize(data[key].trim());
+      } else {
+        sanitizedData[key] = data[key];
+      }
+    });
+    return sanitizedData;
+  };
+
+  // Rate limiting check
+  const checkRateLimit = () => {
+    const now = Date.now();
+    const timeWindow = 1000 * 60 * 5; // 5 minutes
+    const maxAttempts = 3;
+
+    if (lastSubmitTime && (now - lastSubmitTime) < timeWindow) {
+      if (submitCount >= maxAttempts) {
+        setAlertMessage('Too many attempts. Please try again later.');
+        return false;
+      }
+    } else {
+      setSubmitCount(0);
+    }
+    return true;
+  };
+
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+    if (!validateForm()) return;
+    if (!checkRateLimit()) return;
+    
+    setIsLoading(true);
+    try {
+      const sanitizedData = sanitizeData(formData);
+      
+      const response = await fetch(`${import.meta.env.VITE_API_BASE_URL}/quotes`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'X-CSRF-Token': document.querySelector('meta[name="csrf-token"]')?.content,
+        },
+        credentials: 'include',
+        body: JSON.stringify({
+          ...sanitizedData,
+        }),
+      });
+
+      if (!response.ok) {
+        throw new Error('Submission failed');
+      }
+
+      // Navigate to thank you page with form data
+      navigate('/request-quote/thank-you', { 
+        state: { formData: sanitizedData }
+      });
+      
+    } catch (error) {
+      setAlertMessage('Security validation failed. Please try again.');
+      console.error('Security error:', error);
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  const inputClasses = (fieldName) => `
+    w-full px-3 py-2 border rounded transition-all duration-200
+    ${errors[fieldName] 
+      ? 'border-red-500 focus:border-red-500' 
+      : 'border-gray-300 focus:border-primary'}
+    focus:outline-none focus:ring-2 
+    ${errors[fieldName] ? 'focus:ring-red-200' : 'focus:ring-green-200'}
+  `;
+
+  return (
+    <motion.div 
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      className="container mx-auto px-4 py-8"
+    >
+      <h2 className="text-2xl font-bold mb-6 text-gray-800">Request a Quote</h2>
+      
+      {showAlert && (
+        <div className="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-4">
+          {alertMessage}
+        </div>
+      )}
+
+      <form onSubmit={handleSubmit} className="w-full">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+          {/* Personal Information Card */}
+          <motion.div 
+            initial={{ x: -20 }}
+            animate={{ x: 0 }}
+            className="bg-white rounded-lg shadow-lg p-6 hover:shadow-xl transition-shadow duration-300"
+          >
+            <h3 className="text-xl font-semibold mb-4 text-gray-800">
+              Personal Information
+            </h3>
+            <div className="grid grid-cols-2 gap-4">
+              <div>
+                <label className="block text-gray-700 text-sm font-bold mb-2">
+                  First Name
+                </label>
+                <input
+                  type="text"
+                  name="first_name"
+                  value={formData.first_name}
+                  onChange={handleInputChange}
+                  className={inputClasses('first_name')}
+                  placeholder="Enter your first name"
+                />
+                {errors.first_name && (
+                  <motion.p
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    className="text-red-500 text-xs mt-1"
+                  >
+                    {errors.first_name}
+                  </motion.p>
+                )}
+              </div>
+              <div>
+                <label className="block text-gray-700 text-sm font-bold mb-2">
+                  Last Name
+                </label>
+                <input
+                  type="text"
+                  name="last_name"
+                  value={formData.last_name}
+                  onChange={handleInputChange}
+                  className={inputClasses('last_name')}
+                  placeholder="Enter your last name"
+                />
+                {errors.last_name && (
+                  <motion.p
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    className="text-red-500 text-xs mt-1"
+                  >
+                    {errors.last_name}
+                  </motion.p>
+                )}
+              </div>
+            </div>
+            
+            <div className="mt-4">
+              <label className="block text-gray-700 text-sm font-bold mb-2">
+                Country
+              </label>
+              <input
+                type="text"
+                name="country"
+                value={formData.country}
+                onChange={handleInputChange}
+                className={inputClasses('country')}
+                placeholder="Enter your country"
+              />
+              {errors.country && (
+                <motion.p
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  className="text-red-500 text-xs mt-1"
+                >
+                  {errors.country}
+                </motion.p>
+              )}
+            </div>
+
+            <div className="mt-4">
+              <label className="block text-gray-700 text-sm font-bold mb-2">
+                Email Address
+              </label>
+              <input
+                type="email"
+                name="email"
+                value={formData.email}
+                onChange={handleInputChange}
+                className={inputClasses('email')}
+                placeholder="Enter your email address"
+              />
+              {errors.email && (
+                <motion.p
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  className="text-red-500 text-xs mt-1"
+                >
+                  {errors.email}
+                </motion.p>
+              )}
+            </div>
+
+            <div className="mt-4">
+              <label className="block text-gray-700 text-sm font-bold mb-2">
+                Phone Number
+              </label>
+              <input
+                type="tel"
+                name="phone"
+                value={formData.phone}
+                onChange={handleInputChange}
+                className={inputClasses('phone')}
+                placeholder="Enter your phone number"
+              />
+              {errors.phone && (
+                <motion.p
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  className="text-red-500 text-xs mt-1"
+                >
+                  {errors.phone}
+                </motion.p>
+              )}
+            </div>
+          </motion.div>
+
+          {/* Trip Details Card */}
+          <motion.div 
+            initial={{ x: 20 }}
+            animate={{ x: 0 }}
+            className="bg-white rounded-lg shadow-lg p-6 hover:shadow-xl transition-shadow duration-300"
+          >
+            <h3 className="text-xl font-semibold mb-4">Trip Details</h3>
+            <div className="grid grid-cols-2 gap-4">
+              <div>
+                <label className="block text-gray-700 text-sm font-bold mb-2">
+                  Number of Adults
+                </label>
+                <input
+                  type="number"
+                  name="num_adults"
+                  value={formData.num_adults}
+                  onChange={handleInputChange}
+                  min="1"
+                  className={inputClasses('num_adults')}
+                />
+                {errors.num_adults && (
+                  <motion.p
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    className="text-red-500 text-xs mt-1"
+                  >
+                    {errors.num_adults}
+                  </motion.p>
+                )}
+              </div>
+              <div>
+                <label className="block text-gray-700 text-sm font-bold mb-2">
+                  Number of Children
+                </label>
+                <input
+                  type="number"
+                  name="num_children"
+                  value={formData.num_children}
+                  onChange={handleInputChange}
+                  min="0"
+                  className={inputClasses('num_children')}
+                />
+                {errors.num_children && (
+                  <motion.p
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    className="text-red-500 text-xs mt-1"
+                  >
+                    {errors.num_children}
+                  </motion.p>
+                )}
+              </div>
+            </div>
+            <div className="grid grid-cols-2 gap-4 mt-4">
+              <div>
+                <label className="block text-gray-700 text-sm font-bold mb-2">
+                  Start Date
+                </label>
+                <DatePicker
+                  selected={formData.date_from}
+                  onChange={(date) => handleDateChange(date, 'date_from')}
+                  minDate={new Date()}
+                  className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:border-primary"
+                />
+              </div>
+              <div>
+                <label className="block text-gray-700 text-sm font-bold mb-2">
+                  End Date
+                </label>
+                <DatePicker
+                  selected={formData.date_to}
+                  onChange={(date) => handleDateChange(date, 'date_to')}
+                  minDate={formData.date_from}
+                  className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:border-primary"
+                />
+              </div>
+            </div>
+
+            <div className="mt-4">
+              <label className="block text-gray-700 text-sm font-bold mb-2">
+                Message
+              </label>
+              <textarea
+                name="message"
+                value={formData.message}
+                onChange={handleInputChange}
+                rows="4"
+                className={inputClasses('message')}
+                placeholder="Enter any additional details or requirements"
+              />
+              {errors.message && (
+                <motion.p
+                  initial={{ opacity: 0 }}
+                  animate={{ opacity: 1 }}
+                  className="text-red-500 text-xs mt-1"
+                >
+                  {errors.message}
+                </motion.p>
+              )}
+            </div>
+          </motion.div>
+        </div>
+
+        <motion.div 
+          className="mt-6 text-center"
+          whileHover={{ scale: 1.02 }}
+          whileTap={{ scale: 0.98 }}
+        >
+          <button
+            type="submit"
+            disabled={isLoading}
+            className={`
+              bg-primary hover:bg-primary-color-hover text-white font-bold
+              py-3 px-8 rounded-full focus:outline-none transition-all duration-300
+              ${isLoading ? 'opacity-75 cursor-not-allowed' : ''}
+              flex items-center justify-center space-x-2
+            `}
+          >
+            {isLoading ? (
+              <>
+                <svg className="animate-spin h-5 w-5 mr-3" viewBox="0 0 24 24">
+                  <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none" />
+                  <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
+                </svg>
+                <span>Processing...</span>
+              </>
+            ) : (
+              'Submit Quote Request'
+            )}
+          </button>
+        </motion.div>
+      </form>
+    </motion.div>
+  );
+};
+
+export default RequestQuote;

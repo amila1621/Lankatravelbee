@@ -2,8 +2,6 @@
 
 import api from './api';
 
-
-
 export const TourService = {
   /**
    * Fetches all tours with optional pagination
@@ -55,6 +53,21 @@ export const TourService = {
       return response.data;
     } catch (error) {
       console.error('Error fetching tour subcategories:', error);
+      throw error;
+    }
+  },
+
+  /**
+   * Fetches subcategories by parent category slug
+   * @param {string} parentSlug - Parent category slug
+   * @returns {Promise<Object>} - Parent category and its subcategories
+   */
+  getSubcategoriesByParent: async (parentSlug) => {
+    try {
+      const response = await api.get(`/tour-categories/${parentSlug}/subcategories`);
+      return response.data;
+    } catch (error) {
+      console.error(`Error fetching subcategories for parent ${parentSlug}:`, error);
       throw error;
     }
   },
