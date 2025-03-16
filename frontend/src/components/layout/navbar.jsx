@@ -60,6 +60,16 @@ const Navbar = () => {
         { name: 'All Tours', path: '/tour-packages' }
       ]
     },
+    { 
+      name: 'Special Experiences', 
+      path: '/special-tours',
+      submenu: [
+        { name: 'Wellness Program', path: '/special-tours/wellness' },
+        { name: 'Podi Ride', path: '/special-tours/podi-ride' },
+        { name: 'Food Tour', path: '/special-tours/food-tour' },
+        { name: 'All Special Tours', path: '/special-tours' }
+      ]
+    },
     { name: 'Car Rentals', path: '/car-rentals' },
     { name: 'Blog', path: '/blog' },
     { name: 'About', path: '/about' },
