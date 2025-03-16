@@ -11,9 +11,18 @@ const Footer = () => {
         { text: 'Economy Tours', url: '/tour-packages/economy' },
         { text: 'Value Tours', url: '/tour-packages/value' },
         { text: 'Luxury Tours', url: '/tour-packages/luxury' },
-        { text: 'Special Tours', url: '/special-tours' },
+        { text: 'Special Tours', url: '/tour-packages/special' },
         { text: 'Honeymoon Packages', url: '/filtered-tours?type=honeymoon' },
         { text: 'Family Tours', url: '/filtered-tours?type=family' }
+      ]
+    },
+    {
+      title: 'Special Experiences',
+      links: [
+        { text: 'Wellness Program', url: '/special-tours/wellness' },
+        { text: 'Podi Ride', url: '/special-tours/podi-ride' },
+        { text: 'Food Tour', url: '/special-tours/food-tour' },
+        { text: 'All Special Tours', url: '/special-tours' }
       ]
     },
     {

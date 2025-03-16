@@ -1,4 +1,12 @@
-# app/api.py
+import logging
+
+# Configure logging at the beginning of your file
+logging.basicConfig(
+    level=logging.DEBUG, 
+    format='%(asctime)s - %(name)s - %(levelname)s - %(message)s'
+)
+logger = logging.getLogger(__name__)
+
 from flask import Blueprint, jsonify, request
 from .models import Tour, Car, Blog, TourSubCategory, TourParentCategory
 from .extensions import db
@@ -52,40 +60,85 @@ def get_tours():
 @api.route('/tour/<slug>')
 def get_tour(slug):
     """Get detailed information for a specific tour"""
-    tour = Tour.query.filter_by(slug=slug).first_or_404()
+    try:
+        logger.debug(f"Fetching tour with slug: {slug}")
+        tour = Tour.query.filter_by(slug=slug).first_or_404()
+        
+        # Log each step for debugging
+        logger.debug(f"Tour found: {tour.id} - {tour.title}")
+        
+        # Increment the view count safely
+        if hasattr(tour, 'views'):
+            tour.views += 1
+            db.session.commit()
+        
+        # Create the result dictionary with explicit null handling
+        result = {
+            'id': tour.id,
+            'title': tour.title,
+            'subtitle': tour.subtitle if tour.subtitle else "",
+            'description': tour.description if tour.description else "",
+            'itinerary': tour.itinerary if tour.itinerary else "",  # Add null handling here
+            'inclusions': tour.inclusions if tour.inclusions else "",
+            'exclusions': tour.exclusions if tour.exclusions else "",
+            'additional_info': tour.additional_info if tour.additional_info else "",
+            'image': tour.image if tour.image else "",
+            'duration': tour.duration if tour.duration else "",
+            'category': "Uncategorized",
+            'category_slug': "",
+            'subcategory': "Uncategorized",
+            'subcategory_slug': "",
+            'days': []
+        }
+        
+        # Only try to access subcategory if the tour has one and related fields
+        try:
+            if tour.subcategory_id and hasattr(tour, 'subcategory'):
+                # Get the subcategory from the relationship
+                subcategory = tour.subcategory
+                if subcategory:
+                    result['subcategory'] = subcategory.name
+                    result['subcategory_slug'] = subcategory.slug
+                    
+                    # Try to get parent category if available
+                    if hasattr(subcategory, 'parent_category') and subcategory.parent_category:
+                        parent_category = subcategory.parent_category
+                        if parent_category:
+                            result['category'] = parent_category.name
+                            result['category_slug'] = parent_category.slug
+        except Exception as subcategory_error:
+            print(f"Error accessing subcategory: {str(subcategory_error)}")
+            # Continue without the subcategory info
+        
+        # Try to access tour_days if the relationship exists
+        try:
+            if hasattr(tour, 'tour_days') and tour.tour_days:
+                days_list = []
+                for day in tour.tour_days:
+                    days_list.append({
+                        'day_number': day.day_number,
+                        'title': day.title,
+                        'description': day.description
+                    })
+                result['days'] = days_list
+        except Exception as days_error:
+            print(f"Error accessing tour days: {str(days_error)}")
+            # Continue without the days info
+        
+        print(f"DEBUG: Successfully built tour data for: {slug}")
+        return jsonify(result)
+        
+    except Exception as e:
+        import traceback
+        print(f"ERROR in get_tour: {str(e)}")
+        print(traceback.format_exc())
+        return jsonify({
+            'error': 'Internal server error',
+            'message': str(e),
+            'type': str(type(e).__name__)
+        }), 500
+
     
-    # Increment the view count
-    tour.views += 1
-    db.session.commit()
-    
-    # Get tour days
-    tour_days = []
-    for day in tour.days:
-        tour_days.append({
-            'day_number': day.day_number,
-            'title': day.title,
-            'description': day.description
-        })
-    
-    result = {
-        'id': tour.id,
-        'title': tour.title,
-        'subtitle': tour.subtitle,
-        'description': tour.description,
-        'itinerary': tour.itinerary,
-        'inclusions': tour.inclusions,
-        'exclusions': tour.exclusions,
-        'additional_info': tour.additional_info,
-        'image': tour.image,
-        'duration': tour.duration,
-        'days': tour_days,
-        'category': tour.subcategory.parent_category.name,
-        'category_slug': tour.subcategory.parent_category.slug,
-        'subcategory': tour.subcategory.name,
-        'subcategory_slug': tour.subcategory.slug
-    }
-    
-    return jsonify(result)
 
 
 # In app/api.py
@@ -215,7 +268,6 @@ def get_blog(slug):
     return jsonify(result)
 
 
-
 # In app/api.py
 @api.route('/tour-categories')
 def get_tour_categories():
@@ -256,6 +308,8 @@ def get_tour_categories():
     return jsonify(result)
 
 
+# Import the QuoteRequest and Contact models
+from .models import QuoteRequest, Contact
 
 # In app/api.py
 @api.route('/request-quote', methods=['POST'])
@@ -313,7 +367,6 @@ def contact_submission():
     db.session.commit()
     
     return jsonify({'success': True, 'message': 'Contact form submitted successfully'})
-
 
 
 # In app/api.py
@@ -374,10 +427,17 @@ def get_category_tours(category_id):
                 'image': tour.image,
                 'category': tour.subcategory.parent_category.name,
                 'subcategory': tour.subcategory.name,
-                'price': tour.price
+                'price': tour.price if hasattr(tour, 'price') else None
             })
         
         return jsonify(result)
         
     except Exception as e:
-        return jsonify({'error': str(e)}), 500
+        import traceback
+        print(f"Error in get_category_tours: {str(e)}")
+        print(traceback.format_exc())
+        return jsonify({
+            'error': 'Internal server error',
+            'message': str(e),
+            'type': str(type(e).__name__)
+        }), 500

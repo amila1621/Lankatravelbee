@@ -13,12 +13,12 @@ export const TourService = {
    */
   getAllTours: async (params = {}) => {
     try {
-      console.log('Calling API with params:', params);
+      // console.log('Calling API with params:', params);
       const response = await api.get('/tours', { params });
-      console.log('API raw response:', response);
+      // console.log('API raw response:', response);
       
       // Check what data looks like
-      console.log('API data:', response.data);
+      // console.log('API data:', response.data);
       
       return response.data;
     } catch (error) {
@@ -79,10 +79,17 @@ export const TourService = {
    */
   getTourBySlug: async (slug) => {
     try {
+      console.log(`Fetching tour with slug: ${slug}`);
+      // Update to use the endpoint defined in the Flask API
       const response = await api.get(`/tour/${slug}`);
+      console.log('Tour data received:', response.data);
       return response.data;
     } catch (error) {
       console.error(`Error fetching tour with slug ${slug}:`, error);
+      if (error.response) {
+        console.error('Response status:', error.response.status);
+        console.error('Response data:', error.response.data);
+      }
       throw error;
     }
   },
@@ -109,7 +116,10 @@ export const TourService = {
    */
   getFilteredTours: async (filters) => {
     try {
-      const response = await api.post('/filtered-tours', filters);
+      // Use GET method with query parameters for filtering
+      const response = await api.get('/tours', { params: filters });
+      
+      // Return the data from the response
       return response.data;
     } catch (error) {
       console.error('Error fetching filtered tours:', error);

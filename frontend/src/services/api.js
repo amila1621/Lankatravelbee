@@ -30,9 +30,14 @@ axiosInstance.interceptors.response.use(
   (response) => response,
   (error) => {
     // Handle common errors (401, 403, 500, etc.)
-    if (error.response && error.response.status === 401) {
-      // Handle unauthorized - redirect to login
-      window.location.href = '/login';
+    if (error.response) {
+      if (error.response.status === 401) {
+        // Handle unauthorized - redirect to login
+        window.location.href = '/login';
+      } else if (error.response.status === 503) {
+        // Handle maintenance mode
+        window.location.href = '/maintenance';
+      }
     }
     return Promise.reject(error);
   }

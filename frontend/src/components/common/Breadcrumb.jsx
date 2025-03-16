@@ -40,16 +40,16 @@ const Breadcrumb = ({
   );
 
 return (
-    <div className={`${showBackground ? bgColor : ''} py-4 mt-[60px] md:mt-[80px]`}>
+    <div className={`${showBackground ? bgColor : ''} py-4 mt-[60px] md:mt-[80px] rounded-lg`}>
         <div className="container mx-auto px-4">
             <div className="flex flex-col md:flex-row justify-between items-start md:items-center">
-                <h1 className="text-2xl font-bold mb-2 md:mb-0">{currentPageTitle}</h1>
+                <h1 className="font-bold text-black mb-2 md:mb-0">{currentPageTitle}</h1>
                 
                 <nav className="flex" aria-label="Breadcrumb">
                     <ol className="inline-flex items-center space-x-1 md:space-x-3">
                         <li className="inline-flex items-center">
-                            <Link to="/" className={`inline-flex items-center ${textColor} hover:text-primary`}>
-                                <svg className="w-4 h-4 mr-2" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                            <Link to="/" className={`inline-flex items-center text-sm ${textColor} hover:text-primary`}>
+                                <svg className="w-3 h-3 mr-2" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
                                     <path d="M10.707 2.293a1 1 0 00-1.414 0l-7 7a1 1 0 001.414 1.414L4 10.414V17a1 1 0 001 1h2a1 1 0 001-1v-2a1 1 0 011-1h2a1 1 0 011 1v2a1 1 0 001 1h2a1 1 0 001-1v-6.586l.293.293a1 1 0 001.414-1.414l-7-7z"></path>
                                 </svg>
                                 Home
@@ -59,15 +59,15 @@ return (
                         {breadcrumbItems.map((item, index) => (
                             <li key={index}>
                                 <div className="flex items-center">
-                                    <svg className="w-6 h-6 text-gray-400" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
+                                    <svg className="w-4 h-4 text-gray-400" fill="currentColor" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg">
                                         <path fillRule="evenodd" d="M7.293 14.707a1 1 0 010-1.414L10.586 10 7.293 6.707a1 1 0 011.414-1.414l4 4a1 1 0 010 1.414l-4 4a1 1 0 01-1.414 0z" clipRule="evenodd"></path>
                                     </svg>
                                     {index === breadcrumbItems.length - 1 ? (
-                                        <span className={`ml-1 font-medium ${textColor}`}>{item.name}</span>
+                                        <span className={`ml-1 text-sm font-medium ${textColor}`}>{item.name}</span>
                                     ) : (
                                         <Link 
                                             to={item.path} 
-                                            className={`ml-1 ${textColor} hover:text-primary`}
+                                            className={`ml-1 text-sm ${textColor} hover:text-primary`}
                                         >
                                             {item.name}
                                         </Link>
