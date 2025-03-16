@@ -1,6 +1,7 @@
 import { useState, useEffect } from 'react';
 import { motion } from 'framer-motion';
 import TourCard from '@/components/tours/TourCard';
+import Breadcrumb from '@/components/common/Breadcrumb';
 
 export const LuxuryTours = () => {
   const [tours, setTours] = useState([]);
@@ -54,6 +55,15 @@ export const LuxuryTours = () => {
 
   return (
     <div className="min-h-screen bg-gray-50">
+      {/* Breadcrumb */}
+      <Breadcrumb 
+        title="Luxury Tours"
+        items={[
+          { name: 'Tour Packages', path: '/tour-packages' },
+          { name: 'Luxury Tours', path: '/tour-packages/luxury' }
+        ]}
+      />
+
       <div className="container mx-auto px-4 py-12">
         <motion.h1 
           initial={{ opacity: 0, y: -20 }}

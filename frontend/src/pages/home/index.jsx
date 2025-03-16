@@ -43,7 +43,7 @@ const HomePage = () => {
       {/* <Testimonials /> */}
       
       {/* Recent Blogs */}
-      <RecentBlogs />
+      {/* <RecentBlogs /> */}
       
       {/* Newsletter Section */}
       {/* <NewsletterSection /> */}
