@@ -216,7 +216,7 @@ const Footer = () => {
         </div>
         
         {/* Payment methods and certification badges */}
-        <div className="border-t border-gray-700/30 py-8">
+        {/* <div className="border-t border-gray-700/30 py-8">
           <div className="flex flex-col md:flex-row justify-between items-center gap-6">
             <div>
               <h4 className="text-white font-medium mb-4 text-center md:text-left">We Accept</h4>
@@ -241,7 +241,7 @@ const Footer = () => {
             </div>
           </div>
         </div>
-        
+         */}
         {/* Copyright */}
         <div className="border-t border-gray-700/30 py-6">
           <div className="flex flex-col md:flex-row justify-between items-center">
