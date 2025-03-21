@@ -2,7 +2,7 @@ import { useState, useEffect } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FaBars, FaTimes, FaPhone, FaEnvelope } from 'react-icons/fa';
-import { IoIosArrowDown } from 'react-icons/io';
+import { IoIosArrowDown } from 'react-icons/io'; 
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -101,15 +101,15 @@ const Navbar = () => {
           <div className="container mx-auto px-4">
             <div className="flex justify-between items-center">
           {/* Logo */}
-            <Link to="/" className="z-[60] relative">
-              <img 
-                src={scrolled ? "/src/assets/images/logo.png" : "/src/assets/images/logo-white.png"} 
-                alt="Lanka Travel Bee" 
-                className="h-10 md:h-12" 
-              />
-            </Link>
+                <Link to="/" className="z-[60] relative">
+                  <img 
+                  src={scrolled ? "/src/assets/images/Travel_Bee_Logo.png" : "/src/assets/images/Travel_Bee_Logo.png"} 
+                  alt="Lanka Travel Bee" 
+                  className="h-10" 
+                  />
+                </Link>
 
-            {/* Desktop Navigation */}
+                {/* Desktop Navigation */}
             <nav className="hidden md:flex items-center">
               <ul className="flex space-x-1">
                 {navItems.map((item, index) => (

@@ -77,6 +77,7 @@ const Hero = () => {
             transition={{ delay: 0.4 }}
             className="text-base md:text-lg text-white/80 mb-10 md:mb-12 font-light tracking-wider"
           >
+            
             Crafting Unforgettable Journeys Since 2020
           </motion.p>
           

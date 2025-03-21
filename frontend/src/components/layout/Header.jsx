@@ -85,7 +85,7 @@ const Header = () => {
     description: "Discover Sri Lanka with Lanka Travel Bee. Personalized tour packages, car rentals, and authentic travel experiences across the beautiful island.",
     keywords: "Sri Lanka tours, Sri Lanka travel, Lanka Travel Bee, tour packages, car rental sri lanka",
     canonicalUrl: "https://lankatravelbee.com",
-    ogImage: "/src/assets/images/lanka-travel-bee-og.jpg"
+    ogImage: "/src/assets/images/lanka_travel_bee_op.png"
   };
 
   return (
@@ -119,7 +119,12 @@ const Header = () => {
               "@type": "TravelAgency",
               "name": "Lanka Travel Bee",
               "url": "${seoData.canonicalUrl}",
-              "logo": "${seoData.canonicalUrl}/src/assets/images/logo.png",
+              "logo": "${seoData.canonicalUrl}/src/assets/images/Travel_Bee_Logo.png",
+              "sameAs": [
+                "https://www.facebook.com/lankatravelbee",
+                "https://www.instagram.com/lankatravelbee",
+                "https://twitter.com/lankatravelbee"
+              ],
               "description": "${seoData.description}",
               "address": {
                 "@type": "PostalAddress",

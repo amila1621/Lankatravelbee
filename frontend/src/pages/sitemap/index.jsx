@@ -1,21 +1,44 @@
+import React, { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
+
 export const Sitemap = () => {
-    return (
-        <footer className="bg-gray-800 text-white py-8">
-          <div className="container mx-auto px-4">
-            <div className="flex flex-wrap justify-between">
-              <div className="w-full md:w-1/4 mb-6 md:mb-0">
-                <h3 className="text-xl font-semibold mb-4">Lanka Travel Bee</h3>
-                <p>Your trusted partner for Sri Lankan adventures.</p>
-              </div>
-              {/* Other footer content */}
-            </div>
-            <div className="border-t border-gray-700 mt-8 pt-8 text-center">
-              <p>© {new Date().getFullYear()} Lanka Travel Bee. All rights reserved.</p>
-            </div>
+  const [routes, setRoutes] = useState([
+    { path: '/', label: 'Home' },
+    { path: '/about', label: 'About Us' },
+    { path: '/services', label: 'Services' },
+    { path: '/destinations', label: 'Destinations' },
+    { path: '/packages', label: 'Tour Packages' },
+    { path: '/contact', label: 'Contact Us' },
+    // Add more routes as needed
+  ]);
+
+  return (
+    <div className="container mx-auto px-4 py-8">
+      <h1 className="text-3xl font-bold mb-6">Sitemap</h1>
+      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+        {routes.map((route) => (
+          <div key={route.path} className="bg-white p-4 rounded shadow">
+            <Link to={route.path} className="text-blue-600 hover:underline">
+              {route.label}
+            </Link>
           </div>
-        </footer>
-      );
-  };
+        ))}
+      </div>
+      <div className="mt-8">
+        <p>
+          Looking for our sitemap.xml? It's available at{" "}
+          <a 
+            href="/sitemap.xml" 
+            target="_blank" 
+            rel="noopener noreferrer"
+            className="text-blue-600 hover:underline"
+          >
+            /sitemap.xml
+          </a>
+        </p>
+      </div>
+    </div>
+  );
+};
 
-
-  export default Sitemap;
+export default Sitemap;
