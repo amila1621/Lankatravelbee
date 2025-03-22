@@ -103,7 +103,7 @@ export const RequestQuote = () => {
     try {
       const sanitizedData = sanitizeData(formData);
       
-      const response = await fetch(`${import.meta.env.VITE_API_BASE_URL}/quotes`, {
+        const response = await fetch(`${import.meta.env.VITE_API_BASE_URL}/quotes`, {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
@@ -167,20 +167,19 @@ export const RequestQuote = () => {
       </Helmet>
       
       {/* Breadcrumb Navigation */}
-      <Breadcrumb 
-        title="Request a Quote"
-        items={[
-          { name: 'Home', path: '/' },
-          { name: 'Request a Quote', path: '/request-quote' }
-        ]}
-      />
+      <div className="bg-gradient-to-r from-primary to-primary/80 text-white">
+              <div className="container mx-auto rounded-lg px-4 py-8 md:py-12">
+                <Breadcrumb/>
+              </div>
+            </div>
+    
 
       <motion.div 
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
         className="container mx-auto px-4 py-8"
       >
-        <h2 className="text-2xl font-bold mb-6 text-gray-800">Request a Quote</h2>
+        {/* <h2 className="text-2xl font-bold mb-6 text-gray-800">Request a Quote</h2> */}
         
         {showAlert && (
           <div className="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-4">
