@@ -77,15 +77,7 @@ export const EconomyTours = () => {
       {/* Hero Section with Breadcrumb */}
       <div className="bg-gradient-to-r from-lime-600 to-lime-500 text-white">
         <div className="container mx-auto rounded-lg px-4 py-8 md:py-12">
-          <Breadcrumb 
-            title="Economy Tours"
-            items={[
-              { name: 'Home', path: '/' },
-              { name: 'Tour Packages', path: '/tour-packages' },
-              { name: 'Economy Tours', path: '/tour-packages/economy' }
-            ]}
-            lightMode
-          />
+          <Breadcrumb/>
         </div>
       </div>
 

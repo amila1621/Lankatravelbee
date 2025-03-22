@@ -127,14 +127,7 @@ export const CarRentals = () => {
         {/* Hero Section with Breadcrumb */}
         <div className="bg-gradient-to-r from-primary to-primary/80 text-white">
           <div className="container mx-auto rounded-lg px-4 py-8 md:py-12">
-            <Breadcrumb 
-              title="Car Rentals"
-              items={[
-                { name: 'Home', path: '/' },
-                { name: 'Car Rentals', path: '/car-rentals' }
-              ]}
-              lightMode
-            />
+            <Breadcrumb />
           </div>
         </div>
 

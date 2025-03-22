@@ -15,15 +15,7 @@ const PodiRidePage = () => {
       {/* Hero Section with Breadcrumb */}
       <div className="bg-gradient-to-r from-amber-600 to-amber-500 text-white">
         <div className="container mx-auto rounded-lg px-4 py-8 md:py-12">
-          <Breadcrumb 
-            title="Podi Ride"
-            items={[
-              { name: 'Home', path: '/' },
-              { name: 'Special Tours', path: '/special-tours' },
-              { name: 'Podi Ride', path: '/special-tours/podi-ride' }
-            ]}
-            lightMode
-          />
+          <Breadcrumb  />
         </div>
       </div>
       

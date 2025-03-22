@@ -222,14 +222,7 @@ const TourPackages = () => {
         {/* Hero Section with Breadcrumb */}
         <div className="bg-gradient-to-r from-lime-600 to-lime-500 text-white">
           <div className="container mx-auto rounded-lg px-4 py-8 md:py-12">
-            <Breadcrumb 
-              title="Tour Packages"
-              items={[
-                { name: 'Home', path: '/' },
-                { name: 'Tour Packages', path: '/tour-packages' }
-              ]}
-              lightMode
-            />
+            <Breadcrumb />
           </div>
         </div>
 

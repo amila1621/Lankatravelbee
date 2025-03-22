@@ -15,15 +15,7 @@ const FoodTourPage = () => {
       {/* Hero Section with Breadcrumb */}
       <div className="bg-gradient-to-r from-lime-600 to-lime-500 text-white">
         <div className="container mx-auto rounded-lg px-4 py-8 md:py-12">
-          <Breadcrumb 
-            title="Authentic Food Tour"
-            items={[
-              { name: 'Home', path: '/' },
-              { name: 'Special Tours', path: '/special-tours' },
-              { name: 'Food Tour', path: '/special-tours/food-tour' }
-            ]}
-            lightMode
-          />
+          <Breadcrumb />
         </div>
       </div>
       
