@@ -441,3 +441,159 @@ def get_category_tours(category_id):
             'message': str(e),
             'type': str(type(e).__name__)
         }), 500
+
+@api.route('/tour-categories/<string:parent_slug>/subcategories')
+def get_subcategories_by_parent(parent_slug):
+    """Get subcategories for a specific parent category by slug"""
+    try:
+        # Find the parent category by slug
+        parent_category = TourParentCategory.query.filter_by(slug=parent_slug).first_or_404()
+        
+        # Get its subcategories
+        subcategories = parent_category.subcategories
+        
+        result = {
+            'parent': {
+                'id': parent_category.id,
+                'name': parent_category.name,
+                'slug': parent_category.slug
+            },
+            'subcategories': []
+        }
+        
+        for subcategory in subcategories:
+            # Count tours in this subcategory
+            tour_count = Tour.query.filter_by(subcategory_id=subcategory.id).count()
+            
+            result['subcategories'].append({
+                'id': subcategory.id,
+                'name': subcategory.name,
+                'slug': subcategory.slug,
+                'image': subcategory.image,
+                'tourCount': tour_count
+            })
+        
+        return jsonify(result)
+        
+    except Exception as e:
+        import traceback
+        print(f"Error in get_subcategories_by_parent: {str(e)}")
+        print(traceback.format_exc())
+        return jsonify({
+            'error': 'Internal server error',
+            'message': str(e),
+            'type': str(type(e).__name__)
+        }), 500
+
+@api.route('/tour-packages/<string:category_slug>')
+def get_tours_by_category_slug(category_slug):
+    """Get tours by category slug"""
+    try:
+        # Find the parent category by slug
+        parent_category = TourParentCategory.query.filter_by(slug=category_slug).first_or_404()
+        
+        # Get subcategory IDs for this parent
+        subcategory_ids = [sc.id for sc in parent_category.subcategories]
+        
+        # Find all tours belonging to these subcategories
+        tours = Tour.query.filter(Tour.subcategory_id.in_(subcategory_ids)).all()
+        
+        result = []
+        for tour in tours:
+            result.append({
+                'id': tour.id,
+                'title': tour.title,
+                'subtitle': tour.subtitle if tour.subtitle else "",
+                'slug': tour.slug,
+                'duration': tour.duration if tour.duration else "",
+                'image': tour.image if tour.image else "",
+                'subcategory': tour.subcategory.name if tour.subcategory else "Uncategorized",
+                'price': tour.price if hasattr(tour, 'price') else None
+            })
+        
+        return jsonify(result)
+        
+    except Exception as e:
+        import traceback
+        print(f"Error in get_tours_by_category_slug: {str(e)}")
+        print(traceback.format_exc())
+        return jsonify({
+            'error': 'Internal server error',
+            'message': str(e),
+            'type': str(type(e).__name__)
+        }), 500
+
+@api.route('/tours/featured')
+def get_featured_tours():
+    """Get featured or popular tours"""
+    try:
+        limit = request.args.get('limit', 6, type=int)
+        
+        # Get tours with highest views
+        tours = Tour.query.order_by(Tour.views.desc()).limit(limit).all()
+        
+        result = []
+        for tour in tours:
+            result.append({
+                'id': tour.id,
+                'title': tour.title,
+                'subtitle': tour.subtitle if tour.subtitle else "",
+                'slug': tour.slug,
+                'duration': tour.duration if tour.duration else "",
+                'image': tour.image if tour.image else "",
+                'subcategory': tour.subcategory.name if tour.subcategory else "Uncategorized",
+                'price': tour.price if hasattr(tour, 'price') else None
+            })
+        
+        return jsonify(result)
+        
+    except Exception as e:
+        import traceback
+        print(f"Error in get_featured_tours: {str(e)}")
+        print(traceback.format_exc())
+        return jsonify({
+            'error': 'Internal server error',
+            'message': str(e),
+            'type': str(type(e).__name__)
+        }), 500
+
+@api.route('/tours/search')
+def search_tours():
+    """Search tours by keyword"""
+    try:
+        query = request.args.get('query', '')
+        
+        if not query or len(query) < 2:
+            return jsonify([])
+        
+        # Search in tour titles and descriptions
+        tours = Tour.query.filter(
+            db.or_(
+                Tour.title.ilike(f'%{query}%'),
+                Tour.description.ilike(f'%{query}%')
+            )
+        ).all()
+        
+        result = []
+        for tour in tours:
+            result.append({
+                'id': tour.id,
+                'title': tour.title,
+                'subtitle': tour.subtitle if tour.subtitle else "",
+                'slug': tour.slug,
+                'duration': tour.duration if tour.duration else "",
+                'image': tour.image if tour.image else "",
+                'subcategory': tour.subcategory.name if tour.subcategory else "Uncategorized"
+            })
+        
+        return jsonify(result)
+        
+    except Exception as e:
+        import traceback
+        print(f"Error in search_tours: {str(e)}")
+        print(traceback.format_exc())
+        return jsonify({
+            'error': 'Internal server error',
+            'message': str(e),
+            'type': str(type(e).__name__)
+        }), 500

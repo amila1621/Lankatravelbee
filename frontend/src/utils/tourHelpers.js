@@ -39,6 +39,17 @@ export const getDuration = (title, defaultDuration) => {
 };
 
 export const getImageUrl = (image) => {
-  if (!image) return '/src/assets/images/default-tour.jpg';
-  return image.startsWith('http') ? image : `http://127.0.0.1:5000${image}`;
+  if (!image) return '/static/images/default_tour_image.jpg';
+  
+  // If it's already a full URL, return it as is
+  if (image.startsWith('http')) return image;
+  
+  // If it's a path starting with /static/, return it as is
+  if (image.startsWith('/static/')) return image;
+  
+  // If it's just a filename, prepend the uploads path
+  if (!image.includes('/')) return `/static/uploads/${image}`;
+  
+  // Otherwise, return the image as is
+  return image;
 };

@@ -111,4 +111,4 @@ def load_user(user_id):
 
 logger.debug("Importing models")
 from . import models
-logger.debug("Models imported") 
+logger.debug("Models imported")

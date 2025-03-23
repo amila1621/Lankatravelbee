@@ -3,12 +3,18 @@ import api from './api';
 
 export const CarService = {
   // Get all cars
-  getAllCars: async () => {
+  getAllCars: async (params = {}) => {
     try {
-      const response = await api.get('/cars');
+      console.log('Fetching all cars with params:', params);
+      const response = await api.get('/cars', { params });
+      console.log('Cars API response:', response.data);
       return response.data;
     } catch (error) {
       console.error('Error fetching cars:', error);
+      if (error.response) {
+        console.error('Response status:', error.response.status);
+        console.error('Response data:', error.response.data);
+      }
       throw error;
     }
   },
@@ -16,7 +22,9 @@ export const CarService = {
   // Get cars by category
   getCarsByCategory: async (category) => {
     try {
-      const response = await api.get(`/cars/category/${category}`);
+      // Using the main cars endpoint with category as a query parameter
+      // instead of a separate endpoint to match your API implementation
+      const response = await api.get('/cars', { params: { category } });
       return response.data;
     } catch (error) {
       console.error(`Error fetching cars for category ${category}:`, error);
