@@ -44,12 +44,6 @@ export const getImageUrl = (image) => {
   // If it's already a full URL, return it as is
   if (image.startsWith('http')) return image;
   
-  // If it's a path starting with /static/, return it as is
-  if (image.startsWith('/static/')) return image;
-  
-  // If it's just a filename, prepend the uploads path
-  if (!image.includes('/')) return `/static/uploads/${image}`;
-  
-  // Otherwise, return the image as is
-  return image;
+  // Otherwise prepend the backend URL
+  return `${import.meta.env.VITE_BACKEND_URL || ''}${image}`;
 };

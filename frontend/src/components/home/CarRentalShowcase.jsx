@@ -9,15 +9,15 @@ const vehicleCategories = [
     icon: Car,
     description: 'Comfortable cars for small groups and families',
     slug: 'Car',
-    bgImage: '/src/assets/images/cars/car.webp'  // Add your image paths
+    bgImage: '/static/images/cars/car.webp'  // Updated path
   },
   {
     id: 2,
     name: 'Luxury Cars',
     icon: Car,
     description: 'Premium vehicles for a luxurious experience',
-    slug: 'Luxury Car',
-    bgImage: '/src/assets/images/cars/car.webp'
+    slug: 'Luxury_Car',
+    bgImage: '/static/images/cars/luxury-car.webp'  // Updated path
   },
   {
     id: 3,
@@ -25,7 +25,7 @@ const vehicleCategories = [
     icon: Truck,
     description: 'Spacious vans for larger groups',
     slug: 'Van',
-    bgImage: '/src/assets/images/cars/van.webp'
+    bgImage: '/static/images/cars/van.webp'  // Updated path
   },
   {
     id: 4,
@@ -33,7 +33,7 @@ const vehicleCategories = [
     icon: Bus,
     description: 'Buses for large groups and tours',
     slug: 'Bus',
-    bgImage: '/src/assets/images/cars/bus.avif'
+    bgImage: '/static/images/cars/bus.jpg'  // Updated path and extension
   }
 ];
 

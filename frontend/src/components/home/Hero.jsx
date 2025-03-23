@@ -7,7 +7,7 @@ const Hero = () => {
   
   const slides = [
     {
-      image: '/src/assets/images/Srilankan-elephants.avif',
+      image: '/src/assets/images/Srilankan-elephants.jpg',  // Fixed extension
       title: 'Discover the Beauty of Sri Lanka',
       subtitle: 'Pristine beaches and coastal wonders'
     },

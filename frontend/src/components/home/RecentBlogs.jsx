@@ -8,7 +8,7 @@ const RecentBlogs = () => {
       title: 'Leopards in Sri Lanka: A Safari Adventure of a Lifetime',
       slug: 'leopards-in-sri-lanka-a-safari-adventure-of-a-lifetime',
       excerpt: 'Discover the thrill of spotting the elusive Sri Lankan leopard in its natural habitat. Learn about the best national parks and safari tips for wildlife enthusiasts.',
-      image: '/src/assets/images/blog-leopards.jpg',
+      image: '/static/images/blog-leopards.jpg',  // Fixed path
       date: 'February 2, 2025',
       readTime: '5 min read'
     },
@@ -17,7 +17,7 @@ const RecentBlogs = () => {
       title: 'Exploring the Best Beaches of Sri Lanka: A Paradise for Beach Lovers',
       slug: 'exploring-the-best-beaches-of-sri-lanka-a-paradise-for-beach-lovers',
       excerpt: 'From the golden sands of Bentota to the whale-watching shores of Mirissa, explore Sri Lanka\'s most stunning beaches and coastal activities.',
-      image: '/src/assets/images/blog-beaches.jpg',
+      image: '/static/images/blog-beaches.jpg',  // Fixed path
       date: 'January 18, 2025',
       readTime: '6 min read'
     },
@@ -26,7 +26,7 @@ const RecentBlogs = () => {
       title: 'Sigiriya: A UNESCO Heritage Site and the Ravana\'s Palace',
       slug: 'sigiriya-a-unesco-heritage-site-and-the-ravana-s-palace',
       excerpt: 'Uncover the mysteries of the ancient rock fortress of Sigiriya, its impressive frescoes, and the legends surrounding this iconic Sri Lankan landmark.',
-      image: '/src/assets/images/blog-sigiriya.jpg',
+      image: '/static/images/blog-sigiriya.jpg',  // Fixed path
       date: 'January 5, 2025',
       readTime: '7 min read'
     }

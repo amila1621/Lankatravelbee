@@ -22,8 +22,8 @@ const Footer = () => {
         { text: 'Value Tours', url: '/tour-packages/value' },
         { text: 'Luxury Tours', url: '/tour-packages/luxury' },
         { text: 'Special Tours', url: '/tour-packages/special' },
-        { text: 'Honeymoon Packages', url: '/filtered-tours?type=honeymoon' },
-        { text: 'Family Tours', url: '/filtered-tours?type=family' }
+        { text: 'Honeymoon Packages', url: '/tour-packages?type=honeymoon' },  // Fixed query param path
+        { text: 'Family Tours', url: '/tour-packages?type=family' }  // Fixed query param path
       ]
     },
     {
