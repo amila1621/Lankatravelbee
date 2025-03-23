@@ -6,7 +6,7 @@ const DestinationHighlights = () => {
     {
       id: 1,
       name: 'Sigiriya',
-      image: '/src/assets/images/destination-sigiriya.jpg',
+      image: '/static/images/destination-sigiriya.jpg',  // Updated path
       description: 'Ancient rock fortress with spectacular views',
       linkTo: '/filtered-tours?destination=sigiriya'
     },
@@ -92,7 +92,7 @@ const DestinationHighlights = () => {
         
         <div className="text-center mt-12">
           <Link
-            to="/sri-Lanka"
+            to="/filtered-tours"  // Fixed link to available route
             className="inline-block bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-8 rounded-full transition-colors shadow-md"
           >
             Explore All Destinations

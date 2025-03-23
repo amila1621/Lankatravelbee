@@ -39,6 +39,11 @@ export const getDuration = (title, defaultDuration) => {
 };
 
 export const getImageUrl = (image) => {
-  if (!image) return '/src/assets/images/default-tour.jpg';
-  return image.startsWith('http') ? image : `http://127.0.0.1:5000${image}`;
+  if (!image) return '/static/images/default_tour_image.jpg';
+  
+  // If it's already a full URL, return it as is
+  if (image.startsWith('http')) return image;
+  
+  // Otherwise prepend the backend URL
+  return `${import.meta.env.VITE_BACKEND_URL || ''}${image}`;
 };

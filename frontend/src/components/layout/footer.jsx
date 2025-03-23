@@ -22,8 +22,8 @@ const Footer = () => {
         { text: 'Value Tours', url: '/tour-packages/value' },
         { text: 'Luxury Tours', url: '/tour-packages/luxury' },
         { text: 'Special Tours', url: '/tour-packages/special' },
-        { text: 'Honeymoon Packages', url: '/filtered-tours?type=honeymoon' },
-        { text: 'Family Tours', url: '/filtered-tours?type=family' }
+        { text: 'Honeymoon Packages', url: '/tour-packages?type=honeymoon' },  // Fixed query param path
+        { text: 'Family Tours', url: '/tour-packages?type=family' }  // Fixed query param path
       ]
     },
     {
@@ -215,33 +215,6 @@ const Footer = () => {
           </div>
         </div>
         
-        {/* Payment methods and certification badges */}
-        {/* <div className="border-t border-gray-700/30 py-8">
-          <div className="flex flex-col md:flex-row justify-between items-center gap-6">
-            <div>
-              <h4 className="text-white font-medium mb-4 text-center md:text-left">We Accept</h4>
-              <div className="flex flex-wrap justify-center md:justify-start gap-3">
-                {['Visa', 'Mastercard', 'PayPal', 'American Express'].map(card => (
-                  <div key={card} className="bg-gray-800/50 p-2 rounded-md h-10 w-16 flex items-center justify-center text-white text-xs">
-                    {card}
-                  </div>
-                ))}
-              </div>
-            </div>
-            
-            <div>
-              <h4 className="text-white font-medium mb-4 text-center md:text-left">Certified By</h4>
-              <div className="flex flex-wrap justify-center md:justify-start gap-3">
-                {['SLTDA', 'TrustPilot'].map(cert => (
-                  <div key={cert} className="bg-gray-800/50 p-2 rounded-md h-10 w-32 flex items-center justify-center text-white text-xs">
-                    {cert}
-                  </div>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-         */}
         {/* Copyright */}
         <div className="border-t border-gray-700/30 py-6">
           <div className="flex flex-col md:flex-row justify-between items-center">

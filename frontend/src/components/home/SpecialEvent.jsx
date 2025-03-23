@@ -76,7 +76,7 @@ const SpecialEventSlider = () => {
       title: "Authentic Food Tour",
       subtitle: "Experience the taste of Sri Lanka",
       imageUrl: "src/assets/images/food-tour.jpg",
-      linkUrl: "/special-events/food-tour",
+      linkUrl: "/special-tours/food-tour",  // Fixed path
       accentColor: "lime",
       icon: (
         <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -89,7 +89,7 @@ const SpecialEventSlider = () => {
       title: "Wellness Program",
       subtitle: "Rejuvenate mind, body & soul",
       imageUrl: "src/assets/images/wellness.jpg",
-      linkUrl: "/special-events/wellness",
+      linkUrl: "/special-tours/wellness",  // Fixed path
       accentColor: "teal",
       icon: (
         <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
@@ -102,7 +102,7 @@ const SpecialEventSlider = () => {
       title: "Podi Ride",
       subtitle: "Backpacker-friendly bus transport",
       imageUrl: "src/assets/images/podi-ride.jpg",
-      linkUrl: "/special-events/podi-ride",
+      linkUrl: "/special-tours/podi-ride",  // Fixed path
       accentColor: "amber",
       icon: (
         <svg xmlns="http://www.w3.org/2000/svg" className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">

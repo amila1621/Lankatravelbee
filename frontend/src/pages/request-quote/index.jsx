@@ -6,6 +6,7 @@ import { useNavigate, useLocation } from 'react-router-dom';
 import "react-datepicker/dist/react-datepicker.css";
 import Breadcrumb from '@/components/common/Breadcrumb';
 import { Helmet } from 'react-helmet';
+import { TourService } from '@/services/tour';
 
 export const RequestQuote = () => {
   const navigate = useNavigate();
@@ -103,22 +104,9 @@ export const RequestQuote = () => {
     try {
       const sanitizedData = sanitizeData(formData);
       
-        const response = await fetch(`${import.meta.env.VITE_API_BASE_URL}/quotes`, {
-        method: 'POST',
-        headers: {
-          'Content-Type': 'application/json',
-          'X-CSRF-Token': document.querySelector('meta[name="csrf-token"]')?.content,
-        },
-        credentials: 'include',
-        body: JSON.stringify({
-          ...sanitizedData,
-        }),
-      });
-
-      if (!response.ok) {
-        throw new Error('Submission failed');
-      }
-
+      // Use the tour service instead of direct fetch
+      await TourService.submitInquiry(sanitizedData);
+      
       // Navigate to thank you page with form data
       navigate('/request-quote/thank-you', { 
         state: { formData: sanitizedData }
@@ -168,12 +156,11 @@ export const RequestQuote = () => {
       
       {/* Breadcrumb Navigation */}
       <div className="bg-gradient-to-r from-primary to-primary/80 text-white">
-              <div className="container mx-auto rounded-lg px-4 py-8 md:py-12">
-                <Breadcrumb/>
-              </div>
-            </div>
+        <div className="container mx-auto rounded-lg px-4 py-8 md:py-12">
+          <Breadcrumb/>
+        </div>
+      </div>
     
-
       <motion.div 
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}

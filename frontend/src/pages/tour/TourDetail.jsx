@@ -9,6 +9,7 @@ const TourDetail = () => {
   const [tour, setTour] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
+  const [activeTab, setActiveTab] = useState('description');
 
   useEffect(() => {
     const fetchTourData = async () => {
@@ -28,14 +29,15 @@ const TourDetail = () => {
         setLoading(false);
       }
     };
-
+    
     fetchTourData();
   }, [slug]);
-
+  
   if (loading) {
     return (
       <div className="container mx-auto py-12 text-center">
         <div className="w-12 h-12 border-4 border-primary border-t-transparent rounded-full animate-spin mx-auto"></div>
+        <p className="mt-4 text-gray-600">Loading tour details...</p>
       </div>
     );
   }
@@ -46,6 +48,9 @@ const TourDetail = () => {
         <div className="bg-red-100 border border-red-400 text-red-700 px-4 py-3 rounded" role="alert">
           {error}
         </div>
+        <Link to="/tour-packages" className="mt-4 inline-block px-6 py-2 bg-primary text-white rounded hover:bg-primary-dark">
+          Back to Tours
+        </Link>
       </div>
     );
   }
@@ -56,8 +61,8 @@ const TourDetail = () => {
         <div className="bg-yellow-100 border border-yellow-400 text-yellow-700 px-4 py-3 rounded" role="alert">
           Tour not found.
         </div>
-        <Link to="/tour-packages" className="mt-4 inline-flex items-center justify-center px-5 py-2 bg-primary text-white rounded-md hover:bg-primary-color-hover transition-colors">
-          Back to Tours
+        <Link to="/tour-packages" className="mt-4 inline-block px-6 py-2 bg-primary text-white rounded hover:bg-primary-dark">
+          Browse Tours
         </Link>
       </div>
     );
@@ -66,108 +71,205 @@ const TourDetail = () => {
   return (
     <>
       <Helmet>
-        <title>{tour.title} - Tour Package | Lanka Travel Bee</title>
-        <meta name="description" content={tour.subtitle || `Experience ${tour.title}, a ${tour.duration} tour in Sri Lanka with Lanka Travel Bee. View itinerary, inclusions and book now.`} />
-        <meta name="keywords" content={`${tour.category} tour, ${tour.title}, Sri Lanka tour package, ${tour.subcategory}, ${tour.duration} Sri Lanka`} />
-        {tour.image && <meta property="og:image" content={`/static/uploads/${tour.image}`} />}
+        <title>{tour.title || 'Tour Detail'} - Lanka Travel Bee</title>
+        <meta 
+          name="description" 
+          content={tour.meta_description || tour.subtitle || `Explore ${tour.title} - A unique Sri Lanka travel experience with Lanka Travel Bee.`} 
+        />
+        <meta 
+          name="keywords" 
+          content={tour.meta_keywords || `Sri Lanka tour, ${tour.title}, travel Sri Lanka, Lanka Travel Bee`} 
+        />
+        {tour.featured_image && (
+          <meta property="og:image" content={tour.featured_image} />
+        )}
       </Helmet>
       
-      <div className="min-h-screen bg-gray-50">
-        {/* Hero Section with Breadcrumb */}
-        <div className="bg-gradient-to-r from-primary to-primary/80 text-white">
-          <div className="container mx-auto rounded-lg px-4 py-8 md:py-12">
-            <Breadcrumb 
-              title={tour.title}
-              items={[
-                { name: 'Home', path: '/' },
-                { name: 'Tour Packages', path: '/tour-packages' },
-                { name: tour.title, path: `/tour/${tour.slug}` }
-              ]}
-              lightMode
-            />
-          </div>
+      <div className="bg-gradient-to-r from-primary to-primary/80 text-white">
+        <div className="container mx-auto px-4 py-6 md:py-8">
+          <Breadcrumb />
         </div>
-
-        <div className="container mx-auto px-4 py-8">
-          <div className="bg-white rounded-lg shadow-lg overflow-hidden">
-            <div className="relative h-64 md:h-96">
+      </div>
+      
+      <div className="container mx-auto px-4 py-6 md:py-8">
+        <div className="bg-white rounded-xl shadow-md overflow-hidden">
+          {tour.image && (
+            <div className="h-56 sm:h-64 md:h-96 w-full">
               <img 
-                src={tour.image} 
-                alt={tour.title}
+                src={`/api/uploads/${tour.image}`} 
+                alt={tour.title} 
                 className="w-full h-full object-cover"
               />
             </div>
-            
-            <div className="p-6">
-              <h1 className="text-3xl font-bold text-gray-800">{tour.title}</h1>
-              <p className="text-lg text-gray-600 mt-2">{tour.subtitle}</p>
+          )}
+          
+          <div className="p-4 md:p-6 lg:p-8">
+            <div className="mb-6">
+              <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-800 mb-2">{tour.title}</h1>
+              {tour.subtitle && (
+                <p className="text-gray-600 text-base md:text-lg mb-4">{tour.subtitle}</p>
+              )}
               
-              <div className="flex flex-wrap gap-4 mt-4">
-                <span className="px-3 py-1 bg-blue-100 text-blue-800 rounded-full text-sm">
-                  {tour.category}
-                </span>
-                <span className="px-3 py-1 bg-green-100 text-green-800 rounded-full text-sm">
-                  {tour.subcategory}
-                </span>
-                <span className="px-3 py-1 bg-purple-100 text-purple-800 rounded-full text-sm">
-                  {tour.duration}
-                </span>
+              <div className="flex flex-wrap items-center gap-2 md:gap-4 mb-4">
+                {tour.duration && (
+                  <div className="flex items-center text-gray-600 text-sm md:text-base">
+                    <svg className="w-4 h-4 md:w-5 md:h-5 mr-1 md:mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z" />
+                    </svg>
+                    <span>{tour.duration}</span>
+                  </div>
+                )}
+                
+                <div className="flex flex-wrap gap-2 mt-1 sm:mt-0">
+                  {tour.category && (
+                    <span className="px-2 py-1 text-xs md:text-sm bg-primary/10 text-primary rounded-full">
+                      {tour.category}
+                    </span>
+                  )}
+                  
+                  {tour.subcategory && (
+                    <span className="px-2 py-1 text-xs md:text-sm bg-blue-50 text-blue-600 rounded-full">
+                      {tour.subcategory}
+                    </span>
+                  )}
+                </div>
               </div>
               
-              <div className="mt-8">
-                <h2 className="text-2xl font-semibold text-gray-800">Description</h2>
-                <div className="mt-4 prose max-w-none" dangerouslySetInnerHTML={{ __html: tour.description }} />
+              {tour.price && (
+                <div className="text-xl md:text-2xl font-bold text-primary mb-4 md:mb-6">
+                  ${tour.price} <span className="text-xs md:text-sm text-gray-500 font-normal">per person</span>
+                </div>
+              )}
+              
+              {/* Mobile Tab Selector */}
+              <div className="md:hidden mb-4">
+                <select 
+                  value={activeTab}
+                  onChange={(e) => setActiveTab(e.target.value)}
+                  className="w-full p-2 border border-gray-300 rounded-md bg-white text-gray-700 focus:outline-none focus:ring-2 focus:ring-primary"
+                >
+                  <option value="description">Overview</option>
+                  {tour.itinerary && <option value="itinerary">Itinerary</option>}
+                  {tour.inclusions && <option value="inclusions">Inclusions</option>}
+                  {tour.exclusions && <option value="exclusions">Exclusions</option>}
+                  {tour.additional_info && <option value="additional_info">Additional Info</option>}
+                </select>
               </div>
               
-              <div className="mt-8">
-                <h2 className="text-2xl font-semibold text-gray-800">Itinerary</h2>
-                {tour.days && tour.days.length > 0 ? (
-                  <div className="mt-4 space-y-6">
-                    {tour.days.map((day) => (
-                      <div key={day.day_number} className="border-l-4 border-indigo-500 pl-4">
-                        <h3 className="text-xl font-medium text-gray-800">
-                          Day {day.day_number}: {day.title}
-                        </h3>
-                        <div className="mt-2 prose" dangerouslySetInnerHTML={{ __html: day.description }} />
-                      </div>
-                    ))}
-                  </div>
-                ) : (
-                  <div className="mt-4 prose max-w-none">
-                    {/* Use itinerary field directly if there are no days */}
-                    <div dangerouslySetInnerHTML={{ __html: tour.itinerary }} />
-                  </div>
+              {/* Desktop Tab Navigation */}
+              <div className="hidden md:block border-b border-gray-200 mb-6">
+                <nav className="flex flex-wrap space-x-4">
+                  <button 
+                    onClick={() => setActiveTab('description')}
+                    className={`py-2 px-1 ${activeTab === 'description' ? 'text-primary border-b-2 border-primary font-medium' : 'text-gray-500 hover:text-primary'}`}
+                  >
+                    Overview
+                  </button>
+                  
+                  {tour.itinerary && (
+                    <button 
+                      onClick={() => setActiveTab('itinerary')}
+                      className={`py-2 px-1 ${activeTab === 'itinerary' ? 'text-primary border-b-2 border-primary font-medium' : 'text-gray-500 hover:text-primary'}`}
+                    >
+                      Itinerary
+                    </button>
+                  )}
+                  
+                  {tour.inclusions && (
+                    <button 
+                      onClick={() => setActiveTab('inclusions')}
+                      className={`py-2 px-1 ${activeTab === 'inclusions' ? 'text-primary border-b-2 border-primary font-medium' : 'text-gray-500 hover:text-primary'}`}
+                    >
+                      Inclusions
+                    </button>
+                  )}
+                  
+                  {tour.exclusions && (
+                    <button 
+                      onClick={() => setActiveTab('exclusions')}
+                      className={`py-2 px-1 ${activeTab === 'exclusions' ? 'text-primary border-b-2 border-primary font-medium' : 'text-gray-500 hover:text-primary'}`}
+                    >
+                      Exclusions
+                    </button>
+                  )}
+                  
+                  {tour.additional_info && (
+                    <button 
+                      onClick={() => setActiveTab('additional_info')}
+                      className={`py-2 px-1 ${activeTab === 'additional_info' ? 'text-primary border-b-2 border-primary font-medium' : 'text-gray-500 hover:text-primary'}`}
+                    >
+                      Additional Info
+                    </button>
+                  )}
+                </nav>
+              </div>
+              
+              {/* Tab content */}
+              <div className="prose prose-sm sm:prose max-w-none">
+                {activeTab === 'description' && (
+                  <div dangerouslySetInnerHTML={{ __html: tour.description }} />
+                )}
+                
+                {activeTab === 'itinerary' && tour.itinerary && (
+                  <div className="space-y-4 md:space-y-6" dangerouslySetInnerHTML={{ __html: tour.itinerary }} />
+                )}
+                
+                {activeTab === 'inclusions' && tour.inclusions && (
+                  <div className="bg-green-50 p-3 md:p-4 rounded" dangerouslySetInnerHTML={{ __html: tour.inclusions }} />
+                )}
+                
+                {activeTab === 'exclusions' && tour.exclusions && (
+                  <div className="bg-red-50 p-3 md:p-4 rounded" dangerouslySetInnerHTML={{ __html: tour.exclusions }} />
+                )}
+                
+                {activeTab === 'additional_info' && tour.additional_info && (
+                  <div className="bg-gray-50 p-3 md:p-4 rounded" dangerouslySetInnerHTML={{ __html: tour.additional_info }} />
                 )}
               </div>
               
-              {tour.inclusions && (
-                <div className="mt-8">
-                  <h2 className="text-2xl font-semibold text-gray-800">Inclusions</h2>
-                  <div className="mt-4 prose max-w-none" dangerouslySetInnerHTML={{ __html: tour.inclusions }} />
+              {/* Days summary (if available) */}
+              {tour.days && tour.days.length > 0 && activeTab === 'description' && (
+                <div className="mt-6 md:mt-8">
+                  <h3 className="text-lg md:text-xl font-semibold text-gray-800 mb-3 md:mb-4">Tour Schedule</h3>
+                  <div className="space-y-3 md:space-y-4">
+                    {tour.days.map((day, index) => (
+                      <div key={index} className="border-l-4 border-primary pl-3 md:pl-4 py-2">
+                        <h4 className="font-medium text-base md:text-lg">Day {index + 1}</h4>
+                        <p className="text-sm md:text-base text-gray-600">{day}</p>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               )}
+            </div>
+            
+            {/* Call to action buttons */}
+            <div className="mt-6 md:mt-8 flex flex-col sm:flex-row gap-3">
+              <Link
+                to="/request-quote"
+                state={{ tourId: tour.id, tourName: tour.title }}
+                className="w-full sm:w-auto text-center inline-block bg-primary hover:bg-primary-dark text-white font-bold py-3 px-6 md:px-8 rounded-lg transition duration-300"
+              >
+                Request a Quote
+              </Link>
               
-              {tour.exclusions && (
-                <div className="mt-8">
-                  <h2 className="text-2xl font-semibold text-gray-800">Exclusions</h2>
-                  <div className="mt-4 prose max-w-none" dangerouslySetInnerHTML={{ __html: tour.exclusions }} />
-                </div>
-              )}
-              
-              {tour.additional_info && (
-                <div className="mt-8">
-                  <h2 className="text-2xl font-semibold text-gray-800">Additional Information</h2>
-                  <div className="mt-4 prose max-w-none" dangerouslySetInnerHTML={{ __html: tour.additional_info }} />
-                </div>
-              )}
-              
-              <div className="mt-12 bg-gray-50 p-6 rounded-lg">
-                <h2 className="text-2xl font-semibold text-gray-800">Request a Quote</h2>
-                <Link to={`/request-quote?tourId=${tour.id}&tourName=${encodeURIComponent(tour.title)}`} 
-                  className="mt-4 inline-flex items-center justify-center px-5 py-2 bg-primary text-white rounded-md hover:bg-primary-color-hover transition-colors">
-                  Get a Quote
-                </Link>
-              </div>
+              <Link
+                to="/tour-packages"
+                className="w-full sm:w-auto text-center inline-block bg-gray-100 hover:bg-gray-200 text-gray-800 font-bold py-3 px-6 md:px-8 rounded-lg transition duration-300"
+              >
+                Browse More Tours
+              </Link>
+            </div>
+            
+            {/* Sticky mobile CTA */}
+            <div className="md:hidden fixed bottom-0 left-0 right-0 bg-white shadow-lg p-3 border-t border-gray-200 z-10">
+              <Link
+                to="/request-quote"
+                state={{ tourId: tour.id, tourName: tour.title }}
+                className="w-full block text-center bg-primary hover:bg-primary-dark text-white font-bold py-3 rounded-lg transition duration-300"
+              >
+                Request a Quote
+              </Link>
             </div>
           </div>
         </div>

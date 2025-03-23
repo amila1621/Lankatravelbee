@@ -103,7 +103,7 @@ const Navbar = () => {
           {/* Logo */}
                 <Link to="/" className="z-[60] relative">
                   <img 
-                  src={scrolled ? "/src/assets/images/Travel_Bee_Logo.png" : "/src/assets/images/Travel_Bee_Logo.png"} 
+                  src="/static/images/Travel_Bee_Logo.png"  // Fixed path
                   alt="Lanka Travel Bee" 
                   className="h-10" 
                   />

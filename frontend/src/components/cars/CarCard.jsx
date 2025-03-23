@@ -57,7 +57,7 @@ const CarCard = ({
         <div className="flex items-center justify-between space-x-2">
           <button 
             className="flex-1 bg-lime-600 text-white py-2 rounded-lg font-medium hover:bg-lime-700 transition-colors"
-            onClick={() => window.location.href = `/request-quote/${linkUrl}`}
+            onClick={() => window.location.href = `/request-quote?vehicle=${linkUrl}`}  // Fixed path
           >
             Request a Quote
           </button>

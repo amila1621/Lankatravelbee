@@ -15,15 +15,7 @@ const WellnessProgramPage = () => {
       {/* Hero Section with Breadcrumb */}
       <div className="bg-gradient-to-r from-teal-600 to-teal-500 text-white">
         <div className="container mx-auto rounded-lg px-4 py-8 md:py-12">
-          <Breadcrumb 
-            title="Wellness Program"
-            items={[
-              { name: 'Home', path: '/' },
-              { name: 'Special Tours', path: '/special-tours' },
-              { name: 'Wellness Program', path: '/special-tours/wellness-program' }
-            ]}
-            lightMode
-          />
+          <Breadcrumb />
         </div>
       </div>
       
