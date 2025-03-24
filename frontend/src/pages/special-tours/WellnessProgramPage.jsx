@@ -41,7 +41,7 @@ const WellnessProgramPage = () => {
         </div>
         
         {/* Content */}
-        <div className="grid md:grid-cols-2 gap-10">
+        {/* <div className="grid md:grid-cols-2 gap-10">
           <div>
             <h2 className="text-2xl font-bold text-gray-800 mb-4">About this Program</h2>
             <p className="text-gray-600 mb-4">
@@ -111,7 +111,7 @@ const WellnessProgramPage = () => {
               Check Availability
             </button>
           </div>
-        </div>
+        </div> */}
       </div>
     </>
   );

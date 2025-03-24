@@ -158,8 +158,17 @@ const Footer = () => {
                   </svg>
                 </div>
                 <div>
-                  <p className="text-gray-300">123 Travel Street</p>
-                  <p className="text-gray-300">Colombo, Sri Lanka</p>
+                  <p className="text-gray-300"> Lanka Travel Bee</p>
+                  <p className="text-gray-300">No. 68/A, St. Mary's Road, Pallansena North,
+                  </p>
+                  <p className="text-gray-300">Kochchikade, Negombo (11540)</p>
+                  <p className="text-gray-300">Sri Lanka </p>
+                 
+
+
+
+
+
                 </div>
               </div>
               
@@ -170,7 +179,7 @@ const Footer = () => {
                   </svg>
                 </div>
                 <div>
-                  <p className="text-gray-300">+94 11 234 5678</p>
+                  <p className="text-gray-300">+94 77 408 7251</p>
                 </div>
               </div>
               

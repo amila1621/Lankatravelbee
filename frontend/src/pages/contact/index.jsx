@@ -163,7 +163,11 @@ const ContactPage = () => {
                     </div>
                     <div className="ml-4">
                       <h3 className="text-lg font-medium text-gray-900">Address</h3>
-                      <p className="mt-1 text-gray-600">123 Temple Road, Kandy<br />Sri Lanka</p>
+                      <p className="text-gray-300"> Lanka Travel Bee</p>
+                  <p className="text-gray-300">No. 68/A, St. Mary's Road, Pallansena North,
+                  </p>
+                  <p className="text-gray-300">Kochchikade, Negombo (11540)</p>
+                  <p className="text-gray-300">Sri Lanka </p>
                     </div>
                   </div>
                   
@@ -175,7 +179,7 @@ const ContactPage = () => {
                     </div>
                     <div className="ml-4">
                       <h3 className="text-lg font-medium text-gray-900">Phone</h3>
-                      <p className="mt-1 text-gray-600">+94 76 123 4567</p>
+                      <p className="mt-1 text-gray-600">+94 77 408 7251</p>
                     </div>
                   </div>
                   
@@ -202,7 +206,7 @@ const ContactPage = () => {
                       <h3 className="text-lg font-medium text-gray-900">Business Hours</h3>
                       <p className="mt-1 text-gray-600">Monday - Friday: 9:00 AM - 6:00 PM</p>
                       <p className="text-gray-600">Saturday: 9:00 AM - 4:00 PM</p>
-                      <p className="text-gray-600">Sunday: Closed</p>
+                      <p className="text-gray-600">Saturday: 9:00 AM - 4:00 PM</p>
                     </div>
                   </div>
                 </div>
@@ -230,7 +234,7 @@ const ContactPage = () => {
           </div>
             
             {/* Map Section */}
-            <div className="mt-12">
+            {/* <div className="mt-12">
               <h2 className="text-2xl font-semibold mb-6 text-primary">Find Us</h2>
               <div className="w-full h-96 rounded-lg overflow-hidden shadow-md">
                 <iframe 
@@ -243,7 +247,7 @@ const ContactPage = () => {
                   referrerPolicy="no-referrer-when-downgrade"
                 ></iframe>
               </div>
-            </div>
+            </div> */}
           </div>
         </div>
       </div>
