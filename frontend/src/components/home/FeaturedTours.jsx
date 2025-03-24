@@ -58,7 +58,7 @@ const TourCard = ({ tour }) => {
     <div className="bg-white rounded-lg overflow-hidden shadow-lg transition-all duration-300 hover:-translate-y-2 hover:shadow-xl">
       <div className="relative h-60 overflow-hidden">
         <img
-          src={tour.image ? `${tour.image.startsWith('http') ? '' : 'http://127.0.0.1:5000'}${tour.image}` : '/src/assets/images/default-tour.jpg'}
+          src={tour.image || '/src/assets/images/default-tour.jpg'}
           alt={tour.title}
           className="w-full h-full object-cover transition-transform duration-500 hover:scale-110"
         />

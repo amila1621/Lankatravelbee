@@ -41,7 +41,7 @@ const PodiRidePage = () => {
         </div>
         
         {/* Content */}
-        <div className="grid md:grid-cols-2 gap-10">
+        {/* <div className="grid md:grid-cols-2 gap-10">
           <div>
             <h2 className="text-2xl font-bold text-gray-800 mb-4">About Podi Ride</h2>
             <p className="text-gray-600 mb-4">
@@ -111,10 +111,10 @@ const PodiRidePage = () => {
               Check Routes & Availability
             </button>
           </div>
-        </div>
+        </div> */}
         
         {/* Popular routes section */}
-        <div className="mt-12">
+        {/* <div className="mt-12">
           <h3 className="text-2xl font-bold text-gray-800 mb-6">Popular Routes</h3>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
             {['Colombo → Ella', 'Kandy → Sigiriya', 'Galle → Mirissa', 'Negombo → Anuradhapura', 'Ella → Arugam Bay', 'Colombo → Kandy'].map((route, index) => (
@@ -126,7 +126,7 @@ const PodiRidePage = () => {
               </div>
             ))}
           </div>
-        </div>
+        </div> */}
       </div>
     </>
   );
