@@ -89,7 +89,7 @@ export const CarRentals = () => {
   return (
     <>
       <Helmet>
-        <title>Car Rentals - Lanka Travel Bee</title>
+        <title>Rent a Car with Driver - Lanka Travel Bee</title>
         <meta name="description" content="Rent reliable and comfortable vehicles with professional drivers in Sri Lanka. Choose from economy cars to luxury vehicles for your Sri Lanka journey." />
         <meta name="keywords" content="car rental Sri Lanka, hire car with driver, Sri Lanka transportation, luxury car rental Sri Lanka" />
       </Helmet>
@@ -249,7 +249,7 @@ export const CarRentals = () => {
               {filteredCars.map(car => (
                 <div key={car.id} className="bg-white rounded-lg shadow-md overflow-hidden">
                   <img 
-                    src={car.image || '/images/car-placeholder.jpg'} 
+                    src={`https://lankatravelbee.com/static/uploads/${car.image_url}`}
                     alt={car.name} 
                     className="w-full h-40 md:h-48 object-cover"
                   />

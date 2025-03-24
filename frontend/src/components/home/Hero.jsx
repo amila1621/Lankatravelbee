@@ -7,17 +7,17 @@ const Hero = () => {
   
   const slides = [
     {
-      image: '/src/assets/images/Srilankan-elephants.jpg',  // Fixed extension
+      image: '/public/images/Srilankan-elephants.avif',
       title: 'Discover the Beauty of Sri Lanka',
       subtitle: 'Pristine beaches and coastal wonders'
     },
     {
-      image: '/src/assets/images/sasha-set-GURzQwO8Li0-unsplash.jpg',
+      image: '/public/images/sasha-set-GURzQwO8Li0-unsplash.jpg',
       title: 'Experience Rich Culture',
       subtitle: 'Ancient temples and historical sites'
     },
     {
-      image: '/src/assets/images/egle-sidaraviciute-pv-2hRmoJRU-unsplash.jpg',
+      image: '/public/images/egle-sidaraviciute-pv-2hRmoJRU-unsplash.jpg',
       title: 'Explore Natural Wonders',
       subtitle: 'Wildlife safaris and breathtaking landscapes'
     }

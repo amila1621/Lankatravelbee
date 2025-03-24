@@ -9,7 +9,7 @@ const Testimonials = () => {
       id: 1,
       name: 'James Wilson',
       country: 'United Kingdom',
-      image: '/src/assets/images/testimonial-1.jpg',
+      image: '/public/images/testimonial-1.jpg',
       rating: 5,
       text: 'Our 8-day tour of Sri Lanka was nothing short of amazing. Our guide was knowledgeable and friendly, and the itinerary perfectly balanced culture, wildlife, and relaxation. The accommodations exceeded our expectations!'
     },
@@ -17,7 +17,7 @@ const Testimonials = () => {
       id: 2,
       name: 'Sophia Chen',
       country: 'Singapore',
-      image: '/src/assets/images/testimonial-2.jpg',
+      image: '/public/images/testimonial-2.jpg',
       rating: 5,
       text: 'The honeymoon package we booked was perfect in every way. The hotels were luxurious, the private transfers were always on time, and the special experiences arranged for us made our trip truly memorable. Highly recommend Lanka Travel Bee!'
     },
@@ -25,7 +25,7 @@ const Testimonials = () => {
       id: 3,
       name: 'Michael & Laura Johnson',
       country: 'Australia',
-      image: '/src/assets/images/testimonial-3.jpg',
+      image: '/public/images/testimonial-3.jpg',
       rating: 5,
       text: 'We traveled with our two children (ages 8 and 11) on the family adventure tour. The activities were perfect for all ages, and our driver was extremely patient and accommodating. The kids especially loved the elephant sanctuary and the wildlife safari.'
     },
@@ -33,7 +33,7 @@ const Testimonials = () => {
       id: 4,
       name: 'Thomas Mueller',
       country: 'Germany',
-      image: '/src/assets/images/testimonial-4.jpg',
+      image: '/public/images/testimonial-4.jpg',
       rating: 4,
       text: 'I rented a car with driver for my photography tour, and it was the best decision. My driver knew all the best spots for photos and was very flexible with my schedule. The vehicle was comfortable and always clean.'
     }

@@ -75,7 +75,7 @@ const SpecialEventSlider = () => {
       id: 1,
       title: "Authentic Food Tour",
       subtitle: "Experience the taste of Sri Lanka",
-      imageUrl: "src/assets/images/food-tour.jpg",
+      imageUrl: "/public/images/food-tour.jpg",
       linkUrl: "/special-tours/food-tour",  // Fixed path
       accentColor: "lime",
       icon: (
@@ -88,7 +88,7 @@ const SpecialEventSlider = () => {
       id: 2,
       title: "Wellness Program",
       subtitle: "Rejuvenate mind, body & soul",
-      imageUrl: "src/assets/images/wellness.jpg",
+      imageUrl: "/public/images/wellness.jpg",
       linkUrl: "/special-tours/wellness",  // Fixed path
       accentColor: "teal",
       icon: (
@@ -101,7 +101,7 @@ const SpecialEventSlider = () => {
       id: 3,
       title: "Podi Ride",
       subtitle: "Backpacker-friendly bus transport",
-      imageUrl: "src/assets/images/podi-ride.jpg",
+      imageUrl: "/public/images/podi-ride.jpg",
       linkUrl: "/special-tours/podi-ride",  // Fixed path
       accentColor: "amber",
       icon: (

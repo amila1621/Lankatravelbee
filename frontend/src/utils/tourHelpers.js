@@ -39,7 +39,7 @@ export const getDuration = (title, defaultDuration) => {
 };
 
 export const getImageUrl = (image) => {
-  if (!image) return '/static/images/default_tour_image.jpg';
+  if (!image) return '/public/images/default_tour_image.jpg';
   
   // If it's already a full URL, return it as is
   if (image.startsWith('http')) return image;

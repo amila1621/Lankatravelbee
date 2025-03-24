@@ -50,10 +50,10 @@ const TourCategories = () => {
 
   // Map category slugs to image paths
   const categoryImages = {
-    'economy': 'src/assets/images/Srilankan-elephants.avif',
-    'value': 'src/assets/images/tomas-malik-CKEmZAw0Z8c-unsplash.jpg',
-    'luxury': 'src/assets/images/tour-packages-inner.avif',
-    'special': 'src/assets/images/Hot_air.avif'
+    'economy': '/public/images/Srilankan-elephants.avif',
+    'value': '/public/images/tomas-malik-CKEmZAw0Z8c-unsplash.jpg',
+    'luxury': '/public/images/tour-packages-inner.avif',
+    'special': '/public/images/Hot_air.avif'
   };
 
   if (loading) {

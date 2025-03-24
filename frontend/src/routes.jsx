@@ -4,7 +4,7 @@ import Layout from './components/layout/Layout';
 
 // Pages
 import Home from './pages/home';
-import CarRentals from './pages/car-rentals';
+import CarRentals from './pages/rent-a-car';
 import TourPackages from './pages/tour-packages';
 import EconomyTours from './pages/tour-packages/economy';
 import ValueTours from './pages/tour-packages/value';

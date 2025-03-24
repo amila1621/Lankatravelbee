@@ -85,7 +85,7 @@ const Header = () => {
     description: "Discover Sri Lanka with Lanka Travel Bee. Personalized tour packages, car rentals, and authentic travel experiences across the beautiful island.",
     keywords: "Sri Lanka tours, Sri Lanka travel, Lanka Travel Bee, tour packages, car rental sri lanka",
     canonicalUrl: "https://lankatravelbee.com",
-    ogImage: "/src/assets/images/lanka_travel_bee_op.png"
+    ogImage: "/public/images/lanka_travel_bee_op.png"
   };
 
   return (
