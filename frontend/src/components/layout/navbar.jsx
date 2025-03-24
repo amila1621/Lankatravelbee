@@ -70,7 +70,7 @@ const Navbar = () => {
         { name: 'All Special Tours', path: '/special-tours' }
       ]
     },
-    { name: 'Car Rentals', path: '/car-rentals' },
+    { name: 'Rent a Car', path: '/car-rentals' },
     { name: 'Blog', path: '/blog' },
     { name: 'About', path: '/about' },
     { name: 'Contact', path: '/contact' },
@@ -103,7 +103,7 @@ const Navbar = () => {
           {/* Logo */}
                 <Link to="/" className="z-[60] relative">
                   <img 
-                  src="/static/images/Travel_Bee_Logo.png"  // Fixed path
+                  src="/public/images/Travel_Bee_Logo.png" 
                   alt="Lanka Travel Bee" 
                   className="h-10" 
                   />
@@ -118,9 +118,9 @@ const Navbar = () => {
                       to={item.path}
                       className={({ isActive }) => `px-4 py-2 font-medium transition-colors rounded-md inline-block ${
                         isActive 
-                          ? 'text-[#5b8e2d]' 
+                          ? 'text-black' 
                           : scrolled 
-                            ? 'text-gray-700 hover:text-[#5b8e2d] hover:bg-gray-100' 
+                            ? 'text-white hover:text-[#5b8e2d] hover:bg-gray-100' 
                             : 'text-white hover:text-white hover:bg-white/20'
                       }`}
                       end={item.path === '/'}
@@ -140,30 +140,30 @@ const Navbar = () => {
                     </NavLink>
                     
                     {/* Dropdown for desktop */}
-                    {item.submenu && (
-                      <div className="absolute left-0 mt-1 w-48 bg-white rounded-md shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform group-hover:translate-y-0 translate-y-2 z-50">
-                        <div className="py-2">
-                          {item.submenu.map((subItem, subIndex) => (
-                            <NavLink
-                              key={subIndex}
-                              to={subItem.path}
-                              className={({ isActive }) => `block px-4 py-2 text-sm ${
-                                isActive 
-                                  ? 'text-[#5b8e2d] bg-[#dafb90]/30' 
-                                  : 'text-gray-700 hover:text-[#5b8e2d] hover:bg-[#dafb90]/20'
-                              }`}
-                            >
-                              {subItem.name}
-                            </NavLink>
-                          ))}
-                        </div>
-                      </div>
-                    )}
-                  </li>
-                ))}
-              </ul>
-              
-              {/* CTA Button */}
+                              {item.submenu && (
+                                <div className="absolute left-0 mt-1 w-48 bg-white rounded-md shadow-lg opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 transform group-hover:translate-y-0 translate-y-2 z-50">
+                                <div className="py-2">
+                                  {item.submenu.map((subItem, subIndex) => (
+                                  <NavLink
+                                    key={subIndex}
+                                    to={subItem.path}
+                                    className={({ isActive }) => `block px-4 py-2 text-sm ${
+                                    isActive 
+                                      ? 'text-black bg-[#dafb90]/30' 
+                                      : 'text-gray-700 hover:text-black hover:bg-[#dafb90]/20'
+                                    }`}
+                                  >
+                                    {subItem.name}
+                                  </NavLink>
+                                  ))}
+                                </div>
+                                </div>
+                              )}
+                              </li>
+                            ))}
+                            </ul>
+                            
+                            {/* CTA Button */}
               <Link
                 to="/request-quote"
                 className="ml-6 px-6 py-2 bg-[#5b8e2d] hover:bg-[#4a7824] text-white font-medium rounded-full transition-colors shadow-md"

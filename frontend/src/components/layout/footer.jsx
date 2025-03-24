@@ -103,7 +103,7 @@ const Footer = () => {
           <div className="lg:col-span-4">
             <Link to="/" className="inline-block mb-6">
               <img 
-                src="/src/assets/images/Travel_Bee_Logo_TRANSPARENT.png" 
+                src="/public/images/Travel_Bee_Logo_TRANSPARENT.png" 
                 alt="Lanka Travel Bee" 
                 className="h-14" 
               />

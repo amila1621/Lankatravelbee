@@ -96,7 +96,7 @@ const TourDetail = () => {
           {tour.image && (
             <div className="h-56 sm:h-64 md:h-96 w-full">
               <img 
-                src={`/api/uploads/${tour.image}`} 
+                src={`https://lankatravelbee.com/static/uploads/${tour.image}`} 
                 alt={tour.title} 
                 className="w-full h-full object-cover"
               />

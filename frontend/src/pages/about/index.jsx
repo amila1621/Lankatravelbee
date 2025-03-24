@@ -67,7 +67,7 @@ const AboutPage = () => {
 
             <div className="my-12 rounded-2xl overflow-hidden hover:shadow-2xl transition-shadow duration-300">
               <img 
-                src="/static/images/about-us.jpg" 
+                src="/public/images/about-us.jpg" 
                 alt="Lanka Travel Bee Team"
                 className="w-full h-auto object-cover rounded-2xl transform hover:scale-105 transition-transform duration-300" 
               />

@@ -6,42 +6,42 @@ const DestinationHighlights = () => {
     {
       id: 1,
       name: 'Sigiriya',
-      image: '/static/images/destination-sigiriya.jpg',  // Updated path
+      image: '/public/images/destination-sigiriya.jpg',
       description: 'Ancient rock fortress with spectacular views',
       linkTo: '/filtered-tours?destination=sigiriya'
     },
     {
       id: 2,
       name: 'Kandy',
-      image: '/src/assets/images/destination-kandy.jpg',
+      image: '/public/images/destination-kandy.jpg',
       description: 'Cultural capital with the sacred Temple of the Tooth',
       linkTo: '/filtered-tours?destination=kandy'
     },
     {
       id: 3,
       name: 'Yala National Park',
-      image: '/src/assets/images/destination-yala.jpg',
+      image: '/public/images/destination-yala.jpg',
       description: 'Safari adventures with leopards and elephants',
       linkTo: '/filtered-tours?destination=yala'
     },
     {
       id: 4,
       name: 'Ella',
-      image: '/src/assets/images/destination-ella.jpg',
+      image: '/public/images/destination-ella.jpg',
       description: 'Scenic hiking trails and tea plantations',
       linkTo: '/filtered-tours?destination=ella'
     },
     {
       id: 5,
       name: 'Mirissa',
-      image: '/src/assets/images/destination-mirissa.jpg',
+      image: '/public/images/destination-mirissa.jpg',
       description: 'Stunning beaches and whale watching',
       linkTo: '/filtered-tours?destination=mirissa'
     },
     {
       id: 6,
       name: 'Anuradhapura',
-      image: '/src/assets/images/destination-anuradhapura.jpg',
+      image: '/public/images/destination-anuradhapura.jpg',
       description: 'Ancient city with sacred Buddhist sites',
       linkTo: '/filtered-tours?destination=anuradhapura'
     }
