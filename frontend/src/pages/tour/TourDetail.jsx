@@ -22,9 +22,8 @@ const TourDetail = () => {
         setLoading(false);
       } catch (err) {
         console.error('Error fetching tour:', err);
-        // Include more detailed error information
         const errorMessage = err.response?.data?.error || 
-                             'Failed to load this tour. Please try again later.';
+                           'Failed to load this tour. Please try again later.';
         setError(errorMessage);
         setLoading(false);
       }
@@ -68,6 +67,12 @@ const TourDetail = () => {
     );
   }
 
+  // Format image URL properly
+  let imageUrl = tour.image || '';
+  if (imageUrl && !imageUrl.startsWith('http')) {
+    imageUrl = `/static/uploads/${imageUrl}`;
+  }
+
   return (
     <>
       <Helmet>
@@ -80,8 +85,8 @@ const TourDetail = () => {
           name="keywords" 
           content={tour.meta_keywords || `Sri Lanka tour, ${tour.title}, travel Sri Lanka, Lanka Travel Bee`} 
         />
-        {tour.featured_image && (
-          <meta property="og:image" content={tour.featured_image} />
+        {imageUrl && (
+          <meta property="og:image" content={imageUrl} />
         )}
       </Helmet>
       
@@ -93,12 +98,15 @@ const TourDetail = () => {
       
       <div className="container mx-auto px-4 py-6 md:py-8">
         <div className="bg-white rounded-xl shadow-md overflow-hidden">
-          {tour.image && (
+          {imageUrl && (
             <div className="h-56 sm:h-64 md:h-96 w-full">
               <img 
-                src={`https://lankatravelbee.com/static/uploads/${tour.image}`} 
+                src={imageUrl} 
                 alt={tour.title} 
                 className="w-full h-full object-cover"
+                onError={(e) => {
+                  e.target.src = '/images/default_tour_image.jpg';
+                }}
               />
             </div>
           )}

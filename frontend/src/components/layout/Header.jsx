@@ -137,7 +137,7 @@ const Header = () => {
             }
           `}
         </script>
-        <script src="http://localhost:8097"></script>
+      
       
       </Helmet>
 

@@ -312,37 +312,66 @@ def get_tour_categories():
 from .models import QuoteRequest, Contact
 
 # In app/api.py
+@api.route('/quotes', methods=['POST', 'OPTIONS'])
+def submit_quote():
+    """Submit a quote request"""
+    # Handle preflight request
+    if request.method == 'OPTIONS':
+        response = app.make_default_options_response()
+        response.headers.add('Access-Control-Allow-Headers', 'Content-Type,X-CSRF-Token')
+        response.headers.add('Access-Control-Allow-Methods', 'POST')
+        response.headers.add('Access-Control-Allow-Credentials', 'true')
+        return response
+        
+    try:
+        logger.debug("Received quote request")
+        data = request.json
+        
+        # Validate required fields
+        required_fields = ['first_name', 'last_name', 'email', 'phone']
+        for field in required_fields:
+            if field not in data:
+                logger.error(f"Missing required field: {field}")
+                return jsonify({'error': f'Missing required field: {field}'}), 400
+        
+        # Create a new quote request
+        new_quote = QuoteRequest(
+            first_name=data['first_name'],
+            last_name=data['last_name'],
+            email=data['email'],
+            phone=data['phone'],
+            date_from=data.get('date_from'),
+            date_to=data.get('date_to'),
+            num_adults=data.get('num_adults', 1),
+            num_children=data.get('num_children', 0),
+            country=data.get('country', ''),
+            message=data.get('message', ''),
+            car_id=data.get('car_id'),
+            tour_id=data.get('tour_id'),
+            car_name=data.get('car_name', ''),
+            tour_name=data.get('tour_name', '')
+        )
+        
+        db.session.add(new_quote)
+        db.session.commit()
+        logger.debug(f"Quote request saved with ID: {new_quote.id}")
+        
+        return jsonify({'success': True, 'message': 'Quote request submitted successfully'})
+    except Exception as e:
+        import traceback
+        logger.error(f"Error in submit_quote: {str(e)}")
+        logger.error(traceback.format_exc())
+        return jsonify({
+            'error': 'Internal server error',
+            'message': str(e),
+            'type': str(type(e).__name__)
+        }), 500
+
+# Keep the existing function for backward compatibility
 @api.route('/request-quote', methods=['POST'])
 def request_quote():
-    """Submit a quote request"""
-    data = request.json
-    
-    # Validate required fields
-    required_fields = ['first_name', 'last_name', 'email', 'phone', 'date_from', 'date_to', 'num_adults', 'country']
-    for field in required_fields:
-        if field not in data:
-            return jsonify({'error': f'Missing required field: {field}'}), 400
-    
-    # Create a new quote request
-    new_quote = QuoteRequest(
-        first_name=data['first_name'],
-        last_name=data['last_name'],
-        email=data['email'],
-        phone=data['phone'],
-        date_from=data['date_from'],
-        date_to=data['date_to'],
-        num_adults=data['num_adults'],
-        num_children=data.get('num_children', 0),
-        country=data['country'],
-        message=data.get('message', ''),
-        car_id=data.get('car_id'),
-        tour_id=data.get('tour_id')
-    )
-    
-    db.session.add(new_quote)
-    db.session.commit()
-    
-    return jsonify({'success': True, 'message': 'Quote request submitted successfully'})
+    """Submit a quote request (legacy endpoint)"""
+    return submit_quote()
 
 @api.route('/contact', methods=['POST'])
 def contact_submission():
