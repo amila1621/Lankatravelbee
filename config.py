@@ -28,14 +28,17 @@ class Config:
     WTF_CSRF_ENABLED = True
     UPLOAD_FOLDER = 'static/images'
     
-    # Mail configuration
-    MAIL_SERVER = 'itint.site'
-    MAIL_PORT = 465
-    MAIL_USE_TLS = False
-    MAIL_USE_SSL = True
-    MAIL_USERNAME = REMOVED_SECRET'MAIL_USERNAME')
-    MAIL_PASSWORD = REMOVED_SECRET'MAIL_PASSWORD')
-    MAIL_DEFAULT_SENDER = REMOVED_SECRET'MAIL_DEFAULT_SENDER')
+    # Email configuration - Updated for Zoho
+    MAIL_SERVER = REMOVED_SECRET'MAIL_HOST', 'smtp.zoho.com')
+    MAIL_PORT = int(REMOVED_SECRET'MAIL_PORT', 587))
+    MAIL_USE_TLS = REMOVED_SECRET'MAIL_ENCRYPTION', 'tls').lower() == 'tls'
+    MAIL_USE_SSL = REMOVED_SECRET'MAIL_ENCRYPTION', '').lower() == 'ssl'
+    MAIL_USERNAME = REMOVED_SECRET'MAIL_USERNAME', 'info@lankatravelbee.com')
+    MAIL_PASSWORD = REMOVED_SECRET'MAIL_PASSWORD', 'REMOVED_SECRET')
+    MAIL_DEFAULT_SENDER = REMOVED_SECRET'MAIL_FROM_ADDRESS', 'info@lankatravelbee.com')
+    MAIL_MAX_EMAILS = 5
+    MAIL_ASCII_ATTACHMENTS = False
+    MAIL_DEBUG = True  # Enable debug output in emails
 
     # CORS configuration
     CORS_ORIGINS = [

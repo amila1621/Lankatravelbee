@@ -3,6 +3,8 @@ import { useParams, Link } from 'react-router-dom';
 import { TourService } from '@/services/tour';
 import Breadcrumb from '@/components/common/Breadcrumb';
 import { Helmet } from 'react-helmet';
+import { getImageUrl, generateTourSchema, generateFaqSchema } from '@/utils/tourHelpers';
+import { trackTourInteraction } from '@/utils/gtm';
 
 const TourDetail = () => {
   const { slug } = useParams();
@@ -10,6 +12,8 @@ const TourDetail = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
   const [activeTab, setActiveTab] = useState('description');
+  const [relatedTours, setRelatedTours] = useState([]);
+  const [faqs, setFaqs] = useState([]);
 
   useEffect(() => {
     const fetchTourData = async () => {
@@ -19,18 +23,53 @@ const TourDetail = () => {
         const data = await TourService.getTourBySlug(slug);
         console.log('Tour data received:', data);
         setTour(data);
+        
+        // Fetch related tours if available
+        if (data.id) {
+          try {
+            // Add a function to TourService to get related tours
+            const relatedData = await TourService.getFeaturedTours(3);
+            setRelatedTours(relatedData || []);
+          } catch (err) {
+            console.error('Error fetching related tours:', err);
+          }
+          
+          // Set default FAQs for SEO
+          setFaqs([
+            { 
+              question: "What is included in this Sri Lanka tour package?", 
+              answer: `This tour package typically includes accommodation, transportation with a professional driver, entrance fees to attractions mentioned in the itinerary, and the services mentioned in the inclusions section.` 
+            },
+            { 
+              question: "How can I book this Sri Lanka tour?", 
+              answer: "You can request a quote through our website by clicking the 'Request a Quote' button. Our team will get back to you within 24 hours with availability and pricing details." 
+            },
+            {
+              question: "Is this tour customizable?",
+              answer: "Yes, we can customize this tour to match your preferences, budget, and schedule. Just let us know your requirements when requesting a quote."
+            }
+          ]);
+          
+          // Track tour view
+          if (tour) {
+            trackTourInteraction(tour.id, tour.title, 'view');
+          }
+        }
+        
         setLoading(false);
       } catch (err) {
         console.error('Error fetching tour:', err);
-        // Include more detailed error information
         const errorMessage = err.response?.data?.error || 
-                             'Failed to load this tour. Please try again later.';
+                           'Failed to load this tour. Please try again later.';
         setError(errorMessage);
         setLoading(false);
       }
     };
     
     fetchTourData();
+    
+    // Scroll to top when component mounts or slug changes
+    window.scrollTo(0, 0);
   }, [slug]);
   
   if (loading) {
@@ -68,21 +107,51 @@ const TourDetail = () => {
     );
   }
 
+  // Format image URL properly using the helper function
+  const imageUrl = getImageUrl(tour?.image);
+
+  // Generate schema markup for SEO
+  const schemaTour = generateTourSchema(tour);
+  const schemaFAQ = generateFaqSchema(faqs);
+
+  // Add tracking to your CTA button clicks
+  const handleRequestQuoteClick = () => {
+    if (tour) {
+      trackTourInteraction(tour.id, tour.title, 'quote_request');
+    }
+  };
+
   return (
     <>
       <Helmet>
-        <title>{tour.title || 'Tour Detail'} - Lanka Travel Bee</title>
+        <title>{tour.title || 'Tour Detail'} - Sri Lanka Tour Packages | Lanka Travel Bee</title>
         <meta 
           name="description" 
-          content={tour.meta_description || tour.subtitle || `Explore ${tour.title} - A unique Sri Lanka travel experience with Lanka Travel Bee.`} 
+          content={tour.meta_description || tour.subtitle || `Explore ${tour.title} - A unique Sri Lanka travel experience with professional guides and drivers. Book your perfect Sri Lanka adventure today!`} 
         />
         <meta 
           name="keywords" 
-          content={tour.meta_keywords || `Sri Lanka tour, ${tour.title}, travel Sri Lanka, Lanka Travel Bee`} 
+          content={tour.meta_keywords || `Sri Lanka tour, ${tour.title}, travel Sri Lanka, Lanka Travel Bee, rent a car with driver in Sri Lanka`} 
         />
-        {tour.featured_image && (
-          <meta property="og:image" content={tour.featured_image} />
+        {imageUrl && (
+          <meta property="og:image" content={imageUrl} />
         )}
+        <meta property="og:title" content={`${tour.title} - Sri Lanka Tour Package | Lanka Travel Bee`} />
+        <meta property="og:description" content={tour.subtitle || `Explore ${tour.title} - A unique Sri Lanka travel experience`} />
+        <meta property="og:type" content="website" />
+        <meta property="og:url" content={`https://lankatravelbee.com/tour/${slug}`} />
+        
+        {/* Twitter Card data */}
+        <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={`${tour.title} - Sri Lanka Tour Package`} />
+        <meta name="twitter:description" content={tour.subtitle || `Explore ${tour.title} - A unique Sri Lanka travel experience`} />
+        {imageUrl && (
+          <meta name="twitter:image" content={imageUrl} />
+        )}
+        
+        {/* JSON-LD Schema Markup */}
+        <script type="application/ld+json">{schemaTour}</script>
+        {schemaFAQ && <script type="application/ld+json">{schemaFAQ}</script>}
       </Helmet>
       
       <div className="bg-gradient-to-r from-primary to-primary/80 text-white">
@@ -93,12 +162,15 @@ const TourDetail = () => {
       
       <div className="container mx-auto px-4 py-6 md:py-8">
         <div className="bg-white rounded-xl shadow-md overflow-hidden">
-          {tour.image && (
+          {imageUrl && (
             <div className="h-56 sm:h-64 md:h-96 w-full">
               <img 
-                src={`https://lankatravelbee.com/static/uploads/${tour.image}`} 
+                src={imageUrl} 
                 alt={tour.title} 
                 className="w-full h-full object-cover"
+                onError={(e) => {
+                  e.target.src = '/images/default_tour_image.jpg';
+                }}
               />
             </div>
           )}
@@ -225,6 +297,18 @@ const TourDetail = () => {
                 {activeTab === 'additional_info' && tour.additional_info && (
                   <div className="bg-gray-50 p-3 md:p-4 rounded" dangerouslySetInnerHTML={{ __html: tour.additional_info }} />
                 )}
+                
+                {activeTab === 'faqs' && faqs.length > 0 && (
+                  <div className="faq-section">
+                    <h3 className="text-xl font-semibold mb-6">Frequently Asked Questions</h3>
+                    {faqs.map((faq, index) => (
+                      <div key={index} className="faq-item">
+                        <h4 className="faq-question">{faq.question}</h4>
+                        <div className="faq-answer">{faq.answer}</div>
+                      </div>
+                    ))}
+                  </div>
+                )}
               </div>
               
               {/* Days summary (if available) */}
@@ -241,6 +325,34 @@ const TourDetail = () => {
                   </div>
                 </div>
               )}
+              
+              {/* SEO-friendly internal link to car rental */}
+              <p className="text-gray-600 mb-4">
+                Explore the beauty of Sri Lanka with our expert guides and dedicated drivers. This tour includes a <Link to="/car-rentals" className="internal-link">professional driver in Sri Lanka</Link> who will ensure a comfortable and safe journey throughout your trip.
+              </p>
+              
+              {/* FAQ section at the bottom for SEO even if not active tab */}
+              {faqs.length > 0 && activeTab !== 'faqs' && (
+                <div className="mt-8 pt-6 border-t border-gray-200">
+                  <h3 className="text-xl font-semibold mb-4">Frequently Asked Questions</h3>
+                  <div className="space-y-4">
+                    {faqs.slice(0, 3).map((faq, index) => (
+                      <div key={index} className="faq-item">
+                        <h4 className="faq-question">{faq.question}</h4>
+                        <div className="faq-answer">{faq.answer}</div>
+                      </div>
+                    ))}
+                    {faqs.length > 3 && (
+                      <button 
+                        onClick={() => setActiveTab('faqs')}
+                        className="text-primary hover:text-primary-dark font-medium"
+                      >
+                        View all FAQs
+                      </button>
+                    )}
+                  </div>
+                </div>
+              )}
             </div>
             
             {/* Call to action buttons */}
@@ -249,6 +361,7 @@ const TourDetail = () => {
                 to="/request-quote"
                 state={{ tourId: tour.id, tourName: tour.title }}
                 className="w-full sm:w-auto text-center inline-block bg-primary hover:bg-primary-dark text-white font-bold py-3 px-6 md:px-8 rounded-lg transition duration-300"
+                onClick={handleRequestQuoteClick}
               >
                 Request a Quote
               </Link>
@@ -270,6 +383,42 @@ const TourDetail = () => {
               >
                 Request a Quote
               </Link>
+            </div>
+            
+            {/* Related Tours Section - SEO optimized with internal links */}
+            {relatedTours.length > 0 && (
+              <div className="mt-12 pt-8 border-t border-gray-200">
+                <h3 className="text-2xl font-semibold mb-6">You Might Also Like</h3>
+                <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+                  {relatedTours.map((relatedTour) => (
+                    <Link 
+                      key={relatedTour.id} 
+                      to={`/tour/${relatedTour.slug || relatedTour.id}`}
+                      className="bg-gray-50 rounded-lg overflow-hidden hover:shadow-md transition-shadow"
+                    >
+                      <div className="h-40 overflow-hidden">
+                        <img 
+                          src={getImageUrl(relatedTour.image)} 
+                          alt={relatedTour.title}
+                          className="w-full h-full object-cover"
+                        />
+                      </div>
+                      <div className="p-4">
+                        <h4 className="font-medium text-gray-800 mb-1">{relatedTour.title}</h4>
+                        {relatedTour.duration && <p className="text-sm text-gray-600">{relatedTour.duration}</p>}
+                      </div>
+                    </Link>
+                  ))}
+                </div>
+              </div>
+            )}
+            
+            {/* SEO internal linking section */}
+            <div className="mt-12 pt-6 border-t border-gray-200">
+              <h3 className="text-lg font-semibold mb-4">Explore More Sri Lanka Options</h3>
+              <p className="mb-4 text-gray-600">
+                Looking for other experiences in Sri Lanka? Check out our <Link to="/car-rentals" className="internal-link">car and driver hire in Sri Lanka</Link> services for a customized experience, or browse our collection of <Link to="/tour-packages" className="internal-link">Sri Lanka tour packages</Link> for more inspiration. For a unique experience, don't miss our <Link to="/special-tours" className="internal-link">special experience tours</Link> in Sri Lanka.
+              </p>
             </div>
           </div>
         </div>

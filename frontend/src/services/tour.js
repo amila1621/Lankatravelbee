@@ -4,7 +4,7 @@ import api from './api';
 
 export const TourService = {
   /**
-   * Fetches all tours with optional pagination
+   * Fetches all tours with optional pagination and filtering
    * @param {Object} params - Query parameters
    * @param {number} params.page - Page number
    * @param {number} params.limit - Number of tours per page
@@ -13,13 +13,7 @@ export const TourService = {
    */
   getAllTours: async (params = {}) => {
     try {
-      // console.log('Calling API with params:', params);
       const response = await api.get('/tours', { params });
-      // console.log('API raw response:', response);
-      
-      // Check what data looks like
-      // console.log('API data:', response.data);
-      
       return response.data;
     } catch (error) {
       console.error('Error fetching tours:', error);
@@ -34,25 +28,9 @@ export const TourService = {
   getParentCategories: async () => {
     try {
       const response = await api.get('/tour-categories');
-      // Return the data directly without nested "data" property
       return response.data;
     } catch (error) {
-      console.error('Error fetching tour parent categories:', error);
-      throw error;
-    }
-  },
-
-  /**
-   * Fetches subcategories, optionally filtered by parent
-   * @param {number} parentId - Optional parent category ID
-   * @returns {Promise<Array>} - List of subcategories
-   */
-  getSubCategories: async (parentId) => {
-    try {
-      const response = await api.get(`/tour-sub-categories${parentId ? `?parent=${parentId}` : ''}`);
-      return response.data;
-    } catch (error) {
-      console.error('Error fetching tour subcategories:', error);
+      console.error('Error fetching tour categories:', error);
       throw error;
     }
   },
@@ -67,7 +45,7 @@ export const TourService = {
       const response = await api.get(`/tour-categories/${parentSlug}/subcategories`);
       return response.data;
     } catch (error) {
-      console.error(`Error fetching subcategories for parent ${parentSlug}:`, error);
+      console.error(`Error fetching subcategories for ${parentSlug}:`, error);
       throw error;
     }
   },
@@ -80,64 +58,44 @@ export const TourService = {
   getTourBySlug: async (slug) => {
     try {
       console.log(`Fetching tour with slug: ${slug}`);
-      // Update to use the endpoint defined in the Flask API
       const response = await api.get(`/tour/${slug}`);
-      console.log('Tour data received:', response.data);
       return response.data;
     } catch (error) {
       console.error(`Error fetching tour with slug ${slug}:`, error);
-      if (error.response) {
-        console.error('Response status:', error.response.status);
-        console.error('Response data:', error.response.data);
-      }
       throw error;
     }
   },
 
   /**
-   * Fetches tours by category
-   * @param {string} category - Category slug
+   * Fetches tours by category slug
+   * @param {string} categorySlug - Category slug
    * @returns {Promise<Object>} - Tours in the specified category
    */
-  getToursByCategory: async (category) => {
+  getToursByCategory: async (categorySlug) => {
     try {
-      const response = await api.get(`/tour-packages/${category}`);
+      const response = await api.get(`/tour-packages/${categorySlug}`);
       return response.data;
     } catch (error) {
-      console.error(`Error fetching tours for category ${category}:`, error);
+      console.error(`Error fetching tours for category ${categorySlug}:`, error);
       throw error;
     }
   },
-
+  
   /**
-   * Fetches filtered tours based on provided criteria
-   * @param {Object} filters - Filter criteria
-   * @returns {Promise<Object>} - Filtered tours data
+   * Fetches tours by category ID with pagination
+   * @param {number} categoryId - Category ID
+   * @param {number} page - Page number
+   * @param {number} perPage - Number of tours per page
+   * @returns {Promise<Object>} - Tours in the specified category
    */
-  getFilteredTours: async (filters) => {
+  getToursByCategoryId: async (categoryId, page = 1, perPage = 12) => {
     try {
-      // Use GET method with query parameters for filtering
-      const response = await api.get('/tours', { params: filters });
-      
-      // Return the data from the response
+      const response = await api.get(`/category-tours/${categoryId}`, {
+        params: { page, per_page: perPage }
+      });
       return response.data;
     } catch (error) {
-      console.error('Error fetching filtered tours:', error);
-      throw error;
-    }
-  },
-
-  /**
-   * Submits a tour inquiry/quote request
-   * @param {Object} inquiry - Inquiry data
-   * @returns {Promise<Object>} - Response data
-   */
-  submitInquiry: async (inquiry) => {
-    try {
-      const response = await api.post('/request-quote', inquiry);
-      return response.data;
-    } catch (error) {
-      console.error('Error submitting tour inquiry:', error);
+      console.error(`Error fetching tours for category ID ${categoryId}:`, error);
       throw error;
     }
   },
@@ -149,15 +107,11 @@ export const TourService = {
    */
   getFeaturedTours: async (limit = 6) => {
     try {
-      // Try to get featured tours first
-      const response = await api.get('/tours/featured', { 
-        params: { limit } 
-      });
+      const response = await api.get('/tours/featured', { params: { limit } });
       return response.data;
     } catch (error) {
       console.error('Error fetching featured tours:', error);
-      // Fall back to regular tours if featured endpoint doesn't exist
-      return TourService.getAllTours({ limit });
+      throw error;
     }
   },
 
@@ -168,12 +122,40 @@ export const TourService = {
    */
   searchTours: async (query) => {
     try {
-      const response = await api.get('/tours/search', { 
-        params: { query } 
-      });
+      const response = await api.get('/tours/search', { params: { query } });
       return response.data;
     } catch (error) {
-      console.error(`Error searching tours with query "${query}":`, error);
+      console.error(`Error searching tours with "${query}":`, error);
+      throw error;
+    }
+  },
+  
+  /**
+   * Submits a tour inquiry/quote request
+   * @param {Object} inquiryData - Inquiry data
+   * @returns {Promise<Object>} - Response data
+   */
+  submitInquiry: async (inquiryData) => {
+    try {
+      const response = await api.post('/quotes', inquiryData);
+      return response.data;
+    } catch (error) {
+      console.error('Error submitting tour inquiry:', error);
+      throw error;
+    }
+  },
+
+  /**
+   * Gets search suggestions based on query
+   * @param {string} query - Search query
+   * @returns {Promise<Object>} - Search suggestions
+   */
+  getSearchSuggestions: async (query) => {
+    try {
+      const response = await api.get('/search-suggestions', { params: { q: query } });
+      return response.data;
+    } catch (error) {
+      console.error('Error getting search suggestions:', error);
       throw error;
     }
   }

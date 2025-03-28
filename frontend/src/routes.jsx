@@ -143,6 +143,15 @@ const router = createBrowserRouter([
       {
         path: "maintenance",
         element: <MaintenancePage />
+      },
+      // Tour routes
+      {
+        path: "tour",
+        element: <TourPackages />
+      },
+      {
+        path: "tour/:slug",
+        element: <TourDetail />
       }
     ]
   }

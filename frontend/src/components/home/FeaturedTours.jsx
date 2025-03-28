@@ -54,11 +54,17 @@ const TourCard = ({ tour }) => {
   
   const duration = getDuration(tour.title, tour.duration || 'Tour');
 
+  let imageUrl = tour.image || '';
+  if (imageUrl && !imageUrl.startsWith('http')) {
+    imageUrl = `/static/uploads/${imageUrl}`;
+  }
+
+
   return (
     <div className="bg-white rounded-lg overflow-hidden shadow-lg transition-all duration-300 hover:-translate-y-2 hover:shadow-xl">
       <div className="relative h-60 overflow-hidden">
         <img
-          src={tour.image || '/public/images/default-tour.jpg'}
+          src={imageUrl || '/public/images/default-tour.jpg'}
           alt={tour.title}
           className="w-full h-full object-cover transition-transform duration-500 hover:scale-110"
         />
