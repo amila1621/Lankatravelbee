@@ -47,3 +47,67 @@ export const getImageUrl = (image) => {
   // Otherwise prepend the backend URL
   return `${import.meta.env.VITE_BACKEND_URL || ''}${image}`;
 };
+
+/**
+ * Generates JSON-LD schema markup for a tour
+ * @param {Object} tour - Tour data object
+ * @param {string} baseUrl - Base URL of the website
+ * @returns {string} JSON-LD schema markup
+ */
+export const generateTourSchema = (tour, baseUrl = 'https://lankatravelbee.com') => {
+  if (!tour) return '';
+  
+  // Format price display
+  const priceDisplay = tour.price ? `$${tour.price}` : 'Request a quote'; // Request a quote if price is not set
+  
+  // Get image URL
+  const imageUrl = getImageUrl(tour.image);
+  
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "TouristTrip",
+    "name": tour.title,
+    "description": tour.description?.replace(/<\/?[^>]+(>|$)/g, "") || `${tour.title} - Sri Lanka tour package and Rent a car with Driver by Lanka Travel Bee`,
+    "url": `${baseUrl}/tour/${tour.slug || tour.id}`,
+    "image": imageUrl,
+    "touristType": ["Sightseeing", "Adventure", "Cultural", "Wildlife", "Heritage", "Honeymoon", "Family", "Luxury", "Value", "Economy", "Beach", "Wellness", "Food", "Car Rental"],
+    "offers": {
+      "@type": "Offer",
+      "price": tour.price || "",
+      "priceCurrency": "USD",
+      "availability": "https://schema.org/InStock",
+      "priceValidUntil": new Date(new Date().setFullYear(new Date().getFullYear() + 1)).toISOString().split('T')[0]
+    },
+    "provider": {
+      "@type": "TravelAgency",
+      "name": "Lanka Travel Bee",
+      "url": baseUrl
+    }
+  };
+  
+  return JSON.stringify(schema);
+};
+
+/**
+ * Generates JSON-LD FAQ schema markup
+ * @param {Array} faqs - Array of FAQ objects with question and answer properties
+ * @returns {string} JSON-LD schema markup
+ */
+export const generateFaqSchema = (faqs) => {
+  if (!faqs || !faqs.length) return '';
+  
+  const schema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "mainEntity": faqs.map(faq => ({
+      "@type": "Question",
+      "name": faq.question,
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": faq.answer
+      }
+    }))
+  };
+  
+  return JSON.stringify(schema);
+};

@@ -34,10 +34,30 @@ const TourPackages = () => {
           axiosInstance.get('/tours?category=special&limit=3')
         ]);
 
-        const ecoTours = economyRes.data.tours || [];
-        const valueTours = valueRes.data.tours || [];
-        const luxuryTours = luxuryRes.data.tours || [];
-        const specialTours = specialRes.data.tours || [];
+        console.log("API Responses:", {
+          economy: economyRes.data,
+          value: valueRes.data,
+          luxury: luxuryRes.data,
+          special: specialRes.data
+        });
+
+        // Extract tours correctly based on the actual response format
+        // The response data is already an array, so use it directly
+        const ecoTours = Array.isArray(economyRes.data) ? economyRes.data : 
+                        (economyRes.data?.tours || economyRes.data?.data || []);
+        const valueTours = Array.isArray(valueRes.data) ? valueRes.data : 
+                          (valueRes.data?.tours || valueRes.data?.data || []);
+        const luxuryTours = Array.isArray(luxuryRes.data) ? luxuryRes.data : 
+                           (luxuryRes.data?.tours || luxuryRes.data?.data || []);
+        const specialTours = Array.isArray(specialRes.data) ? specialRes.data : 
+                            (specialRes.data?.tours || specialRes.data?.data || []);
+
+        console.log("Processed tours:", {
+          economy: ecoTours.length,
+          value: valueTours.length,
+          luxury: luxuryTours.length,
+          special: specialTours.length
+        });
 
         // Combine all tours for filtering
         const combinedTours = [...ecoTours, ...valueTours, ...luxuryTours, ...specialTours];
@@ -57,12 +77,19 @@ const TourPackages = () => {
 
         // Find highest price for slider max
         if (combinedTours.length > 0) {
-          const highestPrice = Math.ceil(Math.max(...combinedTours.map(tour => tour.price_usd)));
+          const highestPrice = Math.ceil(Math.max(...combinedTours.map(tour => 
+            typeof tour.price_usd === 'number' ? tour.price_usd : 0
+          )));
           setMaxPrice(Math.max(highestPrice, 5000)); // Ensure a reasonable minimum max price
           setPriceRange({ min: 0, max: highestPrice });
         }
       } catch (error) {
         console.error('Error fetching tour packages:', error);
+        // Display more detailed error information
+        if (error.response) {
+          console.error('Error response:', error.response.data);
+          console.error('Status code:', error.response.status);
+        }
       } finally {
         setLoading(false);
       }
@@ -144,42 +171,47 @@ const TourPackages = () => {
     }
   };
 
-  const renderCategorySection = (title, tours, linkPath) => (
-    <section className="mb-16">
-      <div className="flex justify-between items-center mb-6">
-        <h2 className="text-2xl font-bold text-gray-800">{title}</h2>
-        {/* <Link 
-          to={linkPath} 
-          className="text-lime-600 font-medium hover:text-lime-700 flex items-center"
-        >
-          View All <span className="ml-1">→</span>
-        </Link> */}
-      </div>
-      
-      {loading ? (
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {[1, 2, 3].map(i => (
-            <div key={i} className="bg-gray-200 animate-pulse rounded-lg h-64"></div>
-          ))}
+  const renderCategorySection = (title, tours, linkPath) => {
+    console.log(`Rendering ${title} with ${tours?.length || 0} tours`);
+    return (
+      <section className="mb-16">
+        <div className="flex justify-between items-center mb-6">
+          <h2 className="text-2xl font-bold text-gray-800">{title}</h2>
+          {/* <Link 
+            to={linkPath} 
+            className="text-lime-600 font-medium hover:text-lime-700 flex items-center"
+          >
+            View All <span className="ml-1">→</span>
+          </Link> */}
         </div>
-      ) : (
-        <motion.div 
-          className="grid grid-cols-1 md:grid-cols-3 gap-6"
-          variants={containerVariants}
-          initial="hidden"
-          animate="visible"
-        >
-          {tours.length > 0 ? (
-            tours.map((tour, index) => (
-              <TourCard key={tour.id} tour={tour} index={index} />
-            ))
-          ) : (
-            <p className="col-span-3 text-center text-gray-500">No tours available in this category.</p>
-          )}
-        </motion.div>
-      )}
-    </section>
-  );
+        
+        {loading ? (
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            {[1, 2, 3].map(i => (
+              <div key={i} className="bg-gray-200 animate-pulse rounded-lg h-64"></div>
+            ))}
+          </div>
+        ) : (
+          <motion.div 
+            className="grid grid-cols-1 md:grid-cols-3 gap-6"
+            variants={containerVariants}
+            initial="hidden"
+            animate="visible"
+          >
+            {Array.isArray(tours) && tours.length > 0 ? (
+              tours.map((tour, index) => (
+                <TourCard key={tour.id || index} tour={tour} index={index} />
+              ))
+            ) : (
+              <p className="col-span-3 text-center text-gray-500">
+                {loading ? "Loading tours..." : "No tours available in this category. Please check back later."}
+              </p>
+            )}
+          </motion.div>
+        )}
+      </section>
+    );
+  };
 
   return (
     <>

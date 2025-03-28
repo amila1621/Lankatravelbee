@@ -136,20 +136,35 @@ class Booking(db.Model):
     tour = relationship('Tour', backref='bookings')
 
 class QuoteRequest(db.Model):
+    __tablename__ = 'quote_request'  # Changed from 'quote_requests' to match the actual table name
+    
     id = db.Column(db.Integer, primary_key=True)
-    first_name = db.Column(db.String(64), nullable=False)
-    last_name = db.Column(db.String(64), nullable=False)
+    first_name = db.Column(db.String(64), nullable=False)  # Changed length to match the DB (64)
+    last_name = db.Column(db.String(64), nullable=False)   # Changed length to match the DB (64)
+    email = db.Column(db.String(120), nullable=False)
+    phone = db.Column(db.String(20), nullable=False)
+    
+    # Match the other fields from your actual database schema
     num_adults = db.Column(db.Integer, nullable=False)
     num_children = db.Column(db.Integer, default=0)
     date_from = db.Column(db.Date, nullable=False)
     date_to = db.Column(db.Date, nullable=False)
-    country = db.Column(db.String(64), nullable=False)
-    email = db.Column(db.String(120), nullable=False)
-    phone = db.Column(db.String(20), nullable=False)
+    country = db.Column(db.String(64), nullable=False)  # Changed length to match the DB (64)
     message = db.Column(db.Text)
+    
+    # Foreign keys
     car_id = db.Column(db.Integer, db.ForeignKey('car.id'))
     tour_id = db.Column(db.Integer, db.ForeignKey('tour.id'))
+    
+    # Relationships
+    car = relationship('Car', backref='quote_requests')
+    tour = relationship('Tour', backref='quote_requests')
+    
+    # Timestamp (only created_at in the actual DB)
     created_at = db.Column(db.DateTime, default=datetime.utcnow)
+    
+    # Note: The car_name and tour_name fields don't exist in your actual database table
+    # So we'll handle them in the API without trying to save them to the database
 
 class Contact(db.Model):
     id = db.Column(db.Integer, primary_key=True)

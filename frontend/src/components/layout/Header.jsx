@@ -2,6 +2,8 @@ import React, { useState, useEffect } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { Helmet } from 'react-helmet'; 
 import Navbar from './navbar';
+// Import GTM utility if needed for header-specific events
+// import { pushEvent } from '@/utils/gtm';
 
 const Header = () => {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -93,6 +95,26 @@ const Header = () => {
       {/* SEO Tags */}
       <Helmet>
         <title>{seoData.title}</title>
+        <meta charSet="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        {/* <meta name="theme-color" content="#ffffff" /> */}
+        <meta name="robots" content="index, follow" />
+        <meta name="author" content="Lanka Travel Bee" />
+        <meta name="publisher" content="Lanka Travel Bee" />
+        <meta name="rating" content="general" />
+        <meta name="distribution" content="global" />
+        <meta name="revisit-after" content="7 days" />
+        <meta name="language" content="en" />
+        <meta name="generator" content="React" />
+        {/* <meta name="google-site-verification" content="google-site-verification-code" />
+        <meta name="msvalidate.01" content="msvalidate.01-code" />
+        <meta name="yandex-verification" content="yandex-verification-code" /> */}
+        <meta name="apple-mobile-web-app-title" content="Lanka Travel Bee" />
+        <meta name="application-name" content="Lanka Travel Bee" />
+       
+        
+
+       
         <meta name="description" content={seoData.description} />
         <meta name="keywords" content={seoData.keywords} />
         <link rel="canonical" href={seoData.canonicalUrl + location.pathname} />
@@ -137,7 +159,13 @@ const Header = () => {
             }
           `}
         </script>
-      
+
+        {/* Google Tag Manager Data Layer initialization */}
+        <script>
+          {`
+            window.dataLayer = window.dataLayer || [];
+          `}
+        </script>
       
       </Helmet>
 

@@ -7,6 +7,7 @@ import "react-datepicker/dist/react-datepicker.css";
 import Breadcrumb from '@/components/common/Breadcrumb';
 import { Helmet } from 'react-helmet';
 import { TourService } from '@/services/tour';
+import { trackFormSubmission } from '@/utils/gtm';
 
 export const RequestQuote = () => {
   const navigate = useNavigate();
@@ -95,28 +96,116 @@ export const RequestQuote = () => {
     return true;
   };
 
+  // Add a function to get CSRF token if needed in the future
+  const getCsrfToken = async () => {
+    try {
+      const response = await fetch('https://lankatravelbee.com/get-csrf-token', {
+        credentials: 'include'
+      });
+      const data = await response.json();
+      return data.csrf_token;
+    } catch (error) {
+      console.error('Failed to get CSRF token:', error);
+      return null;
+    }
+  };
+
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (!validateForm()) return;
     if (!checkRateLimit()) return;
     
     setIsLoading(true);
+    setShowAlert(false);
     try {
       const sanitizedData = sanitizeData(formData);
       
-      // Use the tour service instead of direct fetch
-      await TourService.submitInquiry(sanitizedData);
+      // Format dates properly for API
+      const formattedData = {
+        ...sanitizedData,
+        date_from: sanitizedData.date_from instanceof Date 
+          ? sanitizedData.date_from.toISOString().split('T')[0] 
+          : new Date().toISOString().split('T')[0],
+        date_to: sanitizedData.date_to instanceof Date 
+          ? sanitizedData.date_to.toISOString().split('T')[0] 
+          : new Date().toISOString().split('T')[0]
+      };
       
-      // Navigate to thank you page with form data
-      navigate('/request-quote/thank-you', { 
-        state: { formData: sanitizedData }
+      console.log('Submitting form data:', formattedData);
+      
+      // Prepare the data according to the actual database schema
+      // Fields must match what's in the database
+      const requestData = {
+        first_name: formattedData.first_name,
+        last_name: formattedData.last_name,
+        email: formattedData.email,
+        phone: formattedData.phone,
+        num_adults: parseInt(formattedData.num_adults) || 1,
+        num_children: parseInt(formattedData.num_children) || 0,
+        date_from: formattedData.date_from,
+        date_to: formattedData.date_to,
+        country: formattedData.country || 'Not specified',
+        message: formattedData.message || '',
+        // Include car_name and tour_name for email purposes
+        car_name: formattedData.car_name || '',
+        tour_name: formattedData.tour_name || ''
+      };
+      
+      // Only include car_id and tour_id if they're valid numbers
+      if (formattedData.car_id && !isNaN(parseInt(formattedData.car_id))) {
+        requestData.car_id = parseInt(formattedData.car_id);
+      }
+      
+      if (formattedData.tour_id && !isNaN(parseInt(formattedData.tour_id))) {
+        requestData.tour_id = parseInt(formattedData.tour_id);
+      }
+      
+      const response = await fetch('https://lankatravelbee.com/api/quotes', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(requestData)
       });
       
+      // Log response for debugging
+      const responseText = await response.text();
+      console.log('Response status:', response.status);
+      console.log('Response text:', responseText);
+      
+      let responseData;
+      try {
+        responseData = JSON.parse(responseText);
+      } catch (e) {
+        console.error('Failed to parse response as JSON:', e);
+        throw new Error('Server returned an invalid response');
+      }
+      
+      if (response.ok && responseData.success) {
+        // Track successful form submission
+        trackFormSubmission('quote_request', 'success');
+        // Navigate to thank you page on success
+        navigate('/thank-you', { 
+          state: { 
+            formData: sanitizedData,
+            emailStatus: responseData.email_sent === false ? 'failed' : 'sent'
+          }
+        });
+      } else {
+        // ...existing error handling code...
+        // Track failed submission
+        trackFormSubmission('quote_request', 'error');
+      }
     } catch (error) {
-      setAlertMessage('Security validation failed. Please try again.');
-      console.error('Security error:', error);
+      console.error('Form submission error:', error);
+      setAlertMessage('Network error. Please try again or contact us directly at info@lankatravelbee.com.');
+      setShowAlert(true);
+      // Track failed submission
+      trackFormSubmission('quote_request', 'error');
     } finally {
       setIsLoading(false);
+      setLastSubmitTime(Date.now());
+      setSubmitCount(prev => prev + 1);
     }
   };
 

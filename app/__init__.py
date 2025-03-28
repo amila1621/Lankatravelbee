@@ -8,18 +8,17 @@ from flask_migrate import Migrate
 from flask_mail import Mail
 from flask_cors import CORS
 from config import Config
-from .extensions import db, login_manager
+from .extensions import db, login_manager, migrate, mail
 from .models import TourType
 from .utils import generate_breadcrumbs
 from flask import Blueprint
+
 # Set up logging
 logging.basicConfig(filename='app.log', level=logging.DEBUG)
 logger = logging.getLogger(__name__)
 
 # Initialize Flask extensions
-mail = Mail()
 csrf = CSRFProtect()
-migrate = Migrate()
 
 def is_maintenance_mode():
     return False  # Change this to True when you want to enable maintenance mode
@@ -28,9 +27,13 @@ def create_app(config_class=Config):
     logger.debug("Starting create_app function")
     app = Flask(__name__)
     app.config.from_object(config_class)
+    
+    # Disable CSRF for API routes
+    app.config['WTF_CSRF_CHECK_DEFAULT'] = False
+    app.config['WTF_CSRF_ENABLED'] = False  # Consider enabling this and only disabling for API routes
 
-    # Initialize CORS
-    CORS(app, resources={r"/api/*": {"origins": "*"}})
+    # Configure CORS
+    CORS(app, resources={r"/*": {"origins": "*"}}, supports_credentials=True)
 
     # Cache configuration
     app.config['SEND_FILE_MAX_AGE_DEFAULT'] = timedelta(days=7)
@@ -86,6 +89,14 @@ def create_app(config_class=Config):
             response.headers['Cache-Control'] = 'no-cache, no-store, must-revalidate'
             response.headers['Pragma'] = 'no-cache'
             response.headers['Expires'] = '0'
+        return response
+
+    # Add a simpler, more reliable CORS handler for all responses
+    @app.after_request
+    def add_cors_headers(response):
+        response.headers.add('Access-Control-Allow-Origin', '*')
+        response.headers.add('Access-Control-Allow-Headers', 'Content-Type,Authorization,X-CSRF-Token')
+        response.headers.add('Access-Control-Allow-Methods', 'GET,PUT,POST,DELETE,OPTIONS')
         return response
 
     logger.debug("Registering CLI commands")

@@ -86,3 +86,77 @@
 .blog-content blockquote {
   @apply border-l-4 border-primary pl-4 italic my-6 py-1;
 }
+
+/* Podi Ride Page Specific Styles */
+.podi-feature-card {
+  @apply transition-all duration-300 hover:-translate-y-1 hover:shadow-md;
+}
+
+.podi-tab-content {
+  @apply transition-opacity duration-300;
+}
+
+.podi-route-card {
+  @apply bg-white rounded-lg p-4 border border-amber-200 transition-all hover:border-amber-400 hover:shadow;
+}
+
+/* SEO Optimized Content Classes */
+.seo-highlight {
+  @apply text-primary font-semibold;
+}
+
+.faq-section {
+  @apply mt-12 bg-gray-50 rounded-lg p-6;
+}
+
+.faq-item {
+  @apply mb-4 border-b border-gray-200 pb-4 last:border-0 last:pb-0;
+}
+
+.faq-question {
+  @apply text-lg font-semibold mb-2 text-gray-800 flex justify-between items-center cursor-pointer;
+}
+
+.faq-answer {
+  @apply text-gray-600 pt-1;
+}
+
+.internal-link {
+  @apply text-primary hover:underline font-medium;
+}
+
+.cta-secondary {
+  @apply bg-secondary hover:bg-secondary-dark text-white px-4 py-2 rounded-md transition-colors inline-block;
+}
+
+/* Structured data visual enhancements */
+.structured-list {
+  @apply divide-y divide-gray-200 rounded-lg overflow-hidden border border-gray-200;
+}
+
+.structured-list-item {
+  @apply flex flex-col md:flex-row justify-between p-4 hover:bg-gray-50;
+}
+
+.voice-search-highlight {
+  @apply bg-yellow-100 px-1 rounded;
+}
+
+/* Schema markup visual representation */
+.schema-organization {
+  @apply border border-blue-200 bg-blue-50 p-4 rounded-lg mb-6;
+}
+
+.schema-breadcrumb {
+  @apply flex flex-wrap items-center text-sm text-gray-600;
+}
+
+.schema-breadcrumb-item:after {
+  content: "/";
+  @apply mx-2;
+}
+
+.schema-breadcrumb-item:last-child:after {
+  content: "";
+  @apply mx-0;
+}

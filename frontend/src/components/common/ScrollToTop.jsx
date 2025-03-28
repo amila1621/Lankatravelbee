@@ -12,7 +12,7 @@ const ScrollToTop = () => {
     window.scrollTo({
       top: 0,
       left: 0,
-      behavior: 'smooth' // For smooth scrolling, use 'auto' for instant scrolling
+      behavior: 'auto' // Use 'auto' for instant scrolling which is more reliable
     });
   }, [pathname]);
 

@@ -8,7 +8,7 @@ from xml.dom import minidom
 from app import db
 from sqlalchemy import func, or_
 import os
-
+from flask_wtf.csrf import generate_csrf
 
 main = Blueprint('main', __name__)
 
@@ -136,3 +136,9 @@ def server_error(e):
         return jsonify(error="Server error", message=str(e)), 500
     # For other requests, serve a suitable error page or the React app's index.html
     return send_from_directory(os.path.join(current_app.root_path, '..', 'dist'), 'index.html')
+
+@main.route('/get-csrf-token')
+def get_csrf_token():
+    """Generate and return a CSRF token for the frontend"""
+    token = generate_csrf()
+    return jsonify({'csrf_token': token})

@@ -7,11 +7,25 @@ logging.basicConfig(
 )
 logger = logging.getLogger(__name__)
 
-from flask import Blueprint, jsonify, request
+from flask import Blueprint, jsonify, request, current_app
+from flask_wtf.csrf import CSRFProtect
 from .models import Tour, Car, Blog, TourSubCategory, TourParentCategory
 from .extensions import db
+# Use Flask-Mail instead of raw smtplib
+from flask_mail import Mail, Message
+import os
+from datetime import datetime
 
 api = Blueprint('api', __name__, url_prefix='/api')
+
+# Make the entire API blueprint exempt from CSRF
+@api.before_request
+def csrf_exempt_api():
+    # Skip CSRF check for API routes
+    if hasattr(current_app.extensions.get('csrf', None), 'exempt'):
+        view_func = current_app.view_functions.get(request.endpoint)
+        if view_func:
+            view_func = current_app.extensions['csrf'].exempt(view_func)
 
 # Error handling
 @api.errorhandler(404)
@@ -311,60 +325,251 @@ def get_tour_categories():
 # Import the QuoteRequest and Contact models
 from .models import QuoteRequest, Contact
 
-# In app/api.py
 @api.route('/quotes', methods=['POST', 'OPTIONS'])
 def submit_quote():
     """Submit a quote request"""
-    # Handle preflight request
+    # Handle preflight request with a simpler approach
     if request.method == 'OPTIONS':
-        response = app.make_default_options_response()
-        response.headers.add('Access-Control-Allow-Headers', 'Content-Type,X-CSRF-Token')
-        response.headers.add('Access-Control-Allow-Methods', 'POST')
-        response.headers.add('Access-Control-Allow-Credentials', 'true')
-        return response
+        return '', 204  # No content response for OPTIONS is standard
         
     try:
         logger.debug("Received quote request")
-        data = request.json
+        # Log request headers for debugging
+        logger.debug(f"Content-Type: {request.content_type}")
+        logger.debug(f"Headers: {dict(request.headers)}")
         
-        # Validate required fields
-        required_fields = ['first_name', 'last_name', 'email', 'phone']
-        for field in required_fields:
-            if field not in data:
-                logger.error(f"Missing required field: {field}")
-                return jsonify({'error': f'Missing required field: {field}'}), 400
+        # Check if we have JSON data
+        if not request.is_json:
+            logger.error("Request is not JSON")
+            return jsonify({'error': 'Request must be JSON', 'success': False}), 400
+        
+        data = request.json
+        logger.debug(f"Request data: {data}")
+        
+        # Validate required fields based on actual DB schema
+        required_fields = ['first_name', 'last_name', 'email', 'phone', 'num_adults', 'date_from', 'date_to', 'country']
+        missing_fields = [field for field in required_fields if not data.get(field)]
+        
+        if missing_fields:
+            logger.error(f"Missing required fields: {missing_fields}")
+            error_response = jsonify({
+                'error': f'Missing required fields: {", ".join(missing_fields)}', 
+                'success': False
+            })
+            return error_response, 400
+        
+        # Create the model data with only fields that exist in the database
+        model_data = {
+            'first_name': data['first_name'],
+            'last_name': data['last_name'],
+            'email': data['email'],
+            'phone': data['phone'],
+            'num_adults': data['num_adults'],
+            'num_children': data.get('num_children', 0),
+            'date_from': data['date_from'],
+            'date_to': data['date_to'],
+            'country': data['country'],
+            'message': data.get('message', '')
+        }
+        
+        # Add car_id and tour_id if provided
+        if 'car_id' in data and data.get('car_id'):
+            model_data['car_id'] = data['car_id']
+            
+        if 'tour_id' in data and data.get('tour_id'):
+            model_data['tour_id'] = data['tour_id']
         
         # Create a new quote request
-        new_quote = QuoteRequest(
-            first_name=data['first_name'],
-            last_name=data['last_name'],
-            email=data['email'],
-            phone=data['phone'],
-            date_from=data.get('date_from'),
-            date_to=data.get('date_to'),
-            num_adults=data.get('num_adults', 1),
-            num_children=data.get('num_children', 0),
-            country=data.get('country', ''),
-            message=data.get('message', ''),
-            car_id=data.get('car_id'),
-            tour_id=data.get('tour_id'),
-            car_name=data.get('car_name', ''),
-            tour_name=data.get('tour_name', '')
-        )
-        
+        new_quote = QuoteRequest(**model_data)
         db.session.add(new_quote)
         db.session.commit()
         logger.debug(f"Quote request saved with ID: {new_quote.id}")
         
-        return jsonify({'success': True, 'message': 'Quote request submitted successfully'})
+        # Send email notification with all data including car_name/tour_name 
+        # even though they're not saved to the database
+        try:
+            send_quote_notification_email(data)
+        except Exception as email_error:
+            logger.error(f"Failed to send email: {email_error}")
+            # Continue even if email fails
+        
+        response = jsonify({'success': True, 'message': 'Quote request submitted successfully'})
+        return response
     except Exception as e:
         import traceback
         logger.error(f"Error in submit_quote: {str(e)}")
         logger.error(traceback.format_exc())
+        
+        # Roll back the transaction in case of error
+        db.session.rollback()
+        
         return jsonify({
             'error': 'Internal server error',
             'message': str(e),
-            'type': str(type(e).__name__)
+            'type': str(type(e).__name__),
+            'success': False
+        }), 500
+
+def send_quote_notification_email(data):
+    """Send an email notification with the quote request details using Flask-Mail"""
+    try:
+        # Log mail configuration for debugging
+        logger.info("Mail configuration:")
+        logger.info(f"MAIL_SERVER: {current_app.config.get('MAIL_SERVER', 'not set')}")
+        logger.info(f"MAIL_PORT: {current_app.config.get('MAIL_PORT', 'not set')}")
+        logger.info(f"MAIL_USE_SSL: {current_app.config.get('MAIL_USE_SSL', 'not set')}")
+        logger.info(f"MAIL_USERNAME: {'set' if current_app.config.get('MAIL_USERNAME') else 'not set'}")
+        logger.info(f"MAIL_PASSWORD: {'set' if current_app.config.get('MAIL_PASSWORD') else 'not set'}")
+        logger.info(f"MAIL_DEFAULT_SENDER: {current_app.config.get('MAIL_DEFAULT_SENDER', 'not set')}")
+        
+        # Get the Flask-Mail instance from the current app
+        mail = Mail(current_app)
+        
+        # Configure email addresses
+        sender_email = current_app.config.get('MAIL_DEFAULT_SENDER', 'info@itint.site')
+        recipient_email = 'info@lankatravelbee.com'
+        
+        # Log the email attempt
+        logger.info(f"Attempting to send email from {sender_email} to {recipient_email}")
+        
+        # Format dates if available
+        date_from = data.get('date_from', '')
+        date_to = data.get('date_to', '')
+        if date_from:
+            try:
+                date_from = datetime.fromisoformat(date_from.replace('Z', '+00:00')).strftime('%Y-%m-%d')
+            except:
+                pass
+        if date_to:
+            try:
+                date_to = datetime.fromisoformat(date_to.replace('Z', '+00:00')).strftime('%Y-%m-%d')
+            except:
+                pass
+        
+        # Email body
+        body = f"""
+        <h2>New Quote Request</h2>
+        <p><strong>Name:</strong> {data.get('first_name', '')} {data.get('last_name', '')}</p>
+        <p><strong>Email:</strong> {data.get('email', '')}</p>
+        <p><strong>Phone:</strong> {data.get('phone', '')}</p>
+        <p><strong>Country:</strong> {data.get('country', '')}</p>
+        <p><strong>Travel Dates:</strong> {date_from} to {date_to}</p>
+        <p><strong>Group Size:</strong> {data.get('num_adults', 1)} Adults, {data.get('num_children', 0)} Children</p>
+        
+        <h3>Request Details:</h3>
+        <p>{data.get('message', '')}</p>
+        
+        <h3>Requested Services:</h3>
+        <p><strong>Car Name:</strong> {data.get('car_name', 'N/A')}</p>
+        <p><strong>Tour Name:</strong> {data.get('tour_name', 'N/A')}</p>
+        """
+        
+        # Create a message
+        subject = f"New Quote Request from {data['first_name']} {data['last_name']}"
+        msg = Message(subject=subject, 
+                      sender=sender_email,
+                      recipients=[recipient_email],
+                      html=body)
+        
+        # Send the email using Flask-Mail
+        try:
+            logger.info("About to send email...")
+            mail.send(msg)
+            logger.info(f"Email notification successfully sent to {recipient_email}")
+            return True
+        except Exception as email_err:
+            logger.error(f"Failed to send email: {str(email_err)}")
+            logger.error(f"Error type: {type(email_err).__name__}")
+            # Check if this might be an authentication issue
+            if "authentication" in str(email_err).lower() or "auth" in str(email_err).lower():
+                logger.error("This appears to be an authentication issue. Please check:")
+                logger.error("1. Make sure MAIL_USERNAME and MAIL_PASSWORD are correctly set in your environment.")
+                logger.error("2. Verify your credentials with your email provider.")
+            
+            # Fall back to direct SMTP connection for debugging
+            try:
+                logger.info("Attempting direct SMTP connection as fallback...")
+                import smtplib
+                from email.mime.text import MIMEText
+                from email.mime.multipart import MIMEMultipart
+                
+                smtp_server = current_app.config.get('MAIL_SERVER', 'itint.site')
+                smtp_port = current_app.config.get('MAIL_PORT', 465)
+                username = current_app.config.get('MAIL_USERNAME', 'info@itint.site')
+                password = current_app.config.get('MAIL_PASSWORD', 'REMOVED_SECRET')
+                
+                # Create direct MIME message
+                mime_msg = MIMEMultipart()
+                mime_msg['From'] = sender_email
+                mime_msg['To'] = recipient_email
+                mime_msg['Subject'] = subject
+                mime_msg.attach(MIMEText(body, 'html'))
+                
+                # Log connection attempt
+                logger.info(f"Connecting to {smtp_server}:{smtp_port} with SSL")
+                
+                # Connect with SSL
+                server = smtplib.SMTP_SSL(smtp_server, smtp_port)
+                server.set_debuglevel(1)  # Enable debug output
+                logger.info("SMTP connection established, attempting login...")
+                server.login(username, password)
+                logger.info("Login successful, sending email...")
+                server.send_message(mime_msg)
+                server.quit()
+                logger.info("Fallback email successfully sent!")
+                return True
+            except Exception as smtp_err:
+                logger.error(f"Fallback SMTP also failed: {str(smtp_err)}")
+                return False
+                
+    except Exception as e:
+        logger.error(f"Failed to create email notification: {str(e)}")
+        # Don't raise the exception, as we don't want the API call to fail if email sending fails
+        return False
+
+# Add a test endpoint for mail functionality
+@api.route('/test-mail', methods=['GET'])
+def test_mail():
+    """Test endpoint for mail functionality"""
+    try:
+        # Create test data
+        test_data = {
+            'first_name': 'Test',
+            'last_name': 'User',
+            'email': 'test@example.com',
+            'phone': '1234567890',
+            'country': 'Test Country',
+            'num_adults': 2,
+            'num_children': 1,
+            'date_from': '2023-08-01',
+            'date_to': '2023-08-10',
+            'message': 'This is a test message from the mail test endpoint',
+            'car_name': 'Test Car',
+            'tour_name': 'Test Tour'
+        }
+        
+        # Send test email
+        success = send_quote_notification_email(test_data)
+        
+        if success:
+            return jsonify({
+                'success': True,
+                'message': 'Test email sent successfully'
+            })
+        else:
+            return jsonify({
+                'success': False,
+                'message': 'Failed to send test email. Check server logs for details.'
+            }), 500
+            
+    except Exception as e:
+        import traceback
+        logger.error(f"Error in test_mail: {str(e)}")
+        logger.error(traceback.format_exc())
+        return jsonify({
+            'error': 'Internal server error',
+            'message': str(e),
+            'success': False
         }), 500
 
 # Keep the existing function for backward compatibility
@@ -614,7 +819,7 @@ def search_tours():
                 'image': tour.image if tour.image else "",
                 'subcategory': tour.subcategory.name if tour.subcategory else "Uncategorized"
             })
-        
+                
         return jsonify(result)
         
     except Exception as e:
@@ -625,4 +830,72 @@ def search_tours():
             'error': 'Internal server error',
             'message': str(e),
             'type': str(type(e).__name__)
+        }), 500
+
+# Remove or simplify the test-cors endpoint - it's no longer needed
+@api.route('/test-cors', methods=['GET', 'POST', 'OPTIONS'])
+def test_cors():
+    """Simple test endpoint"""
+    if request.method == 'OPTIONS':
+        return '', 204
+        
+    return jsonify({
+        'success': True,
+        'message': 'Test successful',
+        'method': request.method
+    })
+# Add this route to help diagnose the database structure
+
+@api.route('/debug-db-tables', methods=['GET'])
+def debug_db_tables():
+    """Debug endpoint to check database structure"""
+    try:
+        # This endpoint should only be accessible in development
+        if not current_app.debug:
+            return jsonify({'error': 'Endpoint only available in debug mode'}), 403
+            
+        from sqlalchemy import inspect
+        inspector = inspect(db.engine)
+        
+        # Get all table names
+        tables = inspector.get_table_names()
+        
+        result = {}
+        for table in tables:
+            columns = []
+            for column in inspector.get_columns(table):
+                column_info = {
+                    'name': column['name'],
+                    'type': str(column['type']),
+                    'nullable': column['nullable']
+                }
+                columns.append(column_info)
+                
+            foreign_keys = []
+            for fk in inspector.get_foreign_keys(table):
+                fk_info = {
+                    'constrained_columns': fk['constrained_columns'],
+                    'referred_table': fk['referred_table'],
+                    'referred_columns': fk['referred_columns']
+                }
+                foreign_keys.append(fk_info)
+                
+            result[table] = {
+                'columns': columns,
+                'foreign_keys': foreign_keys
+            }
+            
+        return jsonify({
+            'success': True,
+            'tables': result
+        })
+    except Exception as e:
+        import traceback
+        logger.error(f"Error in debug_db_tables: {str(e)}")
+        logger.error(traceback.format_exc())
+        return jsonify({
+            'error': 'Internal server error',
+            'message': str(e),
+            'type': str(type(e).__name__),
+            'success': False
         }), 500
