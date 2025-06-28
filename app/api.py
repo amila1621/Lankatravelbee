@@ -9,7 +9,7 @@ logger = logging.getLogger(__name__)
 
 from flask import Blueprint, jsonify, request, current_app
 from flask_wtf.csrf import CSRFProtect
-from .models import Tour, Car, Blog, TourSubCategory, TourParentCategory
+from .models import Tour, Car, Blog, TourSubCategory, TourParentCategory, PodiRideBooking, SpecialExcursion
 from .extensions import db
 # Use Flask-Mail instead of raw smtplib
 from flask_mail import Mail, Message
@@ -18,14 +18,29 @@ from datetime import datetime
 
 api = Blueprint('api', __name__, url_prefix='/api')
 
-# Make the entire API blueprint exempt from CSRF
+# Ensure all API routes are exempted from CSRF
 @api.before_request
 def csrf_exempt_api():
-    # Skip CSRF check for API routes
     if hasattr(current_app.extensions.get('csrf', None), 'exempt'):
         view_func = current_app.view_functions.get(request.endpoint)
         if view_func:
             view_func = current_app.extensions['csrf'].exempt(view_func)
+    
+    # Log all API requests with detailed information
+    logger.debug(f"API Request: {request.method} {request.path}")
+    logger.debug(f"Headers: {dict(request.headers)}")
+    if request.is_json:
+        logger.debug(f"JSON Data: {request.json}")
+    elif request.form:
+        logger.debug(f"Form Data: {dict(request.form)}")
+    
+    # Handle preflight requests
+    if request.method == 'OPTIONS':
+        response = current_app.make_default_options_response()
+        response.headers['Access-Control-Allow-Origin'] = '*'
+        response.headers['Access-Control-Allow-Methods'] = 'GET, POST, PUT, DELETE, OPTIONS'
+        response.headers['Access-Control-Allow-Headers'] = 'Content-Type, Authorization'
+        return response
 
 # Error handling
 @api.errorhandler(404)
@@ -152,10 +167,6 @@ def get_tour(slug):
             'type': str(type(e).__name__)
         }), 500
 
-    
-
-
-# In app/api.py
 @api.route('/cars')
 def get_cars():
     """Get all cars with optional filtering"""
@@ -229,8 +240,6 @@ def get_car(car_id):
     
     return jsonify(result)
 
-
-# In app/api.py
 @api.route('/blogs')
 def get_blogs():
     """Get all blogs with pagination"""
@@ -281,8 +290,6 @@ def get_blog(slug):
     
     return jsonify(result)
 
-
-# In app/api.py
 @api.route('/tour-categories')
 def get_tour_categories():
     """Get all tour categories with their subcategories"""
@@ -320,7 +327,6 @@ def get_tour_categories():
         })
     
     return jsonify(result)
-
 
 # Import the QuoteRequest and Contact models
 from .models import QuoteRequest, Contact
@@ -603,7 +609,7 @@ def contact_submission():
     return jsonify({'success': True, 'message': 'Contact form submitted successfully'})
 
 
-# In app/api.py
+
 @api.route('/search-suggestions')
 def search_suggestions():
     """Get search suggestions based on query"""
@@ -832,20 +838,6 @@ def search_tours():
             'type': str(type(e).__name__)
         }), 500
 
-# Remove or simplify the test-cors endpoint - it's no longer needed
-@api.route('/test-cors', methods=['GET', 'POST', 'OPTIONS'])
-def test_cors():
-    """Simple test endpoint"""
-    if request.method == 'OPTIONS':
-        return '', 204
-        
-    return jsonify({
-        'success': True,
-        'message': 'Test successful',
-        'method': request.method
-    })
-# Add this route to help diagnose the database structure
-
 @api.route('/debug-db-tables', methods=['GET'])
 def debug_db_tables():
     """Debug endpoint to check database structure"""
@@ -893,6 +885,459 @@ def debug_db_tables():
         import traceback
         logger.error(f"Error in debug_db_tables: {str(e)}")
         logger.error(traceback.format_exc())
+        return jsonify({
+            'error': 'Internal server error',
+            'message': str(e),
+            'type': str(type(e).__name__),
+            'success': False
+        }), 500
+
+@api.route('/podi-ride-bookings', methods=['GET', 'POST', 'OPTIONS'])
+def create_podi_ride_booking():
+    """Handle Podi Ride bookings"""
+    
+    # Log the request info
+    logger.debug(f"Request to podi-ride-bookings: {request.method}")
+    logger.debug(f"Request headers: {dict(request.headers)}")
+    
+    # Handle OPTIONS request for CORS preflight
+    if request.method == 'OPTIONS':
+        response = current_app.make_default_options_response()
+        return response
+        
+    # Handle GET requests if needed
+    if request.method == 'GET':
+        # Return list of bookings or other info
+        return jsonify({'message': 'Use POST to create a booking', 'success': True}), 200
+        
+    # From here on, we're handling POST
+    try:
+        # Check if we have JSON data
+        if not request.is_json:
+            logger.error("Request is not JSON")
+            logger.debug(f"Request body: {request.data.decode('utf-8')}")
+            return jsonify({'error': 'Request must be JSON', 'success': False}), 400
+        
+        data = request.json
+        logger.debug(f"Request data: {data}")
+        
+        # Validate required fields
+        required_fields = ['name', 'email', 'phone', 'route', 'date']
+        missing_fields = [field for field in required_fields if not data.get(field)]
+        
+        if missing_fields:
+            logger.error(f"Missing required fields: {missing_fields}")
+            return jsonify({
+                'error': f'Missing required fields: {", ".join(missing_fields)}',
+                'success': False
+            }), 400
+        
+        # Parse and validate the date
+        try:
+            booking_date = datetime.strptime(data['date'], '%Y-%m-%d').date()
+        except ValueError:
+            return jsonify({'error': 'Invalid date format. Use YYYY-MM-DD', 'success': False}), 400
+
+        # Log database connection information
+        logger.info(f"Database URI: {current_app.config.get('SQLALCHEMY_DATABASE_URI', 'Not set')}")
+        
+        # Try a diagnostic query first
+        try:
+            # Get the table schema to check if the table exists
+            db_table_query = db.session.execute("SELECT table_name FROM information_schema.tables WHERE table_schema='public'")
+            tables = [row[0] for row in db_table_query]
+            logger.info(f"Available tables in database: {tables}")
+            
+            if 'podi_ride_bookings' in tables:
+                column_query = db.session.execute(
+                    "SELECT column_name, data_type FROM information_schema.columns WHERE table_name = 'podi_ride_bookings'"
+                )
+                columns = {row[0]: row[1] for row in column_query}
+                logger.info(f"Columns in podi_ride_bookings: {columns}")
+        except Exception as schema_error:
+            logger.error(f"Error querying database schema: {str(schema_error)}")
+        
+        # Try database insert with careful error handling and fallback
+        booking_saved = False
+        try:
+            # Create new booking with minimal fields
+            new_booking = PodiRideBooking(
+                name=data['name'],
+                email=data['email'],
+                phone=data['phone'],
+                route=data['route'],
+                date=booking_date,
+                status='pending'
+            )
+            
+            db.session.add(new_booking)
+            db.session.commit()
+            booking_id = new_booking.id
+            booking_saved = True
+            logger.info(f"Successfully saved booking to database with ID: {booking_id}")
+        except Exception as db_error:
+            db.session.rollback()
+            booking_saved = False
+            logger.error(f"Failed to save booking to database: {str(db_error)}")
+            logger.error(f"Error type: {type(db_error).__name__}")
+            
+            # Special handling for certain error types
+            if 'InsufficientPrivilege' in str(type(db_error).__name__) or 'permission denied' in str(db_error).lower():
+                logger.error("Permission error detected - will continue with email only")
+            else:
+                # For unexpected errors, log the full trace but continue with email
+                import traceback
+                logger.error(f"Traceback: {traceback.format_exc()}")
+            
+            # Continue with email notification despite database error
+        
+        # Send email notification to administrators (regardless of DB success)
+        email_sent = False
+        try:
+            # Create a message
+            msg = Message(
+                subject=f"New Podi Ride Booking: {data['route']}",
+                sender=current_app.config.get('MAIL_DEFAULT_SENDER'),
+                recipients=[current_app.config.get('ADMIN_EMAIL', 'info@lankatravelbee.com')]
+            )
+            
+            # Email body - include DB status info
+            msg.html = f"""
+            <h3>New Podi Ride Booking</h3>
+            <p>A new booking has been made for the following route: <strong>{data['route']}</strong></p>
+            <p><strong>Customer Details:</strong></p>
+            <ul>
+                <li>Name: {data['name']}</li>
+                <li>Email: {data['email']}</li>
+                <li>Phone: {data['phone']}</li>
+                <li>Date: {data['date']}</li>
+            </ul>
+            <p><strong>Database Status:</strong> {'Saved to database' if booking_saved else 'NOT saved to database - please save manually'}</p>
+            """
+            
+            # Send the email
+            mail = Mail(current_app)
+            mail.send(msg)
+            email_sent = True
+            logger.info("Email notification sent successfully for booking")
+            
+            # Also send confirmation to customer
+            try:
+                customer_msg = Message(
+                    subject=f"Your Podi Ride Booking Confirmation: {data['route']}",
+                    sender=current_app.config.get('MAIL_DEFAULT_SENDER'),
+                    recipients=[data['email']]
+                )
+                
+                customer_msg.html = f"""
+                <h3>Thank You for Your Booking!</h3>
+                <p>Dear {data['name']},</p>
+                <p>We have received your booking request for the following Podi Ride:</p>
+                <ul>
+                    <li><strong>Route:</strong> {data['route']}</li>
+                    <li><strong>Date:</strong> {data['date']}</li>
+                </ul>
+                <p>Our team will contact you shortly to confirm your booking details and provide any additional information.</p>
+                <p>If you have any questions, please don't hesitate to contact us.</p>
+                <p>Thank you for choosing Lanka Travel Bee!</p>
+                <p>Best regards,<br>The Lanka Travel Bee Team</p>
+                """
+                
+                mail.send(customer_msg)
+                logger.info(f"Confirmation email sent to customer: {data['email']}")
+            except Exception as e:
+                logger.error(f"Failed to send customer confirmation email: {str(e)}")
+        except Exception as e:
+            # Log the error but continue
+            email_sent = False
+            logger.error(f"Failed to send email notification: {str(e)}")
+        
+        # Create a detailed result message
+        message = "Your booking request has been submitted successfully. "
+        if booking_saved:
+            message += "Our records have been updated and "
+        message += "we will contact you shortly with confirmation details."
+        
+        # Always return a success response for consistent UX
+        return jsonify({
+            'success': True,
+            'message': message,
+            'booking_saved': booking_saved,
+            'email_sent': email_sent
+        }), 201
+        
+    except Exception as e:
+        logger.error(f"Error processing Podi Ride booking: {str(e)}")
+        logger.error(f"Exception type: {type(e).__name__}")
+        import traceback
+        logger.error(f"Traceback: {traceback.format_exc()}")
+        
+        # Always return a JSON response even on error
+        return jsonify({
+            'error': 'An error occurred while processing your booking',
+            'message': 'Our team has been notified. Please try again later or contact us directly.',
+            'success': False
+        }), 500
+
+# Add API health check endpoint
+@api.route('/healthcheck', methods=['GET'])
+def healthcheck():
+    """API Health check endpoint"""
+    config_info = {
+        'debug': current_app.debug,
+        'testing': current_app.testing,
+        'secret_key_set': bool(current_app.config.get('SECRET_KEY')),
+        'database_uri_set': bool(current_app.config.get('SQLALCHEMY_DATABASE_URI')),
+        'mail_config_set': bool(current_app.config.get('MAIL_SERVER')),
+        'environment': current_app.config.get('ENV', 'production'),
+    }
+    
+    return jsonify({
+        'status': 'ok',
+        'timestamp': datetime.now().isoformat(),
+        'config': config_info,
+        'success': True
+    })
+
+@api.route('/inquiries', methods=['GET'])
+def get_inquiries():
+    """Get submitted inquiries (quote requests) with pagination and filtering
+    
+    Query parameters:
+    - page: Page number (default: 1)
+    - per_page: Number of items per page (default: 20)
+    - status: Filter by status if implemented (optional)
+    - start_date: Filter by created_at from this date (format: YYYY-MM-DD)
+    - end_date: Filter by created_at until this date (format: YYYY-MM-DD)
+    - search: Search in name or email fields
+    """
+    try:
+        # Get query parameters
+        page = request.args.get('page', 1, type=int)
+        per_page = request.args.get('per_page', 20, type=int)
+        status = request.args.get('status')
+        start_date = request.args.get('start_date')
+        end_date = request.args.get('end_date')
+        search = request.args.get('search')
+        
+        # Start building the query
+        query = QuoteRequest.query.order_by(QuoteRequest.created_at.desc())
+        
+        # Apply filters if provided
+        if status:
+            query = query.filter(QuoteRequest.status == status)
+            
+        if start_date:
+            try:
+                start_date_obj = datetime.strptime(start_date, '%Y-%m-%d').date()
+                query = query.filter(db.func.date(QuoteRequest.created_at) >= start_date_obj)
+            except ValueError:
+                pass
+                
+        if end_date:
+            try:
+                end_date_obj = datetime.strptime(end_date, '%Y-%m-%d').date()
+                query = query.filter(db.func.date(QuoteRequest.created_at) <= end_date_obj)
+            except ValueError:
+                pass
+                
+        if search:
+            search_term = f"%{search}%"
+            query = query.filter(
+                db.or_(
+                    QuoteRequest.first_name.ilike(search_term),
+                    QuoteRequest.last_name.ilike(search_term),
+                    QuoteRequest.email.ilike(search_term),
+                    QuoteRequest.country.ilike(search_term)
+                )
+            )
+            
+        # Get total count before pagination
+        total_count = query.count()
+        
+        # Apply pagination
+        inquiries = query.paginate(page=page, per_page=per_page, error_out=False)
+        
+        # Format the response
+        result = {
+            'items': [],
+            'total': total_count,
+            'pages': inquiries.pages,
+            'page': page,
+            'per_page': per_page
+        }
+        
+        # Add items
+        for inquiry in inquiries.items:
+            # Format dates for consistent output
+            created_at = inquiry.created_at.strftime('%Y-%m-%d %H:%M:%S') if inquiry.created_at else None
+            date_from = inquiry.date_from.strftime('%Y-%m-%d') if inquiry.date_from else None
+            date_to = inquiry.date_to.strftime('%Y-%m-%d') if inquiry.date_to else None
+            
+            # Get related car and tour info if available
+            car_name = inquiry.car.name if inquiry.car else None
+            tour_name = inquiry.tour.title if inquiry.tour else None
+            
+            item = {
+                'id': inquiry.id,
+                'first_name': inquiry.first_name,
+                'last_name': inquiry.last_name,
+                'email': inquiry.email,
+                'phone': inquiry.phone,
+                'country': inquiry.country,
+                'num_adults': inquiry.num_adults,
+                'num_children': inquiry.num_children,
+                'date_from': date_from,
+                'date_to': date_to,
+                'message': inquiry.message,
+                'created_at': created_at,
+                'car_id': inquiry.car_id,
+                'tour_id': inquiry.tour_id,
+                'car_name': car_name,
+                'tour_name': tour_name
+            }
+            
+            result['items'].append(item)
+        
+        return jsonify(result)
+        
+    except Exception as e:
+        import traceback
+        logger.error(f"Error in get_inquiries: {str(e)}")
+        logger.error(traceback.format_exc())
+        
+        return jsonify({
+            'error': 'Internal server error',
+            'message': str(e),
+            'type': str(type(e).__name__),
+            'success': False
+        }), 500
+
+# Also add an endpoint to get a single inquiry by ID
+@api.route('/inquiries/<int:inquiry_id>', methods=['GET'])
+def get_inquiry(inquiry_id):
+    """Get a specific inquiry by ID"""
+    try:
+        inquiry = QuoteRequest.query.get_or_404(inquiry_id)
+        
+        # Format dates for consistent output
+        created_at = inquiry.created_at.strftime('%Y-%m-%d %H:%M:%S') if inquiry.created_at else None
+        date_from = inquiry.date_from.strftime('%Y-%m-%d') if inquiry.date_from else None
+        date_to = inquiry.date_to.strftime('%Y-%m-%d') if inquiry.date_to else None
+        
+        # Get related car and tour info if available
+        car_name = inquiry.car.name if inquiry.car else None
+        tour_name = inquiry.tour.title if inquiry.tour else None
+        
+        result = {
+            'id': inquiry.id,
+            'first_name': inquiry.first_name,
+            'last_name': inquiry.last_name,
+            'email': inquiry.email,
+            'phone': inquiry.phone,
+            'country': inquiry.country,
+            'num_adults': inquiry.num_adults,
+            'num_children': inquiry.num_children,
+            'date_from': date_from,
+            'date_to': date_to,
+            'message': inquiry.message,
+            'created_at': created_at,
+            'car_id': inquiry.car_id,
+            'tour_id': inquiry.tour_id,
+            'car_name': car_name,
+            'tour_name': tour_name
+        }
+        
+        return jsonify(result)
+        
+    except Exception as e:
+        import traceback
+        logger.error(f"Error in get_inquiry: {str(e)}")
+        logger.error(traceback.format_exc())
+        
+        return jsonify({
+            'error': 'Internal server error',
+            'message': str(e),
+            'type': str(type(e).__name__),
+            'success': False
+        }), 500
+
+@api.route('/special-excursions')
+def get_special_excursions():
+    """Get all special excursions with pagination"""
+    page = request.args.get('page', 1, type=int)
+    per_page = request.args.get('per_page', 10, type=int)
+    
+    # Only return active excursions
+    excursions = SpecialExcursion.query.filter_by(is_active=True).order_by(SpecialExcursion.created_at.desc()).paginate(page=page, per_page=per_page, error_out=False)
+    
+    result = {
+        'items': [],
+        'total': excursions.total,
+        'pages': excursions.pages,
+        'page': excursions.page
+    }
+    
+    for excursion in excursions.items:
+        result['items'].append({
+            'id': excursion.id,
+            'title': excursion.title,
+            'subtitle': excursion.subtitle,
+            'slug': excursion.slug,
+            'image': excursion.image,
+            'price': excursion.price,
+            'duration': excursion.duration,
+            'location': excursion.location,
+            'created_at': excursion.created_at.strftime('%Y-%m-%d'),
+            'updated_at': excursion.updated_at.strftime('%Y-%m-%d')
+        })
+    
+    return jsonify(result)
+
+@api.route('/special-excursion/<slug>')
+def get_special_excursion(slug):
+    """Get detailed information for a specific special excursion"""
+    try:
+        excursion = SpecialExcursion.query.filter_by(slug=slug, is_active=True).first_or_404()
+        
+        result = {
+            'id': excursion.id,
+            'title': excursion.title,
+            'subtitle': excursion.subtitle if excursion.subtitle else "",
+            'description': excursion.description if excursion.description else "",
+            'itinerary': excursion.itinerary if excursion.itinerary else "",
+            'image': excursion.image if excursion.image else "",
+            'price': excursion.price if excursion.price else 0,
+            'duration': excursion.duration if excursion.duration else "",
+            'max_participants': excursion.max_participants if excursion.max_participants else 0,
+            'location': excursion.location if excursion.location else "",
+            'meeting_point': excursion.meeting_point if excursion.meeting_point else "",
+            'inclusions': excursion.inclusions if excursion.inclusions else "",
+            'exclusions': excursion.exclusions if excursion.exclusions else "",
+            'additional_info': excursion.additional_info if excursion.additional_info else "",
+            'additional_info_title': excursion.additional_info_title if excursion.additional_info_title else "",
+            'cta_title': excursion.cta_title if excursion.cta_title else "",
+            'cta_description': excursion.cta_description if excursion.cta_description else "",
+            'slug': excursion.slug,
+            'created_at': excursion.created_at.strftime('%Y-%m-%d'),
+            'updated_at': excursion.updated_at.strftime('%Y-%m-%d')
+        }
+        
+        # Add related tour information if available
+        if excursion.tour:
+            result['related_tour'] = {
+                'id': excursion.tour.id,
+                'title': excursion.tour.title,
+                'slug': excursion.tour.slug
+            }
+        
+        return jsonify(result)
+        
+    except Exception as e:
+        import traceback
+        logger.error(f"Error in get_special_excursion: {str(e)}")
+        logger.error(traceback.format_exc())
+        
         return jsonify({
             'error': 'Internal server error',
             'message': str(e),

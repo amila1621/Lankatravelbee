@@ -14,6 +14,9 @@ export const RequestQuote = () => {
   const location = useLocation();
   const queryParams = new URLSearchParams(location.search);
   const carName = queryParams.get('carName');
+  const serviceName = queryParams.get('service');
+  const excursionSlug = queryParams.get('excursion');
+  const excursionName = queryParams.get('name');
   
   const [formData, setFormData] = useState({
     first_name: '',
@@ -25,11 +28,16 @@ export const RequestQuote = () => {
     num_children: 0,
     date_from: new Date(),
     date_to: new Date(),
-    message: carName ? `I'm interested in renting the ${carName}` : '',
+    message: carName ? `I'm interested in renting the ${carName}` : 
+             excursionName ? `I'm interested in the ${excursionName} special excursion` :
+             serviceName ? `I'm interested in your ${serviceName} service` : '',
     car_id: '',
     tour_id: '',
     car_name: carName || '',
-    tour_name: ''
+    tour_name: '',
+    service_type: serviceName || '',
+    excursion_slug: excursionSlug || '',
+    excursion_name: excursionName || ''
   });
   const [showAlert, setShowAlert] = useState(false);
   const [alertMessage, setAlertMessage] = useState('');
@@ -60,7 +68,7 @@ export const RequestQuote = () => {
     if (!formData.email.trim()) newErrors.email = 'Email is required';
     if (!/^\S+@\S+\.\S+$/.test(formData.email)) newErrors.email = 'Invalid email format';
     if (!formData.phone.trim()) newErrors.phone = 'Phone number is required';
-    if (!formData.message.trim()) newErrors.message = 'Message is required';
+    // Removed the message validation that was here
     
     setErrors(newErrors);
     return Object.keys(newErrors).length === 0;
@@ -210,12 +218,10 @@ export const RequestQuote = () => {
   };
 
   const inputClasses = (fieldName) => `
-    w-full px-3 py-2 border rounded transition-all duration-200
+    form-control
     ${errors[fieldName] 
-      ? 'border-red-500 focus:border-red-500' 
-      : 'border-gray-300 focus:border-primary'}
-    focus:outline-none focus:ring-2 
-    ${errors[fieldName] ? 'focus:ring-red-200' : 'focus:ring-green-200'}
+      ? 'is-invalid border-red-500' 
+      : ''}
   `;
 
   useEffect(() => {
@@ -453,7 +459,7 @@ export const RequestQuote = () => {
                     selected={formData.date_from}
                     onChange={(date) => handleDateChange(date, 'date_from')}
                     minDate={new Date()}
-                    className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:border-primary"
+                    className="form-control"
                   />
                 </div>
                 <div>
@@ -464,7 +470,7 @@ export const RequestQuote = () => {
                     selected={formData.date_to}
                     onChange={(date) => handleDateChange(date, 'date_to')}
                     minDate={formData.date_from}
-                    className="w-full px-3 py-2 border border-gray-300 rounded focus:outline-none focus:border-primary"
+                    className="form-control"
                   />
                 </div>
               </div>
@@ -478,8 +484,8 @@ export const RequestQuote = () => {
                   value={formData.message}
                   onChange={handleInputChange}
                   rows="4"
-                  className={inputClasses('message')}
-                  placeholder="Enter any additional details or requirements"
+                  className="form-control"
+                  placeholder="Enter any additional details or requirements (optional)"
                 />
                 {errors.message && (
                   <motion.p

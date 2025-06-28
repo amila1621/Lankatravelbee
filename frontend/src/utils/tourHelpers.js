@@ -39,13 +39,19 @@ export const getDuration = (title, defaultDuration) => {
 };
 
 export const getImageUrl = (image) => {
-  if (!image) return '/public/images/default_tour_image.jpg';
+  if (!image) return '/images/default_tour_image.jpg';
   
   // If it's already a full URL, return it as is
   if (image.startsWith('http')) return image;
   
-  // Otherwise prepend the backend URL
-  return `${import.meta.env.VITE_BACKEND_URL || ''}${image}`;
+  // If it already has the static/uploads path, use the backend URL
+  if (image.startsWith('/static/uploads/')) {
+    return `${import.meta.env.VITE_API_BASE_URL?.replace('/api', '') || 'https://lankatravelbee.com'}${image}`;
+  }
+  
+  // Otherwise prepend the backend URL with uploads path
+  const baseUrl = import.meta.env.VITE_API_BASE_URL?.replace('/api', '') || 'https://lankatravelbee.com';
+  return `${baseUrl}/static/uploads/${image}`;
 };
 
 /**

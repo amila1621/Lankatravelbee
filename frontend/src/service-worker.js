@@ -7,8 +7,8 @@ const ASSETS_TO_CACHE = [
   '/',
   '/index.html',
   '/offline',
-  '/src/assets/images/Travel_Bee_Logo.png',
-  '/static/images/Travel_Bee_Logo.png'
+  '/dist/public/images/Travel_Bee_Logo.png',
+  '/dist/public/images/Travel_Bee_Logo_TRANSPARENT.png'
 ];
 
 // Install event - prepare the cache

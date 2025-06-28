@@ -15,6 +15,8 @@ basedir = os.path.abspath(os.path.dirname(__file__))
 class Config:
     # Basic configuration
     SECRET_KEY = REMOVED_SECRET'SECRET_KEY') or 'fallback-secret-key'
+    CSRF_ENABLED = True
+    WTF_CSRF_SECRET_KEY = REMOVED_SECRET'CSRF_SECRET_KEY', 'default-csrf-secret-key')
     
     # Database configuration
     db_url = REMOVED_SECRET'DATABASE_URL')
@@ -47,7 +49,7 @@ class Config:
     ]
     
     # Flask security options
-    SESSION_COOKIE_SECURE = True
+    SESSION_COOKIE_SECURE = False  # Set to True in production with HTTPS
     SESSION_COOKIE_HTTPONLY = True
     SESSION_COOKIE_SAMESITE = 'Lax'
 

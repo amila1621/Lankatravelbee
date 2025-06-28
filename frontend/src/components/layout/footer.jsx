@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { logoImage, logoTransparent } from '../common/LogoAssets';
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
@@ -103,9 +104,12 @@ const Footer = () => {
           <div className="lg:col-span-4">
             <Link to="/" className="inline-block mb-6">
               <img 
-                src="/public/images/Travel_Bee_Logo_TRANSPARENT.png" 
+                src={logoTransparent} 
                 alt="Lanka Travel Bee" 
-                className="h-14" 
+                className="h-14"
+                onError={(e) => {
+                  e.target.src = logoImage;
+                }}
               />
             </Link>
             <p className="text-gray-300 mb-6 max-w-md">

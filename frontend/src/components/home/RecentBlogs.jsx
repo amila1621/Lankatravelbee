@@ -1,36 +1,61 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
+import { BlogService } from '@/services/blog';
+import BlogCard from '@/components/blog/BlogCard';
 
 const RecentBlogs = () => {
-  const blogs = [
+  const [blogs, setBlogs] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+    const fetchRecentBlogs = async () => {
+      try {
+        setLoading(true);
+        // Fetch the latest 3 blog posts
+        const response = await BlogService.getAllPosts(1, 3);
+        setBlogs(response.items || []);
+        setLoading(false);
+      } catch (err) {
+        console.error('Error fetching recent blogs:', err);
+        setError(err.message);
+        setLoading(false);
+      }
+    };
+
+    fetchRecentBlogs();
+  }, []);
+
+  // Fallback data in case API fails
+  const fallbackBlogs = [
     {
       id: 1,
       title: 'Leopards in Sri Lanka: A Safari Adventure of a Lifetime',
       slug: 'leopards-in-sri-lanka-a-safari-adventure-of-a-lifetime',
-      excerpt: 'Discover the thrill of spotting the elusive Sri Lankan leopard in its natural habitat. Learn about the best national parks and safari tips for wildlife enthusiasts.',
-      image: '/public/images/blog-leopards.jpg',
-      date: 'February 2, 2025',
-      readTime: '5 min read'
+      meta_description: 'Discover the thrill of spotting the elusive Sri Lankan leopard in its natural habitat. Learn about the best national parks and safari tips for wildlife enthusiasts.',
+      feature_image: '/public/images/blog-leopards.jpg',
+      created_at: 'February 2, 2025'
     },
     {
       id: 2,
       title: 'Exploring the Best Beaches of Sri Lanka: A Paradise for Beach Lovers',
       slug: 'exploring-the-best-beaches-of-sri-lanka-a-paradise-for-beach-lovers',
-      excerpt: 'From the golden sands of Bentota to the whale-watching shores of Mirissa, explore Sri Lanka\'s most stunning beaches and coastal activities.',
-      image: '/public/images/blog-beaches.jpg',
-      date: 'January 18, 2025',
-      readTime: '6 min read'
+      meta_description: 'From the golden sands of Bentota to the whale-watching shores of Mirissa, explore Sri Lanka\'s most stunning beaches and coastal activities.',
+      feature_image: '/public/images/blog-beaches.jpg',
+      created_at: 'January 18, 2025'
     },
     {
       id: 3,
       title: 'Sigiriya: A UNESCO Heritage Site and the Ravana\'s Palace',
       slug: 'sigiriya-a-unesco-heritage-site-and-the-ravana-s-palace',
-      excerpt: 'Uncover the mysteries of the ancient rock fortress of Sigiriya, its impressive frescoes, and the legends surrounding this iconic Sri Lankan landmark.',
-      image: '/public/images/blog-sigiriya.jpg',
-      date: 'January 5, 2025',
-      readTime: '7 min read'
+      meta_description: 'Uncover the mysteries of the ancient rock fortress of Sigiriya, its impressive frescoes, and the legends surrounding this iconic Sri Lankan landmark.',
+      feature_image: '/public/images/blog-sigiriya.jpg',
+      created_at: 'January 5, 2025'
     }
   ];
+
+  // Use fallback data if there's an error or no blogs returned
+  const displayBlogs = blogs.length > 0 ? blogs : (error ? fallbackBlogs : []);
 
   return (
     <section className="py-16 px-4">
@@ -44,45 +69,19 @@ const RecentBlogs = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {blogs.map((blog) => (
-            <div key={blog.id} className="bg-white rounded-lg overflow-hidden shadow-lg transition-transform duration-300 hover:-translate-y-2">
-              <Link to={`/blog/${blog.slug}`} className="block">
-                <div className="relative h-56 overflow-hidden">
-                  <img
-                    src={blog.image}
-                    alt={blog.title}
-                    className="w-full h-full object-cover transition-transform duration-500 hover:scale-110"
-                  />
-                </div>
-              </Link>
-              <div className="p-6">
-                <div className="flex items-center text-gray-500 text-sm mb-3">
-                  <span>{blog.date}</span>
-                  <span className="mx-2">•</span>
-                  <span>{blog.readTime}</span>
-                </div>
-                <Link to={`/blog/${blog.slug}`} className="block">
-                  <h3 className="text-xl font-bold text-gray-800 mb-3 hover:text-blue-600 transition-colors">
-                    {blog.title}
-                  </h3>
-                </Link>
-                <p className="text-gray-600 mb-4 line-clamp-3">
-                  {blog.excerpt}
-                </p>
-                <Link 
-                  to={`/blog/${blog.slug}`}
-                  className="inline-flex items-center text-blue-600 font-medium hover:text-blue-800 transition-colors"
-                >
-                  Read More
-                  <svg className="w-4 h-4 ml-1" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
-                  </svg>
-                </Link>
-              </div>
-            </div>
-          ))}
-        </div>
+        {loading ? (
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {[1, 2, 3].map((i) => (
+              <div key={i} className="bg-gray-200 animate-pulse rounded-lg h-64"></div>
+            ))}
+          </div>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {displayBlogs.map((blog) => (
+              <BlogCard key={blog.id} blog={blog} />
+            ))}
+          </div>
+        )}
         
         <div className="text-center mt-12">
           <Link

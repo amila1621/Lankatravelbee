@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.lkgetaways.com/sitemap.xml
+Sitemap: https://www.lankatravelbee.com/sitemap.xml

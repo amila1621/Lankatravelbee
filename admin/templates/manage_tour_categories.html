@@ -3,21 +3,17 @@
 <h1 class="mb-4">Manage Tour Categories</h1>
 
 <h2>Add Parent Category</h2>
-<form method="POST">
-    {{ parent_form.hidden_tag() }}
-    
+<form method="POST" action="{{ url_for('admin_blueprint.manage_tour_categories') }}">
     <div class="mb-3">
         {{ parent_form.name.label(class="form-label") }}
         {{ parent_form.name(class="form-control") }}
     </div>
     
-    {{ parent_form.submit(class="btn btn-primary") }}
+    <button type="submit" name="parent-submit" class="btn btn-primary">Submit Parent Category</button>
 </form>
 
 <h2 class="mt-5">Add Subcategory</h2>
-<form method="POST" enctype="multipart/form-data">
-    {{ sub_form.hidden_tag() }}
-    
+<form method="POST" enctype="multipart/form-data" action="{{ url_for('admin_blueprint.manage_tour_categories') }}">
     <div class="mb-3">
         {{ sub_form.name.label(class="form-label") }}
         {{ sub_form.name(class="form-control") }}
@@ -33,7 +29,7 @@
         {{ sub_form.image(class="form-control") }}
     </div>
     
-    {{ sub_form.submit(class="btn btn-primary") }}
+    <button type="submit" name="sub-submit" class="btn btn-primary">Submit Subcategory</button>
 </form>
 
 <h2 class="mt-5">Existing Categories</h2>
@@ -43,7 +39,6 @@
         {{ category.name }}
         <a href="{{ url_for('admin_blueprint.edit_parent_category', id=category.id) }}" class="btn btn-sm btn-primary">Edit</a>
         <form action="{{ url_for('admin_blueprint.delete_parent_category', id=category.id) }}" method="POST" class="d-inline">
-            <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
             <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure you want to delete this parent category?');">Delete</button>
         </form>
         <ul class="list-group mt-2">
@@ -55,7 +50,6 @@
                 {% endif %}
                 <a href="{{ url_for('admin_blueprint.edit_subcategory', id=subcategory.id) }}" class="btn btn-sm btn-primary">Edit</a>
                 <form action="{{ url_for('admin_blueprint.delete_subcategory', id=subcategory.id) }}" method="POST" class="d-inline">
-                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}"/>
                     <button type="submit" class="btn btn-sm btn-danger" onclick="return confirm('Are you sure you want to delete this subcategory?');">Delete</button>
                 </form>
             </li>

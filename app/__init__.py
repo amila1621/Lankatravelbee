@@ -28,10 +28,10 @@ def create_app(config_class=Config):
     app = Flask(__name__)
     app.config.from_object(config_class)
     
-    # Disable CSRF for API routes
+    # Completely disable CSRF
     app.config['WTF_CSRF_CHECK_DEFAULT'] = False
-    app.config['WTF_CSRF_ENABLED'] = False  # Consider enabling this and only disabling for API routes
-
+    app.config['WTF_CSRF_ENABLED'] = False
+    
     # Configure CORS
     CORS(app, resources={r"/*": {"origins": "*"}}, supports_credentials=True)
 
@@ -39,7 +39,7 @@ def create_app(config_class=Config):
     app.config['SEND_FILE_MAX_AGE_DEFAULT'] = timedelta(days=7)
 
     logger.debug("Initializing extensions")
-    csrf.init_app(app)
+    # Removed csrf.init_app(app) to fully disable CSRF
     db.init_app(app)
     migrate.init_app(app, db)
     login_manager.init_app(app)

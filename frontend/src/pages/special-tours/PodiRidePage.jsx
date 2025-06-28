@@ -52,9 +52,12 @@ const PodiRidePage = () => {
       <div className="relative overflow-hidden">
         <div className="absolute inset-0 z-0">
           <img 
-            src="/public/images/cars/bus.avif" 
+            src="/images/cars/bus.avif" 
             alt="Podi Ride" 
             className="w-full h-full object-cover"
+            onError={(e) => {
+              e.target.src = '/images/default_tour_image.jpg';
+            }}
           />
           <div className="absolute inset-0 bg-gradient-to-r from-amber-900/80 to-amber-700/50"></div>
         </div>

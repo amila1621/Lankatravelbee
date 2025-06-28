@@ -2,7 +2,8 @@ import { useState, useEffect } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FaBars, FaTimes, FaPhone, FaEnvelope } from 'react-icons/fa';
-import { IoIosArrowDown } from 'react-icons/io'; 
+import { IoIosArrowDown } from 'react-icons/io';
+import { logoImage, logoTransparent } from '../common/LogoAssets'; 
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -67,6 +68,7 @@ const Navbar = () => {
         { name: 'Wellness Program', path: '/special-tours/wellness' },
         { name: 'Podi Ride', path: '/special-tours/podi-ride' },
         { name: 'Food Tour', path: '/special-tours/food-tour' },
+        { name: 'Course Excursion', path: '/special-tours/course-excursion' },
         { name: 'All Special Tours', path: '/special-tours' }
       ]
     },
@@ -103,9 +105,12 @@ const Navbar = () => {
           {/* Logo */}
                 <Link to="/" className="z-[60] relative">
                   <img 
-                  src="/public/images/Travel_Bee_Logo.png" 
+                  src={logoImage} 
                   alt="Lanka Travel Bee" 
-                  className="h-10" 
+                  className="h-10"
+                  onError={(e) => {
+                    e.target.src = logoTransparent;
+                  }}
                   />
                 </Link>
 

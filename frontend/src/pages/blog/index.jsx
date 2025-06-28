@@ -4,6 +4,7 @@ import { BlogService } from '../../services/blog';
 import { ChevronLeft, ChevronRight } from 'lucide-react';
 import Breadcrumb from '@/components/common/Breadcrumb';
 import { Helmet } from 'react-helmet';
+import BlogCard from '@/components/blog/BlogCard';
 
 const formatDate = (dateString) => {
   if (!dateString) return '';
@@ -187,36 +188,7 @@ const BlogIndex = () => {
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
               {blogs.map(blog => (
-                <div key={blog.id} className="flex flex-col bg-white rounded-lg overflow-hidden shadow-sm hover:shadow-md transition-all duration-300">
-                  <Link to={`/blog/${blog.slug}`} className="block h-48 overflow-hidden">
-                    <img 
-                      src={blog.feature_image} 
-                      alt={blog.title}
-                      className="w-full h-full object-cover transition-transform hover:scale-105 duration-300"
-                    />
-                  </Link>
-                  <div className="flex-grow p-5">
-                    <h2 className="text-xl font-semibold mb-2">
-                      <Link to={`/blog/${blog.slug}`} className="text-accent-color hover:text-accent-color-hover transition-colors">
-                        {blog.title}
-                      </Link>
-                    </h2>
-                    <p className="text-gray-500 text-sm mb-3">
-                      {formatDate(blog.created_at)}
-                    </p>
-                    <p className="text-gray-700 mb-4">
-                      {blog.meta_description?.substring(0, 120)}...
-                    </p>
-                  </div>
-                  <div className="px-5 pb-5">
-                    <Link 
-                      to={`/blog/${blog.slug}`} 
-                      className="inline-flex items-center px-4 py-2 bg-white border border-primary text-primary font-medium rounded-md hover:bg-gray-50 transition-colors"
-                    >
-                      Read More
-                    </Link>
-                  </div>
-                </div>
+                <BlogCard key={blog.id} blog={blog} />
               ))}
             </div>
           )}

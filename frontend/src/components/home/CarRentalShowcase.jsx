@@ -1,7 +1,11 @@
-import React, { useState, useRef } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
-import { Car, Bus, Truck } from 'lucide-react';
+import { Car, Bus, Truck, ChevronLeft, ChevronRight } from 'lucide-react';
+import { CarService } from '@/services/car';
+import { trackCarRentalInteraction } from '@/utils/gtm';
+import CarCard from '@/components/cars/CarCard';
 
+// Category definitions for filtering and icons
 const vehicleCategories = [
   {
     id: 1,
@@ -39,33 +43,120 @@ const vehicleCategories = [
 
 const CarRentalShowcase = () => {
   const [activeIndex, setActiveIndex] = useState(0);
-  const scrollContainerRef = useRef(null);
+  const [vehicles, setVehicles] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const sliderRef = useRef(null);
+  const intervalRef = useRef(null);
 
-  const handleScroll = () => {
-    if (scrollContainerRef.current) {
-      const scrollPos = scrollContainerRef.current.scrollLeft;
-      const itemWidth = scrollContainerRef.current.offsetWidth;
-      const newIndex = Math.round(scrollPos / itemWidth);
-      setActiveIndex(newIndex);
+  // Fetch vehicles from API and sort to prioritize cars
+  useEffect(() => {
+    const fetchVehicles = async () => {
+      try {
+        setLoading(true);
+        // Fetch all vehicles without category filtering
+        const response = await CarService.getAllCars({ featured: true, limit: 12 });
+        
+        if (response && response.cars && response.cars.length > 0) {
+          // Sort the vehicles to put cars first
+          const sortedVehicles = [...response.cars].sort((a, b) => {
+            // If a is a Car and b is not, a comes first
+            if (a.category === 'Car' && b.category !== 'Car') return -1;
+            // If b is a Car and a is not, b comes first
+            if (b.category === 'Car' && a.category !== 'Car') return 1;
+            // If both are Cars or both are not Cars, maintain their original order
+            return 0;
+          });
+          
+          setVehicles(sortedVehicles);
+        } else {
+          setVehicles([]);
+        }
+      } catch (err) {
+        console.error('Error fetching vehicles:', err);
+        setError('Failed to load vehicles. Please try again later.');
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    fetchVehicles();
+
+    return () => {
+      if (intervalRef.current) {
+        clearInterval(intervalRef.current);
+      }
+    };
+  }, []);
+
+  // Set up auto-scroll
+  useEffect(() => {
+    if (vehicles.length > 0 && !loading) {
+      startAutoScroll();
+    }
+    
+    return () => {
+      if (intervalRef.current) {
+        clearInterval(intervalRef.current);
+      }
+    };
+  }, [vehicles, loading]);
+
+  const startAutoScroll = () => {
+    if (intervalRef.current) {
+      clearInterval(intervalRef.current);
+    }
+    
+    intervalRef.current = setInterval(() => {
+      goToSlide((activeIndex + 1) % vehicles.length);
+    }, 5000); // Change slide every 5 seconds
+  };
+
+  const pauseAutoScroll = () => {
+    if (intervalRef.current) {
+      clearInterval(intervalRef.current);
     }
   };
 
-  return (
-    <section className="py-16 px-4 bg-lime-50">
-      <div className="container mx-auto">
-        <div className="text-center mb-12">
-          <h2 className="text-3xl font-bold text-gray-800 tracking-tight">Our Vehicle Fleet</h2>
-          <p className="text-gray-600 font-light">
-            Choose from our range of vehicles with professional drivers for your journey across Sri Lanka.
-          </p>
-        </div>
+  const resumeAutoScroll = () => {
+    startAutoScroll();
+  };
 
-        {/* Mobile View */}
+  const goToSlide = (index) => {
+    setActiveIndex(index);
+    if (sliderRef.current) {
+      const slideWidth = sliderRef.current.clientWidth;
+      sliderRef.current.scrollLeft = index * slideWidth;
+    }
+  };
+
+  const handleVehicleClick = (vehicle) => {
+    trackCarRentalInteraction(
+      vehicle.id,
+      vehicle.name,
+      'view'
+    );
+  };
+
+  const getCategoryIcon = (category) => {
+    switch(category) {
+      case 'Car': return Car;
+      case 'Luxury_Car': return Car;
+      case 'Van': return Truck;
+      case 'Bus': return Bus;
+      default: return Car;
+    }
+  };
+
+  // Fallback content when no vehicles are available
+  const renderFallbackContent = () => {
+    return (
+      <>
+        {/* Mobile View for Categories */}
         <div className="md:hidden">
           <div 
-            ref={scrollContainerRef}
+            ref={sliderRef}
             className="flex overflow-x-auto snap-x snap-mandatory scrollbar-hide -mx-4"
-            onScroll={handleScroll}
           >
             {vehicleCategories.map((category, index) => {
               const IconComponent = category.icon;
@@ -120,7 +211,7 @@ const CarRentalShowcase = () => {
           </div>
         </div>
 
-        {/* Desktop View */}
+        {/* Desktop View for Categories */}
         <div className="hidden md:grid md:grid-cols-2 lg:grid-cols-4 gap-6 max-w-6xl mx-auto">
           {vehicleCategories.map((category) => {
             const IconComponent = category.icon;
@@ -158,13 +249,189 @@ const CarRentalShowcase = () => {
             );
           })}
         </div>
+      </>
+    );
+  };
+
+  // Format vehicle data for the CarCard component
+  const formatVehicleForCard = (vehicle) => {
+    return {
+      title: vehicle.name,
+      subtitle: vehicle.category, // Make sure this is set correctly to identify 'Car' category
+      imageUrl: vehicle.image_url 
+        ? `https://lankatravelbee.com/static/uploads/${vehicle.image_url}` 
+        : '/public/images/cars/car.webp',
+      linkUrl: `/car-rentals/${vehicle.id}`,
+      details: vehicle.description || `${vehicle.category} for comfortable travel`,
+      seats: vehicle.seats || 4,
+      transmission: vehicle.transmission || 'Automatic',
+      features: vehicle.features || {},
+      price_per_day: vehicle.price_per_day,
+      isShowcase: true  // Add this to indicate it's being used in the showcase
+    };
+  };
+
+  // Handle tracking click events
+  const handleCardClick = (vehicle) => {
+    trackCarRentalInteraction(
+      vehicle.id,
+      vehicle.name,
+      'view'
+    );
+  };
+
+  // Update the section title to be about vehicles, not categories
+  return (
+    <section className="py-16 px-4 bg-lime-50">
+      <div className="container mx-auto">
+        <div className="text-center mb-8">
+          <h2 className="text-3xl font-bold text-gray-800 tracking-tight">Our Featured Vehicles</h2>
+          <p className="text-gray-600 font-light w-3/4 mx-auto mt-4">
+            Explore our selection of well-maintained vehicles, each accompanied by a professional, English-speaking driver. From economical cars to luxury vehicles, we have the perfect option for your Sri Lanka journey.
+          </p>
+        </div>
+
+        {loading ? (
+          <div className="flex justify-center items-center h-64">
+            <div className="animate-spin rounded-full h-12 w-12 border-t-2 border-b-2 border-lime-600"></div>
+          </div>
+        ) : error ? (
+          <div className="text-center py-8">
+            <p className="text-red-500">{error}</p>
+            {renderFallbackContent()}
+          </div>
+        ) : vehicles.length === 0 ? (
+          renderFallbackContent()
+        ) : (
+          <>
+            {/* Mobile Slider */}
+            <div className="md:hidden relative">
+              {/* Mobile slider container with snap scroll */}
+              <div 
+                className="flex overflow-x-auto snap-x snap-mandatory scrollbar-hide"
+                ref={sliderRef}
+                style={{ scrollBehavior: 'smooth' }}
+                onTouchStart={pauseAutoScroll}
+                onTouchEnd={resumeAutoScroll}
+              >
+                {vehicles.map((vehicle, index) => (
+                  <div 
+                    key={vehicle.id}
+                    className="flex-shrink-0 w-full snap-center"
+                    onClick={() => handleCardClick(vehicle)}
+                  >
+                    <CarCard {...formatVehicleForCard(vehicle)} />
+                  </div>
+                ))}
+              </div>
+              
+              {/* Mobile navigation dots */}
+              <div className="flex justify-center mt-4 space-x-2">
+                {vehicles.map((_, index) => (
+                  <button
+                    key={index}
+                    className={`w-2 h-2 rounded-full transition-all duration-300 focus:outline-none ${
+                      index === activeIndex 
+                        ? 'bg-lime-600 w-4' 
+                        : 'bg-lime-200'
+                    }`}
+                    onClick={() => {
+                      pauseAutoScroll();
+                      goToSlide(index);
+                      setTimeout(resumeAutoScroll, 5000);
+                    }}
+                    aria-label={`Go to slide ${index + 1}`}
+                  />
+                ))}
+              </div>
+            </div>
+
+            {/* Desktop Slider */}
+            <div className="hidden md:block relative max-w-6xl mx-auto">
+              {/* Desktop slider with CSS grid for better control */}
+              <div className="relative overflow-hidden pb-8" onMouseEnter={pauseAutoScroll} onMouseLeave={resumeAutoScroll}>
+                {/* Navigation buttons */}
+                <button 
+                  onClick={() => {
+                    pauseAutoScroll();
+                    const newIndex = activeIndex === 0 ? vehicles.length - 1 : activeIndex - 1;
+                    goToSlide(newIndex);
+                    setTimeout(resumeAutoScroll, 5000);
+                  }}
+                  className="absolute left-0 top-1/2 transform -translate-y-1/2 -ml-4 z-10 bg-white p-2 rounded-full shadow-md hover:bg-lime-50 transition-colors focus:outline-none"
+                  aria-label="Previous slide"
+                >
+                  <ChevronLeft className="w-6 h-6 text-lime-700" />
+                </button>
+                
+                <button 
+                  onClick={() => {
+                    pauseAutoScroll();
+                    const newIndex = (activeIndex + 1) % vehicles.length;
+                    goToSlide(newIndex);
+                    setTimeout(resumeAutoScroll, 5000);
+                  }}
+                  className="absolute right-0 top-1/2 transform -translate-y-1/2 -mr-4 z-10 bg-white p-2 rounded-full shadow-md hover:bg-lime-50 transition-colors focus:outline-none"
+                  aria-label="Next slide"
+                >
+                  <ChevronRight className="w-6 h-6 text-lime-700" />
+                </button>
+                
+                {/* Slides */}
+                <div className="grid grid-cols-3 gap-6">
+                  {vehicles.map((vehicle, index) => {
+                    // Only show the active slide and the next two
+                    const isVisible = 
+                      index === activeIndex || 
+                      index === (activeIndex + 1) % vehicles.length || 
+                      index === (activeIndex + 2) % vehicles.length;
+                    
+                    if (!isVisible) return null;
+                    
+                    return (
+                      <div 
+                        key={vehicle.id}
+                        className="px-2"
+                        onClick={() => handleCardClick(vehicle)}
+                      >
+                        <CarCard {...formatVehicleForCard(vehicle)} />
+                      </div>
+                    );
+                  })}
+                </div>
+              </div>
+              
+              {/* Desktop pagination dots */}
+              <div className="flex justify-center mt-2 space-x-2">
+                {vehicles.map((_, index) => (
+                  <button
+                    key={index}
+                    className={`w-2 h-2 rounded-full transition-all duration-300 focus:outline-none ${
+                      (index === activeIndex || 
+                       index === (activeIndex + 1) % vehicles.length || 
+                       index === (activeIndex + 2) % vehicles.length)
+                        ? 'bg-lime-600' 
+                        : 'bg-lime-200'
+                    } ${index === activeIndex ? 'w-4' : ''}`}
+                    onClick={() => {
+                      pauseAutoScroll();
+                      goToSlide(index);
+                      setTimeout(resumeAutoScroll, 5000);
+                    }}
+                    aria-label={`Go to slide ${index + 1}`}
+                  />
+                ))}
+              </div>
+            </div>
+          </>
+        )}
 
         <div className="text-center mt-12">
           <Link
             to="/car-rentals"
             className="inline-block bg-lime-600 hover:bg-lime-700 text-white font-semibold py-3 px-8 rounded-full transition-colors shadow-md"
           >
-            View All Categories
+            View All Vehicles
           </Link>
         </div>
       </div>

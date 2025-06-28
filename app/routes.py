@@ -16,17 +16,37 @@ main = Blueprint('main', __name__)
 @main.route('/')
 def serve_dist_index():
     dist_dir = os.path.join(current_app.root_path, '..', 'dist')
-    return send_from_directory(dist_dir, 'index.html')
+    index_file = os.path.join(dist_dir, 'index.html')
+    
+    # Check if the index.html file exists
+    if os.path.exists(index_file):
+        return send_from_directory(dist_dir, 'index.html')
+    else:
+        # Fallback to a simple message if no frontend is built
+        return '<h1>Welcome to Lanka Travel Bee</h1><p>Admin panel is available at <a href="/admin">/admin</a></p>'
 
 # Serve other static files from dist
 @main.route('/<path:path>')
 def serve_dist_files(path):
     dist_dir = os.path.join(current_app.root_path, '..', 'dist')
+    
+    # Skip admin routes - they should be handled by admin blueprint
+    if path.startswith('admin'):
+        from flask import abort
+        abort(404)
+    
     # First check if the path exists in dist
     if os.path.exists(os.path.join(dist_dir, path)):
         return send_from_directory(dist_dir, path)
-    # If not a static file, return index.html for React routing
-    return send_from_directory(os.path.join(current_app.root_path, '..', 'dist'), 'index.html')
+    
+    # If index.html exists, use it for React routing
+    index_file = os.path.join(dist_dir, 'index.html')
+    if os.path.exists(index_file):
+        return send_from_directory(dist_dir, 'index.html')
+    else:
+        # Fallback for missing frontend
+        from flask import abort
+        abort(404)
 
 def get_popular_tours():
     return Tour.query.order_by(Tour.views.desc()).limit(10).all()
@@ -126,16 +146,32 @@ def page_not_found(e):
     # For API requests, return JSON response
     if request.path.startswith('/api/'):
         return jsonify(error="Not found", message=str(e)), 404
-    # For other requests, serve the React app's index.html
-    return send_from_directory(os.path.join(current_app.root_path, '..', 'dist'), 'index.html')
+    
+    # For other requests, serve the React app's index.html if it exists
+    dist_dir = os.path.join(current_app.root_path, '..', 'dist')
+    index_file = os.path.join(dist_dir, 'index.html')
+    
+    if os.path.exists(index_file):
+        return send_from_directory(dist_dir, 'index.html')
+    else:
+        # Fallback to simple 404 page
+        return '<h1>404 - Page Not Found</h1><p><a href="/admin">Go to Admin Panel</a></p>', 404
 
 @main.errorhandler(500)
 def server_error(e):
     # For API requests, return JSON response
     if request.path.startswith('/api/'):
         return jsonify(error="Server error", message=str(e)), 500
-    # For other requests, serve a suitable error page or the React app's index.html
-    return send_from_directory(os.path.join(current_app.root_path, '..', 'dist'), 'index.html')
+    
+    # For other requests, serve a suitable error page
+    dist_dir = os.path.join(current_app.root_path, '..', 'dist')
+    index_file = os.path.join(dist_dir, 'index.html')
+    
+    if os.path.exists(index_file):
+        return send_from_directory(dist_dir, 'index.html')
+    else:
+        # Fallback to simple error page
+        return '<h1>500 - Server Error</h1><p><a href="/admin">Go to Admin Panel</a></p>', 500
 
 @main.route('/get-csrf-token')
 def get_csrf_token():

@@ -1,37 +1,54 @@
 // src/routes.jsx
+import React, { Suspense, lazy } from 'react';
 import { createBrowserRouter } from 'react-router-dom';
 import Layout from './components/layout/Layout';
+import LoadingSpinner from './components/common/LoadingSpinner';
 
-// Pages
+// Lazy loaded pages - Critical pages loaded immediately
 import Home from './pages/home';
-import CarRentals from './pages/rent-a-car';
-import TourPackages from './pages/tour-packages';
-import EconomyTours from './pages/tour-packages/economy';
-import ValueTours from './pages/tour-packages/value';
-import LuxuryTours from './pages/tour-packages/luxury';
-import SpecialTours from './pages/tour-packages/special';
-import TourDetail from './pages/tour/TourDetail';
-import About from './pages/about';
-import Contact from './pages/contact';
-import RequestQuote from './pages/request-quote';
-import ThankYou from './pages/thank-you';
-import CordeliaCruises from './pages/cordelia-cruises';
-import BlogIndex from './pages/blog';
-import BlogPost from './pages/blog/PostDetail';
-import TermsAndConditions from './pages/terms-conditions';
-import PrivacyPolicy from './pages/privacy-policy';
-import Sitemap from './pages/sitemap';
-import SriLanka from './pages/sri-lanka';
-import FilteredTours from './pages/filtered-tours';
+import MaintenancePage from './pages/maintenance';
+
+// Lazy loaded pages - Split by feature
+const CarRentals = lazy(() => import('./pages/rent-a-car'));
+const TourPackages = lazy(() => import('./pages/tour-packages'));
+const EconomyTours = lazy(() => import('./pages/tour-packages/economy'));
+const ValueTours = lazy(() => import('./pages/tour-packages/value'));
+const LuxuryTours = lazy(() => import('./pages/tour-packages/luxury'));
+const SpecialTours = lazy(() => import('./pages/tour-packages/special'));
+const TourDetail = lazy(() => import('./pages/tour/TourDetail'));
+const FilteredTours = lazy(() => import('./pages/filtered-tours'));
 
 // Special Tours
-import SpecialToursIndex from './pages/special-tours';
-import WellnessProgramPage from './pages/special-tours/WellnessProgramPage';
-import PodiRidePage from './pages/special-tours/PodiRidePage';
-import FoodTourPage from './pages/special-tours/FoodTourPage';
+const SpecialToursIndex = lazy(() => import('./pages/special-tours'));
+const SpecialExcursionDetail = lazy(() => import('./pages/special-tours/SpecialExcursionDetail'));
+const WellnessProgramPage = lazy(() => import('./pages/special-tours/WellnessProgramPage'));
+const PodiRidePage = lazy(() => import('./pages/special-tours/PodiRidePage'));
+const FoodTourPage = lazy(() => import('./pages/special-tours/FoodTourPage'));
+const CourseExcursionPage = lazy(() => import('./pages/special-tours/CourseExcursionPage'));
 
-// Error and maintenance pages
-import MaintenancePage from './pages/maintenance';
+// Information pages
+const About = lazy(() => import('./pages/about'));
+const Contact = lazy(() => import('./pages/contact'));
+const RequestQuote = lazy(() => import('./pages/request-quote'));
+const ThankYou = lazy(() => import('./pages/thank-you'));
+const CordeliaCruises = lazy(() => import('./pages/cordelia-cruises'));
+
+// Blog
+const BlogIndex = lazy(() => import('./pages/blog'));
+const BlogPost = lazy(() => import('./pages/blog/PostDetail'));
+
+// Legal pages
+const TermsAndConditions = lazy(() => import('./pages/terms-conditions'));
+const PrivacyPolicy = lazy(() => import('./pages/privacy-policy'));
+const Sitemap = lazy(() => import('./pages/sitemap'));
+const SriLanka = lazy(() => import('./pages/sri-lanka'));
+
+// Wrapper component for lazy loaded routes
+const LazyWrapper = ({ children }) => (
+  <Suspense fallback={<LoadingSpinner message="Loading page..." />}>
+    {children}
+  </Suspense>
+);
 
 const router = createBrowserRouter([
   {
@@ -45,99 +62,116 @@ const router = createBrowserRouter([
       // Tour packages routes
       {
         path: "tour-packages",
-        element: <TourPackages />
+        element: <LazyWrapper><TourPackages /></LazyWrapper>
       },
       {
         path: "tour-packages/economy",
-        element: <EconomyTours />
+        element: <LazyWrapper><EconomyTours /></LazyWrapper>
       },
       {
         path: "tour-packages/value",
-        element: <ValueTours />
+        element: <LazyWrapper><ValueTours /></LazyWrapper>
       },
       {
         path: "tour-packages/luxury",
-        element: <LuxuryTours />
+        element: <LazyWrapper><LuxuryTours /></LazyWrapper>
       },
       {
         path: "tour-packages/special",
-        element: <SpecialTours />
+        element: <LazyWrapper><SpecialTours /></LazyWrapper>
       },
       {
         path: "tour/:slug",
-        element: <TourDetail />
+        element: <LazyWrapper><TourDetail /></LazyWrapper>
       },
       {
         path: "filtered-tours",
-        element: <FilteredTours />
+        element: <LazyWrapper><FilteredTours /></LazyWrapper>
       },
       // Special tours routes
       {
         path: "special-tours",
-        element: <SpecialToursIndex />
+        element: <LazyWrapper><SpecialToursIndex /></LazyWrapper>
+      },
+      {
+        path: "special-excursion/:slug",
+        element: <LazyWrapper><SpecialExcursionDetail /></LazyWrapper>
       },
       {
         path: "special-tours/wellness",
-        element: <WellnessProgramPage />
+        element: <LazyWrapper><WellnessProgramPage /></LazyWrapper>
       },
       {
         path: "special-tours/podi-ride",
-        element: <PodiRidePage />
+        element: <LazyWrapper><PodiRidePage /></LazyWrapper>
       },
       {
         path: "special-tours/food-tour",
-        element: <FoodTourPage />
+        element: <LazyWrapper><FoodTourPage /></LazyWrapper>
+      },
+      {
+        path: "special-tours/course-excursion",
+        element: <LazyWrapper><CourseExcursionPage /></LazyWrapper>
+      },
+      // Excursions landing page (alternative routes)
+      {
+        path: "excursions",
+        element: <LazyWrapper><CourseExcursionPage /></LazyWrapper>
+      },
+      {
+        path: "cordelia-excursions",
+        element: <LazyWrapper><CourseExcursionPage /></LazyWrapper>
       },
       // Car rentals
       {
         path: "car-rentals",
-        element: <CarRentals />
+        element: <LazyWrapper><CarRentals /></LazyWrapper>
       },
       // Blog routes
       {
         path: "blog",
-        element: <BlogIndex />
+        element: <LazyWrapper><BlogIndex /></LazyWrapper>
       },
       {
         path: "blog/:slug",
-        element: <BlogPost />
+        element: <LazyWrapper><BlogPost /></LazyWrapper>
       },
       // Information pages
       {
         path: "about",
-        element: <About />
+        element: <LazyWrapper><About /></LazyWrapper>
       },
       {
         path: "contact",
-        element: <Contact />
+        element: <LazyWrapper><Contact /></LazyWrapper>
       },
       {
         path: "request-quote",
-        element: <RequestQuote />
+        element: <LazyWrapper><RequestQuote /></LazyWrapper>
       },
       {
         path: "thank-you",
-        element: <ThankYou />
+        element: <LazyWrapper><ThankYou /></LazyWrapper>
       },
       {
         path: "cordelia-cruises",
-        element: <CordeliaCruises />
+        element: <LazyWrapper><CordeliaCruises /></LazyWrapper>
       },
       {
         path: "terms-and-conditions",
-        element: <TermsAndConditions />
+        element: <LazyWrapper><TermsAndConditions /></LazyWrapper>
       },
       {
         path: "privacy-policy",
-        element: <PrivacyPolicy />
+        element: <LazyWrapper><PrivacyPolicy /></LazyWrapper>
       },
       {
         path: "sitemap",
-        element: <Sitemap />
+        element: <LazyWrapper><Sitemap /></LazyWrapper>
       },
       {
         path: "sri-lanka",
-        element: <SriLanka />
+        element: <LazyWrapper><SriLanka /></LazyWrapper>
       },
       // Maintenance page
       {
@@ -147,11 +181,11 @@ const router = createBrowserRouter([
       // Tour routes
       {
         path: "tour",
-        element: <TourPackages />
+        element: <LazyWrapper><TourPackages /></LazyWrapper>
       },
       {
         path: "tour/:slug",
-        element: <TourDetail />
+        element: <LazyWrapper><TourDetail /></LazyWrapper>
       }
     ]
   }

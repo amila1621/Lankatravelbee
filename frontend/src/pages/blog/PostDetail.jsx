@@ -4,6 +4,9 @@ import { BlogService } from '../../services/blog';
 import { ArrowLeft } from 'lucide-react';
 import Breadcrumb from '@/components/common/Breadcrumb';
 import { Helmet } from 'react-helmet';
+import { getImageUrl } from '@/utils/tourHelpers';
+
+
 
 const PostDetail = () => {
   const { slug } = useParams();
@@ -108,9 +111,12 @@ const PostDetail = () => {
 
               {post.feature_image && (
                 <img 
-                  src={post.feature_image} 
+                  src={getImageUrl(post.feature_image)} 
                   alt={post.title}
                   className="w-full h-auto rounded-lg mb-6 shadow-md object-cover"
+                  onError={(e) => {
+                    e.target.src = '/static/images/blog-inner.avif';
+                  }}
                 />
               )}
 
@@ -126,23 +132,32 @@ const PostDetail = () => {
                   <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
                     {post.gallery_image_1 && (
                       <img 
-                        src={post.gallery_image_1} 
+                        src={getImageUrl(post.gallery_image_1)} 
                         alt="Gallery Image 1"
                         className="w-full h-52 object-cover rounded-lg shadow-md"
+                        onError={(e) => {
+                          e.target.src = '/static/images/blog-inner.avif';
+                        }}
                       />
                     )}
                     {post.gallery_image_2 && (
                       <img 
-                        src={post.gallery_image_2} 
+                        src={getImageUrl(post.gallery_image_2)} 
                         alt="Gallery Image 2"
                         className="w-full h-52 object-cover rounded-lg shadow-md"
+                        onError={(e) => {
+                          e.target.src = '/static/images/blog-inner.avif';
+                        }}
                       />
                     )}
                     {post.gallery_image_3 && (
                       <img 
-                        src={post.gallery_image_3} 
+                        src={getImageUrl(post.gallery_image_3)} 
                         alt="Gallery Image 3"
                         className="w-full h-52 object-cover rounded-lg shadow-md"
+                        onError={(e) => {
+                          e.target.src = '/static/images/blog-inner.avif';
+                        }}
                       />
                     )}
                   </div>
@@ -172,9 +187,12 @@ const PostDetail = () => {
                           {related.feature_image && (
                             <Link to={`/blog/${related.slug}`}>
                               <img 
-                                src={related.feature_image} 
+                                src={getImageUrl(related.feature_image)} 
                                 alt={related.title}
                                 className="w-full h-40 object-cover"
+                                onError={(e) => {
+                                  e.target.src = '/static/images/blog-inner.avif';
+                                }}
                               />
                             </Link>
                           )}

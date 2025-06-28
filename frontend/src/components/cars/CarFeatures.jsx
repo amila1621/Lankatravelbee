@@ -8,41 +8,51 @@ import {
   Radio,
   Users,
   Gauge,
-  BatteryCharging
+  BatteryCharging,
+  Briefcase,
+  Usb
 } from 'lucide-react';
 
-const featureIcons = {
-  bluetooth: Bluetooth,
-  wifi: Wifi,
-  gps: Navigation,
-  music: Music,
-  airConditioned: AirVent,
-  radio: Radio,
-  airbag: Users,
-  cruiseControl: Gauge,
-  charging: BatteryCharging
+// Map feature keys from API to icons and labels
+const featureIconsMap = {
+  bluetooth: { icon: Bluetooth, label: 'Bluetooth' },
+  wifi: { icon: Wifi, label: 'WiFi' },
+  gps: { icon: Navigation, label: 'GPS' },
+  player: { icon: Music, label: 'Music Player' },
+  ac: { icon: AirVent, label: 'A/C' },
+  radio: { icon: Radio, label: 'Radio' },
+  airbag: { icon: Users, label: 'Airbags' },
+  cruise_control: { icon: Gauge, label: 'Cruise Control' },
+  charging: { icon: BatteryCharging, label: 'Charging' },
+  luggage_space: { icon: Briefcase, label: 'Luggage Space' },
+  usb: { icon: Usb, label: 'USB' }
 };
 
-const CarFeatures = ({ features = {} }) => {
+const CarFeatures = ({ features = {}, showLabels = false, compact = false, className = '' }) => {
   // Skip rendering if features is null/undefined or empty
   if (!features || Object.keys(features).length === 0) {
     return null;
   }
 
   return (
-    <div className="flex flex-wrap gap-3">
+    <div className={`flex flex-wrap ${compact ? 'gap-2' : 'gap-3'} ${className}`}>
       {Object.entries(features).map(([feature, enabled]) => {
         if (!enabled) return null;
-        const FeatureIcon = featureIcons[feature];
-        if (!FeatureIcon) return null;
-
+        
+        const featureConfig = featureIconsMap[feature];
+        if (!featureConfig) return null;
+        
+        const { icon: IconComponent, label } = featureConfig;
+        
         return (
           <div 
             key={feature}
-            className="text-gray-600 flex items-center gap-1"
-            title={feature.charAt(0).toUpperCase() + feature.slice(1)}
+            className="text-gray-600 flex items-center gap-1 bg-gray-100 p-1 rounded-md"
+            title={feature.replace(/_/g, ' ').split(' ').map(word => 
+              word.charAt(0).toUpperCase() + word.slice(1)).join(' ')}
           >
-            <FeatureIcon className="h-4 w-4" />
+            <IconComponent className={`${compact ? 'h-3 w-3' : 'h-4 w-4'}`} />
+            {showLabels && <span className="text-xs">{label}</span>}
           </div>
         );
       })}

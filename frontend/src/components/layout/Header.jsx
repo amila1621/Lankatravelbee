@@ -83,9 +83,9 @@ const Header = () => {
 
   // SEO data
   const seoData = {
-    title: "Lanka Travel Bee - Premier Sri Lanka Tour Operator",
-    description: "Discover Sri Lanka with Lanka Travel Bee. Personalized tour packages, car rentals, and authentic travel experiences across the beautiful island.",
-    keywords: "Sri Lanka tours, Sri Lanka travel, Lanka Travel Bee, tour packages, car rental sri lanka",
+    title: "Sri Lanka Tour Packages & Car and Driver Hire - Lanka Travel Bee",
+    description: "Discover Sri Lanka with Lanka Travel Bee! We offer personalized Sri Lanka tour packages and reliable car and driver hire services in Sri Lanka.",
+    keywords: "Sri Lanka tours, Sri Lanka travel, Lanka Travel Bee, tour packages, car rental sri lanka, driver hire",
     canonicalUrl: "https://lankatravelbee.com",
     ogImage: "/public/images/lanka_travel_bee_op.png"
   };
@@ -141,7 +141,7 @@ const Header = () => {
               "@type": "TravelAgency",
               "name": "Lanka Travel Bee",
               "url": "${seoData.canonicalUrl}",
-              "logo": "${seoData.canonicalUrl}/src/assets/images/Travel_Bee_Logo.png",
+              "logo": "${seoData.canonicalUrl}/dist/public/images/Travel_Bee_Logo.png",
               "sameAs": [
                 "https://www.facebook.com/lankatravelbee",
                 "https://www.instagram.com/lankatravelbee",
