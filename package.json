@@ -1,9 +1,0 @@
-{
-  "dependencies": {
-    "bootstrap": "^5.3.3",
-    "dompurify": "^3.2.4",
-    "lucide-react": "^0.477.0",
-    "react-bootstrap": "^2.10.9",
-    "react-datepicker": "^8.2.1"
-  }
-}
