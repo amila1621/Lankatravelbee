@@ -1,0 +1,98 @@
+import type { Metadata } from "next";
+import "./globals.css";
+import Header from "../components/layout/Header";
+import Footer from "../components/layout/footer";
+import SEOComponent from "../components/common/SEOHead";
+
+export const metadata: Metadata = {
+  title: "Lanka Travel Bee - Discover the Beauty of Sri Lanka",
+  description: "Discover Sri Lanka with Lanka Travel Bee! We offer personalized Sri Lanka tour packages and reliable car and driver hire services in Sri Lanka.",
+  keywords: "Sri Lanka tours, Sri Lanka travel, Lanka Travel Bee, travel packages, Sri Lanka vacation, Sri Lanka tourism, driver hire, Sri Lanka driver hire, Colombo tours, cultural tours, adventure tours, honeymoon packages",
+  
+  // Open Graph
+  openGraph: {
+    title: "Lanka Travel Bee - Discover the Beauty of Sri Lanka",
+    description: "Discover Sri Lanka with Lanka Travel Bee! We offer personalized Sri Lanka tour packages and reliable car and driver hire services in Sri Lanka.",
+    url: "https://lankatravelbee.com",
+    siteName: "Lanka Travel Bee",
+    images: [
+      {
+        url: "https://lankatravelbee.com/assets/images/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Lanka Travel Bee - Sri Lanka Tours",
+      },
+    ],
+    locale: "en_US",
+    type: "website",
+  },
+
+  // Twitter
+  twitter: {
+    card: "summary_large_image",
+    title: "Lanka Travel Bee - Discover the Beauty of Sri Lanka",
+    description: "Discover Sri Lanka with Lanka Travel Bee! We offer personalized Sri Lanka tour packages and reliable car and driver hire services in Sri Lanka.",
+    images: ["https://lankatravelbee.com/assets/images/og-image.jpg"],
+    site: "@lankatravelbee",
+    creator: "@lankatravelbee",
+  },
+
+  // Additional metadata
+  alternates: {
+    canonical: "https://lankatravelbee.com",
+  },
+
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
+
+  // Icons and manifest
+  icons: {
+    icon: "/favicon.ico",
+    apple: "/apple-touch-icon.png",
+  },
+  manifest: "/manifest.json",
+
+  // Additional SEO metadata
+  category: "Travel & Tourism",
+  classification: "Travel Agency",
+  other: {
+    "apple-mobile-web-app-capable": "yes",
+    "apple-mobile-web-app-status-bar-style": "default",
+    "apple-mobile-web-app-title": "Lanka Travel Bee",
+    "mobile-web-app-capable": "yes",
+    "theme-color": "#2563eb",
+    "msapplication-TileColor": "#2563eb",
+  },
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="en">
+      <head>
+        <SEOComponent schemaType="homepage" />
+      </head>
+      <body className="antialiased">
+        <div className="min-h-screen flex flex-col">
+          <Header />
+          <main className="flex-grow">
+            {children}
+          </main>
+          <Footer />
+        </div>
+      </body>
+    </html>
+  );
+}
