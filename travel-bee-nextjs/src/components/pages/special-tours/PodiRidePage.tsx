@@ -37,71 +37,28 @@ const PodiRidePage = () => {
     <>
       
       
-      {/* Hero Section with Breadcrumb */}
-      <div className="bg-gradient-to-r from-amber-600 to-amber-500 text-white">
-        <div className="container mx-auto px-4 py-8 md:py-12">
+      {/* Header Section with Breadcrumb */}
+      <div className="bg-gradient-to-r from-lime-600 to-lime-500 text-white">
+        <div className="container mx-auto rounded-lg px-4 py-8 md:py-12">
           <Breadcrumb />
         </div>
       </div>
-      
-      {/* Main Hero Banner */}
-      <div className="relative overflow-hidden">
-        <div className="absolute inset-0 z-0">
-          <img 
-            src="/images/cars/bus.avif" 
-            alt="Podi Ride" 
-            className="w-full h-full object-cover"
-            onError={(e) => {
-              e.target.src = '/images/default_tour_image.jpg';
-            }}
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-amber-900/80 to-amber-700/50"></div>
-        </div>
-        
-        <div className="container mx-auto px-6 py-16 md:py-24 relative z-10">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.5 }}
-            className="max-w-2xl text-white"
-          >
-            <span className="inline-block px-3 py-1 bg-white/20 backdrop-blur-sm rounded-full text-sm font-medium mb-4">
-              SPECIAL PROGRAM
-            </span>
-            <h1 className="text-4xl md:text-5xl font-bold mb-4 leading-tight">
-              Lanka Getaways <br/>One Way - Podi Rides
-            </h1>
-            <p className="text-xl opacity-90 mb-8 leading-relaxed">
-              Point-to-point bus service designed with your comfort, convenience, and curiosity in mind.
-              Perfect for backpackers and budget-conscious explorers.
-            </p>
-            <div className="flex flex-wrap gap-4">
-              <Button 
-                href="/request-quote?service=podi-ride"
-                variant="primary"
-                className="bg-amber-500 hover:bg-amber-600 px-8 py-3"
-              >
-                Book Your Ride
-              </Button>
-              <Button 
-                onClick={() => {
-                  const scheduleSection = document.getElementById('schedule');
-                  if (scheduleSection) {
-                    scheduleSection.scrollIntoView({ behavior: 'smooth' });
-                  }
-                }}
-                variant="outline"
-                className="border-white/70 hover:bg-white/10"
-              >
-                View Schedule
-              </Button>
-            </div>
-          </motion.div>
+
+      {/* Page Title Section */}
+      <div className="container mx-auto px-4 py-8">
+        <div className="text-center">
+          <h1 className="text-3xl md:text-4xl font-bold text-gray-800 mb-4">
+            Lanka Getaways One Way - Podi Rides
+          </h1>
+          <p className="text-lg text-gray-600 max-w-2xl mx-auto">
+            Point-to-point bus service designed with your comfort, convenience, and curiosity in mind.
+            Perfect for backpackers and budget-conscious explorers.
+          </p>
         </div>
       </div>
       
       {/* Next Departures */}
-      <div id="schedule" className="bg-gradient-to-b from-amber-50 to-white">
+      <div id="schedule" className="bg-gradient-to-b from-lime-50 to-white">
         <div className="container mx-auto px-6 py-12">
           <div className="max-w-5xl mx-auto">
             <motion.div
@@ -122,7 +79,7 @@ const PodiRidePage = () => {
               viewport={{ once: true }}
               className="bg-white rounded-xl shadow-lg overflow-hidden border border-gray-100"
             >
-              <div className="bg-amber-500 text-white py-4 px-6">
+              <div className="bg-lime-500 text-white py-4 px-6">
                 <div className="flex justify-between items-center">
                   <div className="flex items-center">
                     <Calendar className="mr-2 h-5 w-5" />
@@ -143,14 +100,14 @@ const PodiRidePage = () => {
                     <div>
                       <p className="font-semibold text-gray-800">Bandaranaike International Airport (BIA)</p>
                       <div className="flex items-center text-gray-600 mt-1">
-                        <Clock className="h-4 w-4 mr-2 text-amber-500" />
+                        <Clock className="h-4 w-4 mr-2 text-lime-500" />
                         <span>8:30 AM</span>
                       </div>
                     </div>
                     <div>
                       <p className="font-semibold text-gray-800">Spa Ceylon Negombo</p>
                       <div className="flex items-center text-gray-600 mt-1">
-                        <Clock className="h-4 w-4 mr-2 text-amber-500" />
+                        <Clock className="h-4 w-4 mr-2 text-lime-500" />
                         <span>9:30 AM</span>
                       </div>
                     </div>
@@ -185,7 +142,7 @@ const PodiRidePage = () => {
                       <span className="font-semibold text-gray-800">$10 USD</span>
                     </div>
                     <div className="pt-2 mt-2 border-t border-gray-100">
-                      <button className="w-full bg-amber-500 hover:bg-amber-600 text-white py-2 rounded-md transition-colors">
+                      <button className="w-full bg-lime-500 hover:bg-lime-600 text-white py-2 rounded-md transition-colors">
                         Book Now
                       </button>
                     </div>
@@ -211,7 +168,7 @@ const PodiRidePage = () => {
             <button
               onClick={() => setActiveTab('about')}
               className={`py-2 px-4 font-medium transition-colors border-b-2 mr-4 ${
-                activeTab === 'about' ? 'border-amber-500 text-amber-600' : 'border-transparent text-gray-600 hover:text-gray-800'
+                activeTab === 'about' ? 'border-lime-500 text-lime-600' : 'border-transparent text-gray-600 hover:text-gray-800'
               }`}
             >
               About
@@ -219,7 +176,7 @@ const PodiRidePage = () => {
             <button
               onClick={() => setActiveTab('features')}
               className={`py-2 px-4 font-medium transition-colors border-b-2 mr-4 ${
-                activeTab === 'features' ? 'border-amber-500 text-amber-600' : 'border-transparent text-gray-600 hover:text-gray-800'
+                activeTab === 'features' ? 'border-lime-500 text-lime-600' : 'border-transparent text-gray-600 hover:text-gray-800'
               }`}
             >
               Features
@@ -227,7 +184,7 @@ const PodiRidePage = () => {
             <button
               onClick={() => setActiveTab('faq')}
               className={`py-2 px-4 font-medium transition-colors border-b-2 ${
-                activeTab === 'faq' ? 'border-amber-500 text-amber-600' : 'border-transparent text-gray-600 hover:text-gray-800'
+                activeTab === 'faq' ? 'border-lime-500 text-lime-600' : 'border-transparent text-gray-600 hover:text-gray-800'
               }`}
             >
               FAQ
@@ -261,7 +218,7 @@ const PodiRidePage = () => {
                   </p>
                   
                   <div className="my-8">
-                    <h4 className="text-xl font-semibold text-amber-600 mb-2">Let us take you there—comfortably, conveniently, and with care.</h4>
+                    <h4 className="text-xl font-semibold text-lime-600 mb-2">Let us take you there—comfortably, conveniently, and with care.</h4>
                     <p className="italic text-gray-600">Lanka Getaways One Way - Podi Rides: More than just a journey.</p>
                   </div>
                 </div>
@@ -279,11 +236,11 @@ const PodiRidePage = () => {
                     ].map((route, index) => (
                       <div 
                         key={index} 
-                        className="border border-gray-200 rounded-lg p-4 hover:border-amber-300 hover:shadow-md transition-all"
+                        className="border border-gray-200 rounded-lg p-4 hover:border-lime-300 hover:shadow-md transition-all"
                       >
                         <div className="flex justify-between items-center">
                           <span className="font-medium text-gray-800">{route}</span>
-                          <span className="text-amber-600 text-sm bg-amber-50 px-2 py-1 rounded-full">From $10</span>
+                          <span className="text-lime-600 text-sm bg-lime-50 px-2 py-1 rounded-full">From $10</span>
                         </div>
                       </div>
                     ))}
@@ -304,32 +261,32 @@ const PodiRidePage = () => {
                 <div className="grid md:grid-cols-2 gap-8">
                   {[
                     {
-                      icon: <Droplet className="h-6 w-6 text-amber-500" />,
+                      icon: <Droplet className="h-6 w-6 text-lime-500" />,
                       title: "Complimentary Refreshments",
                       description: "Stay hydrated on the go with free bottled water for every passenger."
                     },
                     {
-                      icon: <Info className="h-6 w-6 text-amber-500" />,
+                      icon: <Info className="h-6 w-6 text-lime-500" />,
                       title: "Destination Insights",
                       description: "Get excited with a brief introduction to the highlights of your destination, helping you make the most of your visit."
                     },
                     {
-                      icon: <MessageSquare className="h-6 w-6 text-amber-500" />,
+                      icon: <MessageSquare className="h-6 w-6 text-lime-500" />,
                       title: "Convenient Washroom Breaks",
                       description: "Travel with ease knowing there are planned stops for your comfort."
                     },
                     {
-                      icon: <Coffee className="h-6 w-6 text-amber-500" />,
+                      icon: <Coffee className="h-6 w-6 text-lime-500" />,
                       title: "Extra Touches",
                       description: "Enjoy a range of thoughtful services designed to elevate your travel experience."
                     },
                     {
-                      icon: <Navigation className="h-6 w-6 text-amber-500" />,
+                      icon: <Navigation className="h-6 w-6 text-lime-500" />,
                       title: "Scenic Routes",
                       description: "Experience the beauty of Sri Lanka with carefully selected scenic journeys between destinations."
                     },
                     {
-                      icon: <Wifi className="h-6 w-6 text-amber-500" />,
+                      icon: <Wifi className="h-6 w-6 text-lime-500" />,
                       title: "Free Wi-Fi",
                       description: "Stay connected during your journey with complimentary Wi-Fi access."
                     }
@@ -340,7 +297,7 @@ const PodiRidePage = () => {
                       className="bg-white rounded-xl shadow-sm border border-gray-100 p-6 hover:shadow-md transition-shadow"
                     >
                       <div className="flex items-start">
-                        <div className="bg-amber-50 rounded-full p-3 mr-4">
+                        <div className="bg-lime-50 rounded-full p-3 mr-4">
                           {feature.icon}
                         </div>
                         <div>
@@ -398,13 +355,13 @@ const PodiRidePage = () => {
                   </motion.div>
                 ))}
                 
-                <div className="bg-amber-50 rounded-lg p-6 border border-amber-100">
+                <div className="bg-lime-50 rounded-lg p-6 border border-lime-100">
                   <h3 className="font-semibold text-gray-800 mb-2">Still have questions?</h3>
                   <p className="text-gray-600 mb-4">
                     Contact our customer service team for more information about our Podi Ride service.
                   </p>
                   <div className="flex space-x-4">
-                    <button className="bg-amber-500 text-white hover:bg-amber-600 py-2 px-4 rounded-md transition-colors">
+                    <button className="bg-lime-500 text-white hover:bg-lime-600 py-2 px-4 rounded-md transition-colors">
                       Contact Us
                     </button>
                   </div>
@@ -416,7 +373,7 @@ const PodiRidePage = () => {
       </div>
       
       {/* CTA Section */}
-      <div className="bg-amber-600 text-white">
+      <div className="bg-lime-600 text-white">
         <div className="container mx-auto px-6 py-16">
           <div className="max-w-4xl mx-auto text-center">
             <h2 className="text-3xl md:text-4xl font-bold mb-4">Ready to Experience Podi Ride?</h2>
@@ -425,13 +382,13 @@ const PodiRidePage = () => {
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Button 
-                href="/request-quote?service=podi-ride"
-                className="bg-white text-amber-600 hover:bg-amber-50"
+                to="/request-quote?service=podi-ride"
+                className="bg-white text-lime-600 hover:bg-lime-50"
               >
                 Book Now
               </Button>
               <Button 
-                href="/contact" 
+                to="/contact" 
                 variant="outline"
                 className="border-white hover:bg-white/10"
               >

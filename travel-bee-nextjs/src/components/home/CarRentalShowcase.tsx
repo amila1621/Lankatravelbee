@@ -42,13 +42,25 @@ const vehicleCategories = [
   }
 ];
 
+interface Vehicle {
+  id: string | number;
+  name: string;
+  category: string;
+  image_url?: string;
+  description?: string;
+  seats?: number;
+  transmission?: string;
+  features?: Record<string, any>;
+  price_per_day?: number;
+}
+
 const CarRentalShowcase = () => {
   const [activeIndex, setActiveIndex] = useState(0);
-  const [vehicles, setVehicles] = useState([]);
+  const [vehicles, setVehicles] = useState<Vehicle[]>([]);
   const [loading, setLoading] = useState(true);
-  const [error, setError] = useState(null);
-  const sliderRef = useRef(null);
-  const intervalRef = useRef(null);
+  const [error, setError] = useState<string | null>(null);
+  const sliderRef = useRef<HTMLDivElement | null>(null);
+  const intervalRef = useRef<NodeJS.Timeout | null>(null);
 
   // Fetch vehicles from API and sort to prioritize cars
   useEffect(() => {
@@ -123,7 +135,7 @@ const CarRentalShowcase = () => {
     startAutoScroll();
   };
 
-  const goToSlide = (index) => {
+  const goToSlide = (index: number) => {
     setActiveIndex(index);
     if (sliderRef.current) {
       const slideWidth = sliderRef.current.clientWidth;
@@ -131,7 +143,7 @@ const CarRentalShowcase = () => {
     }
   };
 
-  const handleVehicleClick = (vehicle) => {
+  const handleVehicleClick = (vehicle: Vehicle) => {
     trackCarRentalInteraction(
       vehicle.id,
       vehicle.name,
@@ -139,7 +151,7 @@ const CarRentalShowcase = () => {
     );
   };
 
-  const getCategoryIcon = (category) => {
+  const getCategoryIcon = (category: string): React.ElementType => {
     switch(category) {
       case 'Car': return Car;
       case 'Luxury_Car': return Car;
@@ -255,7 +267,21 @@ const CarRentalShowcase = () => {
   };
 
   // Format vehicle data for the CarCard component
-  const formatVehicleForCard = (vehicle) => {
+  // Define interfaces for the CarCard props and formatting
+  interface FormattedVehicleCard {
+    title: string;
+    subtitle: string;
+    imageUrl: string;
+    linkUrl: string;
+    details: string;
+    seats: number;
+    transmission: string;
+    features: Record<string, any>;
+    price_per_day: number; // Make this required to match CarCard's props
+    isShowcase: boolean;
+  }
+
+  const formatVehicleForCard = (vehicle: Vehicle): FormattedVehicleCard => {
     return {
       title: vehicle.name,
       subtitle: vehicle.category, // Make sure this is set correctly to identify 'Car' category
@@ -267,13 +293,21 @@ const CarRentalShowcase = () => {
       seats: vehicle.seats || 4,
       transmission: vehicle.transmission || 'Automatic',
       features: vehicle.features || {},
-      price_per_day: vehicle.price_per_day,
+      price_per_day: vehicle.price_per_day || 0, // Provide a default value of 0
       isShowcase: true  // Add this to indicate it's being used in the showcase
     };
   };
 
   // Handle tracking click events
-  const handleCardClick = (vehicle) => {
+  // Define interface for the vehicle click handler parameter
+  interface VehicleClickParams {
+    id: string | number;
+    name: string;
+    category: string;
+    [key: string]: any; // For other potential properties
+  }
+
+  const handleCardClick = (vehicle: VehicleClickParams): void => {
     trackCarRentalInteraction(
       vehicle.id,
       vehicle.name,

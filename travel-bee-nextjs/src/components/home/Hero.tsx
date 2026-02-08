@@ -4,64 +4,106 @@ import Link from 'next/link';
 import { motion } from 'framer-motion';
 
 const Hero = () => {
-  const videoRef = useRef(null);
-  const [videoError, setVideoError] = useState(false);
-  const [videoLoaded, setVideoLoaded] = useState(false);
+  const [currentSlide, setCurrentSlide] = useState(0);
+  const [isLoaded, setIsLoaded] = useState(false);
+  const intervalRef = useRef<NodeJS.Timeout | null>(null);
   
-  const videoData = {
-    videoId: 'zmjBp1CPoDk',
+  const heroData = {
     title: 'Discover the Beauty of Sri Lanka',
-    subtitle: 'Unforgettable experiences in paradise'
+    subtitle: 'Unforgettable experiences in paradise',
+    images: [
+      {
+        src: '/images/blog-inner.avif',
+        alt: 'Beautiful landscapes of Sri Lanka'
+      },
+      {
+        src: '/images/car-inner.webp',
+        alt: 'Travel adventures in Sri Lanka'
+      },
+      {
+        src: '/images/sasha-set-GURzQwO8Li0-unsplash.jpg',
+        alt: 'Scenic beauty of Sri Lanka'
+      },
+      {
+        src: '/images/Srilankan-elephants.avif',
+        alt: 'Wildlife safari adventures'
+      }
+    ]
   };
 
-  // Handle video load success
-  const handleVideoLoad = () => {
-    setVideoLoaded(true);
-    setVideoError(false);
+  // Auto-slide functionality
+  useEffect(() => {
+    intervalRef.current = setInterval(() => {
+      setCurrentSlide((prev) => (prev + 1) % heroData.images.length);
+    }, 5000);
+
+    return () => {
+      if (intervalRef.current) {
+        clearInterval(intervalRef.current);
+      }
+    };
+  }, [heroData.images.length]);
+
+  // Manual slide navigation
+  const goToSlide = (index: number) => {
+    setCurrentSlide(index);
+    if (intervalRef.current) {
+      clearInterval(intervalRef.current);
+      intervalRef.current = setInterval(() => {
+        setCurrentSlide((prev) => (prev + 1) % heroData.images.length);
+      }, 5000);
+    }
   };
 
-  // Handle video load error
-  const handleVideoError = () => {
-    setVideoError(true);
-    setVideoLoaded(false);
+  const nextSlide = () => {
+    goToSlide((currentSlide + 1) % heroData.images.length);
+  };
+
+  const prevSlide = () => {
+    goToSlide((currentSlide - 1 + heroData.images.length) % heroData.images.length);
   };
 
   return (
     <div className="relative h-[100svh] w-full overflow-hidden">
-      {/* Fallback background image */}
-      <div className="absolute inset-0 h-full w-full bg-cover bg-center bg-gray-900"
-           style={{ 
-             backgroundImage: videoError ? "url('/images/hero-fallback.jpg')" : 'none',
-             opacity: videoError ? 1 : 0
-           }}>
+      {/* Image Slider */}
+      <div className="absolute inset-0 h-full w-full">
+        {heroData.images.map((image, index) => (
+          <div
+            key={index}
+            className={`absolute inset-0 h-full w-full bg-cover bg-center transition-opacity duration-1000 ${
+              index === currentSlide ? 'opacity-100' : 'opacity-0'
+            }`}
+            style={{ backgroundImage: `url('${image.src}')` }}
+          >
+            <img
+              src={image.src}
+              alt={image.alt}
+              className="hidden"
+              onLoad={() => setIsLoaded(true)}
+            />
+          </div>
+        ))}
       </div>
 
-      {/* Video background */}
-      {!videoError && (
-        <div className="absolute inset-0 h-full w-full">
-          <iframe
-            ref={videoRef}
-            src={`https://www.youtube.com/embed/${videoData.videoId}?autoplay=1&mute=1&loop=1&playlist=${videoData.videoId}&controls=0&showinfo=0&rel=0&iv_load_policy=3&modestbranding=1&disablekb=1&fs=0&cc_load_policy=0&playsinline=1&enablejsapi=1&origin=${typeof window !== 'undefined' ? window.location.origin : ''}`}
-            className="absolute top-1/2 left-1/2 w-[100vw] h-[56.25vw] min-h-[100vh] min-w-[177.77vh] transform -translate-x-1/2 -translate-y-1/2 pointer-events-none"
-            frameBorder="0"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-            allowFullScreen
-            title="Sri Lanka Travel Background Video"
-            onLoad={handleVideoLoad}
-            onError={handleVideoError}
-          />
-        </div>
-      )}
-
-      {/* Loading indicator */}
-      {!videoLoaded && !videoError && (
-        <div className="absolute inset-0 flex items-center justify-center bg-gray-900">
-          <div className="text-white text-center">
-            <div className="animate-spin rounded-full h-16 w-16 border-b-2 border-white mx-auto mb-4"></div>
-            <p>Loading video...</p>
-          </div>
-        </div>
-      )}
+      {/* Navigation Arrows */}
+      <button
+        onClick={prevSlide}
+        className="absolute left-4 top-1/2 -translate-y-1/2 z-20 bg-black/30 hover:bg-black/50 text-white p-2 rounded-full transition-all duration-300 backdrop-blur-sm"
+        aria-label="Previous slide"
+      >
+        <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+        </svg>
+      </button>
+      <button
+        onClick={nextSlide}
+        className="absolute right-4 top-1/2 -translate-y-1/2 z-20 bg-black/30 hover:bg-black/50 text-white p-2 rounded-full transition-all duration-300 backdrop-blur-sm"
+        aria-label="Next slide"
+      >
+        <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+        </svg>
+      </button>
       
       {/* Enhanced gradient overlay - made slightly more opaque for better text readability */}
       <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black/30 md:bg-black/20" />
@@ -81,7 +123,7 @@ const Hero = () => {
             animate={{ opacity: 1, y: 0 }}
             className="text-4xl sm:text-5xl md:text-7xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-white to-white/80 mb-4 md:mb-6 leading-tight tracking-tight"
           >
-            {videoData.title}
+            {heroData.title}
           </motion.h1>
           <motion.p 
             initial={{ opacity: 0, y: 20 }}
@@ -89,7 +131,7 @@ const Hero = () => {
             transition={{ delay: 0.2 }}
             className="text-lg sm:text-xl md:text-2xl text-white/90 mb-6 md:mb-8 font-light tracking-wide"
           >
-            {videoData.subtitle}
+            {heroData.subtitle}
           </motion.p>
           <motion.p 
             initial={{ opacity: 0 }}
@@ -121,20 +163,27 @@ const Hero = () => {
         </div>
       </div>
       
-      {/* Video Courtesy Attribution */}
+      {/* Image Attribution */}
       <div className="absolute bottom-20 right-4 z-10">
-        <a
-          href="https://www.srilanka.travel/"
-          target="_blank"
-          rel="noopener noreferrer"
-          className="text-white/70 hover:text-white/90 text-xs sm:text-sm font-light tracking-wide transition-colors duration-300 backdrop-blur-sm bg-black/20 px-3 py-1.5 rounded-full"
-        >
-          Video courtesy: srilanka.travel
-        </a>
+        <div className="text-white/70 text-xs sm:text-sm font-light tracking-wide backdrop-blur-sm bg-black/20 px-3 py-1.5 rounded-full">
+          Images courtesy: Sri Lanka Tourism
+        </div>
       </div>
       
-      {/* Enhanced slide indicators for mobile - moved up since scroll indicator is removed */}
+      {/* Slide Indicators */}
       <div className="absolute bottom-10 left-0 right-0 flex justify-center gap-3 z-10">
+        {heroData.images.map((_, index) => (
+          <button
+            key={index}
+            onClick={() => goToSlide(index)}
+            className={`w-3 h-3 rounded-full transition-all duration-300 ${
+              index === currentSlide 
+                ? 'bg-white scale-110' 
+                : 'bg-white/50 hover:bg-white/70'
+            }`}
+            aria-label={`Go to slide ${index + 1}`}
+          />
+        ))}
       </div>
     </div>
   );

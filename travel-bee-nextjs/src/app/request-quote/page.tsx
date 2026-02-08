@@ -1,5 +1,5 @@
-import { RequestQuote } from '@/components/pages/request-quote/index';
+import RequestQuoteNew from '@/components/pages/request-quote/RequestQuoteNew';
 
 export default function RequestQuotePage() {
-  return <RequestQuote />;
+  return <RequestQuoteNew />;
 }

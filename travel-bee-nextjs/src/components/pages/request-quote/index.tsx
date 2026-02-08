@@ -244,74 +244,172 @@ export const RequestQuote = () => {
 
   return (
     <>
-      
-      
-      {/* Breadcrumb Navigation */}
-      <div className="bg-gradient-to-r from-primary to-primary/80 text-white">
-        <div className="container mx-auto rounded-lg px-4 py-8 md:py-12">
-          <Breadcrumb/>
+      {/* Modern Hero Header */}
+      <div className="relative bg-gradient-to-br from-blue-600 via-blue-700 to-blue-800 text-white overflow-hidden">
+        <div className="absolute inset-0 bg-black/20"></div>
+        <div 
+          className="absolute inset-0 bg-cover bg-center bg-no-repeat opacity-30"
+          style={{
+            backgroundImage: "url('/images/request-quote-inner.avif')"
+          }}
+        />
+        <div className="relative container mx-auto px-4 py-16 md:py-24">
+          <div className="text-center">
+            <motion.div
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8 }}
+            >
+              <h1 className="text-4xl md:text-6xl font-bold mb-4 bg-gradient-to-r from-white to-blue-100 bg-clip-text text-transparent">
+                Request Your Free Quote
+              </h1>
+              <p className="text-xl md:text-2xl text-blue-100 mb-6 max-w-3xl mx-auto">
+                Let us create your perfect Sri Lankan adventure. Get a personalized quote in minutes.
+              </p>
+              <div className="flex items-center justify-center space-x-8 text-blue-200">
+                <div className="flex items-center space-x-2">
+                  <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                    <path fillRule="evenodd" d="M16.707 5.293a1 1 0 010 1.414l-8 8a1 1 0 01-1.414 0l-4-4a1 1 0 011.414-1.414L8 12.586l7.293-7.293a1 1 0 011.414 0z" clipRule="evenodd" />
+                  </svg>
+                  <span>Free & No Obligation</span>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                    <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm1-12a1 1 0 10-2 0v4a1 1 0 00.293.707l2.828 2.829a1 1 0 101.415-1.415L11 9.586V6z" clipRule="evenodd" />
+                  </svg>
+                  <span>Quick Response</span>
+                </div>
+                <div className="flex items-center space-x-2">
+                  <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                    <path d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+                  </svg>
+                  <span>Expert Guidance</span>
+                </div>
+              </div>
+            </motion.div>
+          </div>
+        </div>
+        
+        {/* Breadcrumb */}
+        <div className="relative bg-white/10 backdrop-blur-sm border-t border-white/20">
+          <div className="container mx-auto px-4 py-4">
+            <Breadcrumb />
+          </div>
         </div>
       </div>
     
-      <motion.div 
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        className="container mx-auto px-4 py-8"
-      >
-        {/* <h2 className="text-2xl font-bold mb-6 text-gray-800">Request a Free Quote</h2> */}
-        
-        {showAlert && (
-          <div className="bg-green-100 border border-green-400 text-green-700 px-4 py-3 rounded mb-4">
-            {alertMessage}
-          </div>
-        )}
-
-        <form onSubmit={handleSubmit} className="w-full">
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {/* Personal Information Card */}
-            <motion.div 
-              initial={{ x: -20 }}
-              animate={{ x: 0 }}
-              className="bg-white rounded-lg shadow-lg p-6 hover:shadow-xl transition-shadow duration-300"
-            >
-              <h3 className="text-xl font-semibold mb-4 text-gray-800">
-                Personal Information
-              </h3>
-              <div className="grid grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-gray-700 text-sm font-bold mb-2">
-                    First Name
-                  </label>
-                  <input
-                    type="text"
-                    name="first_name"
-                    value={formData.first_name}
-                    onChange={handleInputChange}
-                    className={inputClasses('first_name')}
-                    placeholder="Enter your first name"
-                  />
-                  {errors.first_name && (
-                    <motion.p
-                      initial={{ opacity: 0 }}
-                      animate={{ opacity: 1 }}
-                      className="text-red-500 text-xs mt-1"
-                    >
-                      {errors.first_name}
-                    </motion.p>
-                  )}
+      {/* Main Form Section */}
+      <div className="bg-gray-50 min-h-screen py-12">
+        <div className="container mx-auto px-4 max-w-6xl">
+          {/* Progress Steps */}
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="mb-12"
+          >
+            <div className="flex items-center justify-center space-x-4 md:space-x-8">
+              <div className="flex items-center">
+                <div className="w-8 h-8 bg-blue-600 text-white rounded-full flex items-center justify-center text-sm font-semibold">
+                  1
                 </div>
-                <div>
-                  <label className="block text-gray-700 text-sm font-bold mb-2">
-                    Last Name
-                  </label>
-                  <input
-                    type="text"
-                    name="last_name"
-                    value={formData.last_name}
-                    onChange={handleInputChange}
-                    className={inputClasses('last_name')}
-                    placeholder="Enter your last name"
-                  />
+                <span className="ml-2 text-sm md:text-base font-medium text-gray-700">Personal Info</span>
+              </div>
+              <div className="w-12 md:w-20 h-1 bg-blue-600 rounded"></div>
+              <div className="flex items-center">
+                <div className="w-8 h-8 bg-blue-600 text-white rounded-full flex items-center justify-center text-sm font-semibold">
+                  2
+                </div>
+                <span className="ml-2 text-sm md:text-base font-medium text-gray-700">Trip Details</span>
+              </div>
+              <div className="w-12 md:w-20 h-1 bg-blue-600 rounded"></div>
+              <div className="flex items-center">
+                <div className="w-8 h-8 bg-blue-600 text-white rounded-full flex items-center justify-center text-sm font-semibold">
+                  3
+                </div>
+                <span className="ml-2 text-sm md:text-base font-medium text-gray-700">Submit</span>
+              </div>
+            </div>
+          </motion.div>
+
+          {showAlert && (
+            <motion.div 
+              initial={{ opacity: 0, scale: 0.95 }}
+              animate={{ opacity: 1, scale: 1 }}
+              className="bg-green-50 border border-green-200 text-green-800 px-6 py-4 rounded-lg mb-8 shadow-sm"
+            >
+              <div className="flex items-center">
+                <svg className="w-5 h-5 mr-3" fill="currentColor" viewBox="0 0 20 20">
+                  <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                </svg>
+                {alertMessage}
+              </div>
+            </motion.div>
+          )}
+
+          <form onSubmit={handleSubmit} className="w-full">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
+              {/* Personal Information Card */}
+              <motion.div 
+                initial={{ x: -20 }}
+                animate={{ x: 0 }}
+                className="bg-white rounded-2xl shadow-lg p-8 hover:shadow-xl transition-all duration-300 border border-gray-100"
+              >
+                <div className="flex items-center mb-6">
+                  <div className="w-10 h-10 bg-blue-100 rounded-full flex items-center justify-center mr-4">
+                    <svg className="w-5 h-5 text-blue-600" fill="currentColor" viewBox="0 0 20 20">
+                      <path fillRule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clipRule="evenodd" />
+                    </svg>
+                  </div>
+                  <h3 className="text-2xl font-semibold text-gray-800">
+                    Personal Information
+                  </h3>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                  <div>
+                    <label className="block text-gray-700 text-sm font-semibold mb-3">
+                      First Name *
+                    </label>
+                    <div className="relative">
+                      <input
+                        type="text"
+                        name="first_name"
+                        value={formData.first_name}
+                        onChange={handleInputChange}
+                        className={`w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors duration-200 bg-gray-50 hover:bg-white ${
+                          errors.first_name ? 'border-red-500' : 'border-gray-300'
+                        }`}
+                        placeholder="Enter your first name"
+                      />
+                    </div>
+                    {errors.first_name && (
+                      <motion.p
+                        initial={{ opacity: 0 }}
+                        animate={{ opacity: 1 }}
+                        className="text-red-500 text-sm mt-2 flex items-center"
+                      >
+                        <svg className="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20">
+                          <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clipRule="evenodd" />
+                        </svg>
+                        {errors.first_name}
+                      </motion.p>
+                    )}
+                  </div>
+                  <div>
+                    <label className="block text-gray-700 text-sm font-semibold mb-3">
+                      Last Name *
+                    </label>
+                    <div className="relative">
+                      <input
+                        type="text"
+                        name="last_name"
+                        value={formData.last_name}
+                        onChange={handleInputChange}
+                        className={`w-full px-4 py-3 border rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-colors duration-200 bg-gray-50 hover:bg-white ${
+                          errors.last_name ? 'border-red-500' : 'border-gray-300'
+                        }`}
+                        placeholder="Enter your last name"
+                      />
+                    </div>
                   {errors.last_name && (
                     <motion.p
                       initial={{ opacity: 0 }}
