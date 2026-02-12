@@ -245,7 +245,7 @@ export const CarRentals = () => {
               {filteredCars.map(car => (
                 <div key={car.id} className="bg-white rounded-lg shadow-md overflow-hidden">
                   <img 
-                    src={`https://lankatravelbee.com/static/uploads/${car.image_url}`}
+                    src={`${process.env.NEXT_PUBLIC_API_BASE_URL?.replace('/api', '') || 'https://lankatravelbee.com'}/static/uploads/${car.image_url}`}
                     alt={car.name} 
                     className="w-full h-40 md:h-48 object-cover"
                   />

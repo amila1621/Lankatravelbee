@@ -10,11 +10,8 @@ const TourCard = ({ tour, index = 0 }) => {
   const priceLevel = getPriceLevel(tour.title);
   const duration = getDuration(tour.title, tour.duration || 'Tour');
   
-  // Handle different image path formats from the API
-  let imageUrl = tour.image || '';
-  if (imageUrl && !imageUrl.startsWith('http')) {
-    imageUrl = `/static/uploads/${imageUrl}`;
-  }
+  // Use the helper function to get the correct image URL
+  const imageUrl = getImageUrl(tour.image);
 
   return (
     <motion.div

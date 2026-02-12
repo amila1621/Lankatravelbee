@@ -31,10 +31,20 @@ const nextConfig: NextConfig = {
     ],
   },
   async rewrites() {
+    const isDev = process.env.NODE_ENV === 'development';
+    
     return [
       {
         source: '/api/:path*',
-        destination: 'https://lankatravelbee.com/api/:path*',
+        destination: isDev 
+          ? 'http://localhost:5001/api/:path*' 
+          : 'https://lankatravelbee.com/api/:path*',
+      },
+      {
+        source: '/static/:path*',
+        destination: isDev 
+          ? 'http://localhost:5001/static/:path*' 
+          : 'https://lankatravelbee.com/static/:path*',
       },
     ];
   },

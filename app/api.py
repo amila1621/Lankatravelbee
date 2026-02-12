@@ -73,16 +73,23 @@ def get_tours():
     result = []
     
     for tour in tours:
-        result.append({
-            'id': tour.id,
-            'title': tour.title,
-            'subtitle': tour.subtitle,
-            'slug': tour.slug,
-            'duration': tour.duration,
-            'image': tour.image,
-            'category': tour.subcategory.parent_category.name,
-            'subcategory': tour.subcategory.name
-        })
+        try:
+            category_name = tour.subcategory.parent_category.name if tour.subcategory and tour.subcategory.parent_category else 'General'
+            subcategory_name = tour.subcategory.name if tour.subcategory else 'Standard'
+            
+            result.append({
+                'id': tour.id,
+                'title': tour.title,
+                'subtitle': tour.subtitle,
+                'slug': tour.slug,
+                'duration': tour.duration,
+                'image': tour.image,
+                'category': category_name,
+                'subcategory': subcategory_name
+            })
+        except Exception as e:
+            logger.error(f"Error processing tour {tour.id}: {str(e)}")
+            continue
     
     return jsonify(result)
 

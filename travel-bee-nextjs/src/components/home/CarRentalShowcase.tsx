@@ -286,7 +286,7 @@ const CarRentalShowcase = () => {
       title: vehicle.name,
       subtitle: vehicle.category, // Make sure this is set correctly to identify 'Car' category
       imageUrl: vehicle.image_url 
-        ? `https://lankatravelbee.com/static/uploads/${vehicle.image_url}` 
+        ? `${process.env.NEXT_PUBLIC_API_BASE_URL?.replace('/api', '') || 'https://lankatravelbee.com'}/static/uploads/${vehicle.image_url}` 
         : '/public/images/cars/car.webp',
       linkUrl: `/car-rentals/${vehicle.id}`,
       details: vehicle.description || `${vehicle.category} for comfortable travel`,

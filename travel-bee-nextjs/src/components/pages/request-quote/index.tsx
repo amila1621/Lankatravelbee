@@ -106,7 +106,7 @@ export const RequestQuote = () => {
   // Add a function to get CSRF token if needed in the future
   const getCsrfToken = async () => {
     try {
-      const response = await fetch('https://lankatravelbee.com/get-csrf-token', {
+      const response = await fetch('/get-csrf-token', {
         credentials: 'include'
       });
       const data = await response.json();
@@ -167,7 +167,7 @@ export const RequestQuote = () => {
         requestData.tour_id = parseInt(formattedData.tour_id);
       }
       
-      const response = await fetch('https://lankatravelbee.com/api/quotes', {
+      const response = await fetch('/api/quotes', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',

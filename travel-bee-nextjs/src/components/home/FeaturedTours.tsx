@@ -2,6 +2,7 @@
 import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import TourService from '@/lib/tour';
+import { getImageUrl } from '@/utils/tourHelpers';
 
 const TourCard = ({ tour }) => {
   // Get category from tour title
@@ -55,10 +56,7 @@ const TourCard = ({ tour }) => {
   
   const duration = getDuration(tour.title, tour.duration || 'Tour');
 
-  let imageUrl = tour.image || '';
-  if (imageUrl && !imageUrl.startsWith('http')) {
-    imageUrl = `/static/uploads/${imageUrl}`;
-  }
+  const imageUrl = getImageUrl(tour.image);
 
 
   return (

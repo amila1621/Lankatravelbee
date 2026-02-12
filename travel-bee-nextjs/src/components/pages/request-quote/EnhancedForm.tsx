@@ -151,7 +151,7 @@ export const EnhancedQuoteForm = () => {
         requestData.tour_id = parseInt(formattedData.tour_id);
       }
       
-      const response = await fetch('https://lankatravelbee.com/api/quotes', {
+      const response = await fetch('/api/quotes', {
         method: 'POST',
         headers: {
           'Content-Type': 'application/json',
