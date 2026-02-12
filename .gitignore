@@ -34,6 +34,14 @@ instance/
 # Database
 *.db
 *.sqlite
+*.sql
+
+# Security sensitive files
+.htaccess
+*.pem
+*.key
+*_rsa
+*_rsa.pub
 
 # Environment variables
 .env

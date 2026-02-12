@@ -23,7 +23,7 @@ class Config:
     if db_url:
         # Remove any leading '=' or 'DATABASE_URL='
         db_url = db_url.lstrip('=').removeprefix('DATABASE_URL=')
-    SQLALCHEMY_DATABASE_URI = db_url or 'postgresql://itinysaq_admin:REMOVED_SECRET@localhost/itinysaq_travel_bee'
+    SQLALCHEMY_DATABASE_URI = db_url or 'postgresql://username:password@localhost/database_name'
     SQLALCHEMY_TRACK_MODIFICATIONS = False
     
     # Form and upload configuration
@@ -36,7 +36,7 @@ class Config:
     MAIL_USE_TLS = REMOVED_SECRET'MAIL_ENCRYPTION', 'tls').lower() == 'tls'
     MAIL_USE_SSL = REMOVED_SECRET'MAIL_ENCRYPTION', '').lower() == 'ssl'
     MAIL_USERNAME = REMOVED_SECRET'MAIL_USERNAME', 'info@lankatravelbee.com')
-    MAIL_PASSWORD = REMOVED_SECRET'MAIL_PASSWORD', 'REMOVED_SECRET')
+    MAIL_PASSWORD = REMOVED_SECRET'MAIL_PASSWORD', 'your_email_password')
     MAIL_DEFAULT_SENDER = REMOVED_SECRET'MAIL_FROM_ADDRESS', 'info@lankatravelbee.com')
     MAIL_MAX_EMAILS = 5
     MAIL_ASCII_ATTACHMENTS = False

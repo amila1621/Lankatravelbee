@@ -13,9 +13,17 @@ def add_admin_user():
             return
 
         # Create new admin user
+        import os
+        import getpass
+        
+        # Get password from environment or prompt
+        admin_password = REMOVED_SECRET'ADMIN_PASSWORD')
+        if not admin_password:
+            admin_password = getpass.getpass("Enter admin password: ")
+        
         new_admin = User(
             username='admin',
-            password_hash=generate_password_hash('A08dc@506')
+            password_hash=generate_password_hash(admin_password)
             # Add any other required fields here
         )
 

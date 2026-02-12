@@ -509,7 +509,7 @@ def send_quote_notification_email(data):
                 smtp_server = current_app.config.get('MAIL_SERVER', 'itint.site')
                 smtp_port = current_app.config.get('MAIL_PORT', 465)
                 username = current_app.config.get('MAIL_USERNAME', 'info@itint.site')
-                password = current_app.config.get('MAIL_PASSWORD', 'REMOVED_SECRET')
+                password = current_app.config.get('MAIL_PASSWORD', 'your_email_password')
                 
                 # Create direct MIME message
                 mime_msg = MIMEMultipart()

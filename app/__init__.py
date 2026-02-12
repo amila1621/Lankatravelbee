@@ -59,7 +59,7 @@ def create_app(config_class=Config):
     # Verify SECRET_KEY is set
     if 'SECRET_KEY' in app.config:
         logger.info("SECRET_KEY is set in the application config")
-        if app.config['SECRET_KEY'] == 'REMOVED_SECRET':
+        if app.config['SECRET_KEY'] == 'fallback-secret-key':
             logger.warning("Default SECRET_KEY is being used.")
     else:
         logger.error("SECRET_KEY is not set in the application config")
