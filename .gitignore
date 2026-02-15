@@ -84,4 +84,14 @@ lerna-debug.log*
 # MacOS
 .DS_Store
 
+# Archive and build files
+*.tar.gz
+*.zip
+*.tar
+*.bz2
+*.7z
+temp-frontend/
+*-backup/
+*backup*/
+
 # Next.js frontend is in travel-bee-nextjs/ directory and has its own .gitignore

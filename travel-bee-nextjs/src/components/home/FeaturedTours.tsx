@@ -107,13 +107,15 @@ const TourCard = ({ tour }) => {
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
             </svg>
           </Link>
-          <div className="flex items-center text-gray-500">
-            <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+          <Link
+            href="/request-quote"
+            className="bg-lime-600 hover:bg-lime-700 text-white text-sm font-medium px-4 py-2 rounded-full transition-colors flex items-center"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 mr-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
             </svg>
-            <span className="text-sm">Sri Lanka</span>
-          </div>
+            Free Quote
+          </Link>
         </div>
       </div>
     </div>
@@ -264,7 +266,7 @@ const FeaturedTours = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
             {[1, 2, 3, 4, 5, 6].map(i => (
               <div key={i} className="bg-white rounded-lg overflow-hidden shadow-lg">
-                <div className="h-56 bg-gray-300 animate-pulse"></div>
+                <div className="h-56 bg-gray-300"></div>
                 <div className="p-6">
                   <div className="h-6 bg-gray-200 rounded mb-3 animate-pulse"></div>
                   <div className="h-4 bg-gray-200 rounded w-24 mb-3 animate-pulse"></div>

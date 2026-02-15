@@ -1,11 +1,77 @@
 'use client';
-import React, { useState, useEffect } from 'react';
+/* @refresh reset */
+import React, { useState, useEffect, useCallback } from 'react';
 import DatePicker from 'react-datepicker';
 import DOMPurify from 'dompurify';
 import { motion } from 'framer-motion';
 import { useRouter, useSearchParams } from 'next/navigation';
 import "react-datepicker/dist/react-datepicker.css";
 import { trackFormSubmission } from '@/utils/gtm';
+
+// Move FormField outside to prevent recreation on each render
+const FormField = React.memo(({ 
+  label, 
+  name, 
+  type = 'text', 
+  placeholder, 
+  required = false, 
+  icon = null,
+  tooltip = null,
+  formData,
+  errors,
+  handleInputChange
+}) => (
+  <div className="space-y-2">
+    <div className="flex items-center justify-between">
+      <label className="block text-gray-700 text-sm font-semibold">
+        {label} {required && <span className="text-red-500">*</span>}
+      </label>
+      {tooltip && (
+        <div className="group relative">
+          <svg className="w-4 h-4 text-gray-400 cursor-help" fill="currentColor" viewBox="0 0 20 20">
+            <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-8-3a1 1 0 00-.867.5 1 1 0 11-1.731-1A3 3 0 0113 8a3.001 3.001 0 01-2 2.83V11a1 1 0 11-2 0v-1a1 1 0 011-1 1 1 0 100-2zm0 8a1 1 0 100-2 1 1 0 000 2z" clipRule="evenodd" />
+          </svg>
+          <div className="absolute right-0 top-6 w-64 p-2 bg-gray-800 text-white text-xs rounded shadow-lg opacity-0 group-hover:opacity-100 transition-opacity z-10">
+            {tooltip}
+          </div>
+        </div>
+      )}
+    </div>
+    <div className="relative">
+      {icon && (
+        <div className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400">
+          {icon}
+        </div>
+      )}
+      <input
+        type={type}
+        name={name}
+        value={formData[name] || ''}
+        onChange={handleInputChange}
+        required={required}
+        autoComplete="off"
+        className={`w-full ${icon ? 'pl-10' : 'pl-4'} pr-4 py-3 border rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500 transition-all duration-200 bg-gray-50 hover:bg-white ${
+          errors[name] ? 'border-red-500 ring-1 ring-red-500' : 'border-gray-300'
+        }`}
+        placeholder={placeholder}
+      />
+    </div>
+    {errors[name] && (
+      <motion.p
+        initial={{ opacity: 0, y: -10 }}
+        animate={{ opacity: 1, y: 0 }}
+        className="text-red-500 text-sm flex items-center"
+      >
+        <svg className="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20">
+          <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clipRule="evenodd" />
+        </svg>
+        {errors[name]}
+      </motion.p>
+    )}
+  </div>
+));
+
+FormField.displayName = 'FormField';
 
 export const EnhancedQuoteForm = () => {
   const router = useRouter();
@@ -15,7 +81,8 @@ export const EnhancedQuoteForm = () => {
   const excursionSlug = searchParams.get('excursion');
   const excursionName = searchParams.get('name');
   
-  const [formData, setFormData] = useState({
+  // Initialize form data with useMemo to prevent resets during hot reload
+  const initialFormData = React.useMemo(() => ({
     first_name: '',
     last_name: '',
     country: '',
@@ -35,7 +102,9 @@ export const EnhancedQuoteForm = () => {
     service_type: serviceName || '',
     excursion_slug: excursionSlug || '',
     excursion_name: excursionName || ''
-  });
+  }), [carName, serviceName, excursionSlug, excursionName]);
+  
+  const [formData, setFormData] = useState(initialFormData);
   
   const [showAlert, setShowAlert] = useState(false);
   const [alertMessage, setAlertMessage] = useState('');
@@ -45,8 +114,9 @@ export const EnhancedQuoteForm = () => {
   const [lastSubmitTime, setLastSubmitTime] = useState(null);
   const [currentStep, setCurrentStep] = useState(1);
 
-  const handleInputChange = (e) => {
+  const handleInputChange = useCallback((e) => {
     const { name, value } = e.target;
+    console.log('Input change:', { name, value }); // Debug log
     setFormData(prevState => ({
       ...prevState,
       [name]: value
@@ -58,7 +128,7 @@ export const EnhancedQuoteForm = () => {
         [name]: ''
       }));
     }
-  };
+  }, [errors]);
 
   const handleDateChange = (date, field) => {
     setFormData(prev => ({
@@ -207,62 +277,6 @@ export const EnhancedQuoteForm = () => {
     }
   }, [carName]);
 
-  const FormField = ({ 
-    label, 
-    name, 
-    type = 'text', 
-    placeholder, 
-    required = false, 
-    icon = null,
-    tooltip = null 
-  }) => (
-    <div className="space-y-2">
-      <div className="flex items-center justify-between">
-        <label className="block text-gray-700 text-sm font-semibold">
-          {label} {required && <span className="text-red-500">*</span>}
-        </label>
-        {tooltip && (
-          <div className="group relative">
-            <svg className="w-4 h-4 text-gray-400 cursor-help" fill="currentColor" viewBox="0 0 20 20">
-              <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-8-3a1 1 0 00-.867.5 1 1 0 11-1.731-1A3 3 0 0113 8a3.001 3.001 0 01-2 2.83V11a1 1 0 11-2 0v-1a1 1 0 011-1 1 1 0 100-2zm0 8a1 1 0 100-2 1 1 0 000 2z" clipRule="evenodd" />
-            </svg>
-            <div className="absolute right-0 top-6 w-64 p-2 bg-gray-800 text-white text-xs rounded shadow-lg opacity-0 group-hover:opacity-100 transition-opacity z-10">
-              {tooltip}
-            </div>
-          </div>
-        )}
-      </div>
-      <div className="relative">
-        {icon && (
-          <div className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400">
-            {icon}
-          </div>
-        )}
-        <input
-          type={type}
-          name={name}
-          value={formData[name]}
-          onChange={handleInputChange}
-          className={`w-full ${icon ? 'pl-10' : 'pl-4'} pr-4 py-3 border rounded-lg focus:ring-2 focus:ring-green-500 focus:border-green-500 transition-all duration-200 bg-gray-50 hover:bg-white ${
-            errors[name] ? 'border-red-500 ring-1 ring-red-500' : 'border-gray-300'
-          }`}
-          placeholder={placeholder}
-        />
-      </div>
-      {errors[name] && (
-        <motion.p
-          initial={{ opacity: 0, y: -10 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="text-red-500 text-sm flex items-center"
-        >
-          <svg className="w-4 h-4 mr-1" fill="currentColor" viewBox="0 0 20 20">
-            <path fillRule="evenodd" d="M18 10a8 8 0 11-16 0 8 8 0 0116 0zm-7 4a1 1 0 11-2 0 1 1 0 012 0zm-1-9a1 1 0 00-1 1v4a1 1 0 102 0V6a1 1 0 00-1-1z" clipRule="evenodd" />
-          </svg>
-          {errors[name]}
-        </motion.p>
-      )}
-    </div>
-  );
 
   return (
     <div className="bg-gray-50 min-h-screen py-12">
@@ -369,11 +383,15 @@ export const EnhancedQuoteForm = () => {
               <div className="space-y-6">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
                   <FormField
+                    key="first_name"
                     label="First Name"
                     name="first_name"
                     placeholder="Enter your first name"
                     required
                     icon={<svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clipRule="evenodd" /></svg>}
+                    formData={formData}
+                    errors={errors}
+                    handleInputChange={handleInputChange}
                   />
                   <FormField
                     label="Last Name"
@@ -381,6 +399,9 @@ export const EnhancedQuoteForm = () => {
                     placeholder="Enter your last name"
                     required
                     icon={<svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M10 9a3 3 0 100-6 3 3 0 000 6zm-7 9a7 7 0 1114 0H3z" clipRule="evenodd" /></svg>}
+                    formData={formData}
+                    errors={errors}
+                    handleInputChange={handleInputChange}
                   />
                 </div>
                 
@@ -390,6 +411,9 @@ export const EnhancedQuoteForm = () => {
                   placeholder="Enter your country"
                   icon={<svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path fillRule="evenodd" d="M3 6a3 3 0 013-3h10a1 1 0 01.8 1.6L14.25 8l2.55 3.4A1 1 0 0116 13H6a1 1 0 00-1 1v3a1 1 0 11-2 0V6z" clipRule="evenodd" /></svg>}
                   tooltip="This helps us provide location-specific recommendations and pricing"
+                  formData={formData}
+                  errors={errors}
+                  handleInputChange={handleInputChange}
                 />
 
                 <FormField
@@ -399,6 +423,9 @@ export const EnhancedQuoteForm = () => {
                   placeholder="Enter your email address"
                   required
                   icon={<svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z" /><path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z" /></svg>}
+                  formData={formData}
+                  errors={errors}
+                  handleInputChange={handleInputChange}
                 />
 
                 <FormField
@@ -409,6 +436,9 @@ export const EnhancedQuoteForm = () => {
                   required
                   icon={<svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20"><path d="M2 3a1 1 0 011-1h2.153a1 1 0 01.986.836l.74 4.435a1 1 0 01-.54 1.06l-1.548.773a11.037 11.037 0 006.105 6.105l.774-1.548a1 1 0 011.059-.54l4.435.74a1 1 0 01.836.986V17a1 1 0 01-1 1h-2C7.82 18 2 12.18 2 5V3z" /></svg>}
                   tooltip="We'll use this to contact you about your quote"
+                  formData={formData}
+                  errors={errors}
+                  handleInputChange={handleInputChange}
                 />
               </div>
             </motion.div>
