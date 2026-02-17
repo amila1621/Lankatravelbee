@@ -7,7 +7,7 @@ set -e
 
 DB_NAME="travelbee_db"
 DB_USER="travelbee_user"
-DB_PASSWORD="REMOVED_SECRET"
+DB_PASSWORD="CHANGE_ME_DB_PASSWORD"
 
 echo "🗄️ Setting up PostgreSQL database for Travel Bee..."
 

@@ -26,11 +26,11 @@ pip install gunicorn
 # Create .env file with actual configuration
 cat > .env << EOF
 # Database Configuration
-DATABASE_URL=postgresql://travelbee_user:REMOVED_SECRET@localhost/travelbee_db
+DATABASE_URL=postgresql://travelbee_user:CHANGE_ME_DB_PASSWORD@localhost/travelbee_db
 
 # Flask Configuration
-SECRET_KEY=TravelBee2026_SecureKey_HGNWq9jGz6YnK6Nb_NZeAqiHPNu3DYhaybq9DZ4TSd0eN26ig0
-CSRF_SECRET_KEY=REMOVED_SECRET
+SECRET_KEY=CHANGE_ME_SECRET_KEY
+CSRF_SECRET_KEY=CHANGE_ME_CSRF_SECRET_KEY
 FLASK_ENV=production
 FLASK_DEBUG=False
 
@@ -38,7 +38,7 @@ FLASK_DEBUG=False
 MAIL_HOST=smtp.zoho.com
 MAIL_PORT=587
 MAIL_USERNAME=info@lankatravelbee.com
-MAIL_PASSWORD=REMOVED_SECRET
+MAIL_PASSWORD=CHANGE_ME_MAIL_PASSWORD
 MAIL_ENCRYPTION=tls
 MAIL_FROM_ADDRESS=info@lankatravelbee.com
 
