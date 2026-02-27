@@ -12,7 +12,8 @@ const Button = ({
   const variants = {
     primary: 'bg-lime-600 hover:bg-lime-700 text-white',
     secondary: 'bg-white hover:bg-gray-50 text-gray-800 border border-gray-200',
-    outline: 'bg-transparent hover:bg-white/10 text-white border-2 border-white'
+    outline: 'bg-transparent hover:bg-white/10 text-white border-2 border-white',
+    'outline-white': 'bg-transparent hover:bg-white/10 text-white border-2 border-white'
   };
 
   const styles = `${baseStyles} ${variants[variant]} ${className}`;

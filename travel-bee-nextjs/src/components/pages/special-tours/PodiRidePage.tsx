@@ -135,15 +135,15 @@ const PodiRidePage = () => {
                   <div className="space-y-2">
                     <div className="flex justify-between">
                       <span className="text-gray-600">Adult</span>
-                      <span className="font-semibold text-gray-800">$15 USD</span>
+                      <span className="font-semibold text-gray-800">Starting from 15 USD</span>
                     </div>
                     <div className="flex justify-between">
                       <span className="text-gray-600">Child (5-12 years)</span>
-                      <span className="font-semibold text-gray-800">$10 USD</span>
+                      <span className="font-semibold text-gray-800">Starting from 10 USD</span>
                     </div>
                     <div className="pt-2 mt-2 border-t border-gray-100">
                       <button className="w-full bg-lime-500 hover:bg-lime-600 text-white py-2 rounded-md transition-colors">
-                        Book Now
+                        Request a Free Quote
                       </button>
                     </div>
                   </div>
@@ -240,7 +240,7 @@ const PodiRidePage = () => {
                       >
                         <div className="flex justify-between items-center">
                           <span className="font-medium text-gray-800">{route}</span>
-                          <span className="text-lime-600 text-sm bg-lime-50 px-2 py-1 rounded-full">From $10</span>
+                          <span className="text-lime-600 text-sm bg-lime-50 px-2 py-1 rounded-full">From 10 USD</span>
                         </div>
                       </div>
                     ))}
@@ -385,7 +385,7 @@ const PodiRidePage = () => {
                 to="/request-quote?service=podi-ride"
                 className="bg-white text-lime-600 hover:bg-lime-50"
               >
-                Book Now
+                Request a Free Quote
               </Button>
               <Button 
                 to="/contact" 

@@ -99,16 +99,15 @@ const CarCard = ({
       </div>
 
       <div className={`p-4 ${isShowcase ? 'p-5' : 'p-4'}`}>
-        {/* Title and Price in one row */}
+        {/* Title and Seats in one row */}
         <div className="flex justify-between items-center mb-3">
           <h3 className={`font-bold text-gray-800 ${isShowcase ? 'text-xl line-clamp-1' : 'text-lg'}`}>
             {title}
           </h3>
-          {isShowcase && (
-            <div className="bg-lime-600/90 backdrop-blur-sm text-white text-sm px-3 py-1 rounded-full shadow-sm font-semibold">
-              ${price_per_day}/day
-            </div>
-          )}
+          <div className="flex items-center text-gray-600">
+            <Users className="h-4 w-4 mr-1" />
+            <span className="text-sm font-medium">{seats} Seats</span>
+          </div>
         </div>
 
         {/* Show limited offer message or free 100km message */}
@@ -126,30 +125,17 @@ const CarCard = ({
           </div>
         )}
 
-        {/* Conditional Price Display - Only show in normal mode, not showcase */}
-        {!isShowcase && (
-          <div className="mb-3">
-            <span className="text-2xl font-bold text-lime-600">${price_per_day}</span>
-            <span className="text-gray-500 ml-1">/day</span>
-          </div>
-        )}
 
         {/* Features Section */}
         <div className="mb-4">
-          {/* Always show seats */}
-          <div className="flex items-center text-gray-600 mb-2">
-            <Users className="h-4 w-4 mr-1" />
-            <span className="text-sm">{seats} Seats</span>
-          </div>
-          
-            {/* Show feature icons for both showcase and normal views */}
-            <CarFeatures 
+          {/* Show feature icons for both showcase and normal views */}
+          <CarFeatures 
             features={features} 
             showLabels={!isShowcase} 
             compact={isShowcase}
             className={isShowcase ? "justify-start" : ""}
-            />
-          </div>
+          />
+        </div>
 
           {/* Action Buttons */}
           {isShowcase ? (
@@ -159,7 +145,7 @@ const CarCard = ({
               href={`/request-quote?vehicle=${linkUrl.split('/').pop()}`}
               className="flex-1 text-center bg-lime-600 hover:bg-lime-700 text-white font-medium py-2 px-4 rounded-lg transition-colors"
             >
-              Book Now
+              Request a Free Quote
             </Link>
             </div>
           ) : (
@@ -169,7 +155,7 @@ const CarCard = ({
               className="flex-1 bg-lime-600 text-white py-2 rounded-lg font-medium hover:bg-lime-700 transition-colors"
               onClick={() => window.location.href = `/request-quote?vehicle=${linkUrl.split('/').pop()}`}
             >
-              Book Now
+              Request a Free Quote
             </button>
             </div>
           )}

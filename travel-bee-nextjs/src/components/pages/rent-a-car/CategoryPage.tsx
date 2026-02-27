@@ -582,7 +582,7 @@ const CategoryPage = ({ params }: { params: { categorySlug?: string } }) => {
                       variant="primary"
                       className="text-xs md:text-sm py-1 md:py-2 px-2 md:px-3"
                     >
-                      Book Now
+                      Request a Free Quote
                     </Button>
                   </div>
                 </div>

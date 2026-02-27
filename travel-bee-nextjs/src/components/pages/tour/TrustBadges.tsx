@@ -13,7 +13,7 @@ const TrustBadges: React.FC = () => {
     {
       icon: '⚡',
       title: 'Instant Confirmation',
-      description: 'Book now, travel soon',
+      description: 'Request quote, travel soon',
       color: 'text-blue-600'
     },
     {

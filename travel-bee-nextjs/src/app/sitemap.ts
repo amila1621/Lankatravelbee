@@ -1,7 +1,93 @@
 import { MetadataRoute } from 'next';
 
-// This is the recommended Next.js 13+ approach for generating sitemaps
-export default function sitemap(): MetadataRoute.Sitemap {
+// Helper functions to fetch dynamic content
+async function fetchBlogRoutes(baseUrl: string): Promise<MetadataRoute.Sitemap> {
+  try {
+    const response = await fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL || '/api'}/blog`, {
+      next: { revalidate: 3600 }, // Revalidate every hour
+    });
+    
+    if (!response.ok) throw new Error('Failed to fetch blog posts');
+    
+    const posts = await response.json();
+    return posts.map((post: any) => ({
+      url: `${baseUrl}/blog/${post.slug}`,
+      lastModified: post.updated_at || post.created_at || new Date().toISOString(),
+      changeFrequency: 'monthly' as const,
+      priority: 0.6,
+    }));
+  } catch (error) {
+    console.warn('Failed to fetch blog routes for sitemap:', error);
+    // Fallback to static routes
+    return [
+      {
+        url: `${baseUrl}/blog/best-places-to-visit-in-sri-lanka`,
+        lastModified: new Date().toISOString(),
+        changeFrequency: 'monthly' as const,
+        priority: 0.6,
+      },
+    ];
+  }
+}
+
+async function fetchTourRoutes(baseUrl: string): Promise<MetadataRoute.Sitemap> {
+  try {
+    const response = await fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL || '/api'}/tours`, {
+      next: { revalidate: 3600 },
+    });
+    
+    if (!response.ok) throw new Error('Failed to fetch tours');
+    
+    const tours = await response.json();
+    return tours.map((tour: any) => ({
+      url: `${baseUrl}/tour/${tour.slug}`,
+      lastModified: tour.updated_at || tour.created_at || new Date().toISOString(),
+      changeFrequency: 'monthly' as const,
+      priority: 0.7,
+    }));
+  } catch (error) {
+    console.warn('Failed to fetch tour routes for sitemap:', error);
+    return [
+      {
+        url: `${baseUrl}/tour/cultural-triangle-tour`,
+        lastModified: new Date().toISOString(),
+        changeFrequency: 'monthly' as const,
+        priority: 0.7,
+      },
+    ];
+  }
+}
+
+async function fetchSpecialExcursionRoutes(baseUrl: string): Promise<MetadataRoute.Sitemap> {
+  try {
+    const response = await fetch(`${process.env.NEXT_PUBLIC_API_BASE_URL || '/api'}/special-excursions`, {
+      next: { revalidate: 3600 },
+    });
+    
+    if (!response.ok) throw new Error('Failed to fetch special excursions');
+    
+    const excursions = await response.json();
+    return excursions.map((excursion: any) => ({
+      url: `${baseUrl}/special-excursion/${excursion.slug}`,
+      lastModified: excursion.updated_at || excursion.created_at || new Date().toISOString(),
+      changeFrequency: 'monthly' as const,
+      priority: 0.6,
+    }));
+  } catch (error) {
+    console.warn('Failed to fetch special excursion routes for sitemap:', error);
+    return [
+      {
+        url: `${baseUrl}/special-excursion/whale-watching`,
+        lastModified: new Date().toISOString(),
+        changeFrequency: 'monthly' as const,
+        priority: 0.6,
+      },
+    ];
+  }
+}
+
+// Dynamic sitemap generation with API integration
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = 'https://lankatravelbee.com';
   const currentDate = new Date().toISOString();
 
@@ -85,89 +171,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'monthly' as const,
       priority: 0.7,
     },
-    {
-      url: `${baseUrl}/thank-you`,
-      lastModified: currentDate,
-      changeFrequency: 'yearly' as const,
-      priority: 0.3,
-    },
   ];
 
-  // Dynamic routes - you would typically fetch these from your API/database
-  const dynamicBlogRoutes = [
-    {
-      url: `${baseUrl}/blog/best-places-to-visit-in-sri-lanka`,
-      lastModified: currentDate,
-      changeFrequency: 'monthly' as const,
-      priority: 0.6,
-    },
-    {
-      url: `${baseUrl}/blog/sri-lanka-travel-guide`,
-      lastModified: currentDate,
-      changeFrequency: 'monthly' as const,
-      priority: 0.6,
-    },
-    {
-      url: `${baseUrl}/blog/cultural-experiences-sri-lanka`,
-      lastModified: currentDate,
-      changeFrequency: 'monthly' as const,
-      priority: 0.6,
-    },
-  ];
-
-  const dynamicTourRoutes = [
-    {
-      url: `${baseUrl}/tour/cultural-triangle-tour`,
-      lastModified: currentDate,
-      changeFrequency: 'monthly' as const,
-      priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/tour/hill-country-adventure`,
-      lastModified: currentDate,
-      changeFrequency: 'monthly' as const,
-      priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/tour/southern-coast-explorer`,
-      lastModified: currentDate,
-      changeFrequency: 'monthly' as const,
-      priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/tour/wildlife-safari-package`,
-      lastModified: currentDate,
-      changeFrequency: 'monthly' as const,
-      priority: 0.7,
-    },
-    {
-      url: `${baseUrl}/tour/honeymoon-special`,
-      lastModified: currentDate,
-      changeFrequency: 'monthly' as const,
-      priority: 0.7,
-    },
-  ];
-
-  const dynamicSpecialExcursionRoutes = [
-    {
-      url: `${baseUrl}/special-excursion/whale-watching`,
-      lastModified: currentDate,
-      changeFrequency: 'monthly' as const,
-      priority: 0.6,
-    },
-    {
-      url: `${baseUrl}/special-excursion/safari-yala`,
-      lastModified: currentDate,
-      changeFrequency: 'monthly' as const,
-      priority: 0.6,
-    },
-    {
-      url: `${baseUrl}/special-excursion/tea-plantation-tour`,
-      lastModified: currentDate,
-      changeFrequency: 'monthly' as const,
-      priority: 0.6,
-    },
-  ];
+  // Fetch dynamic content from API
+  const dynamicBlogRoutes = await fetchBlogRoutes(baseUrl);
+  const dynamicTourRoutes = await fetchTourRoutes(baseUrl);
+  const dynamicSpecialExcursionRoutes = await fetchSpecialExcursionRoutes(baseUrl);
 
   // Combine all routes
   return [

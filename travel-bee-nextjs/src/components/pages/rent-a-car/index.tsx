@@ -3,6 +3,7 @@ import React, { useState, useEffect } from 'react';
 import Link from 'next/link';
 import Button from '@/components/common/Button';
 import Breadcrumb from '@/components/common/Breadcrumb';
+import CarCard from '@/components/cars/CarCard';
 
 export const CarRentals = () => {
   const [cars, setCars] = useState([]);
@@ -184,7 +185,7 @@ export const CarRentals = () => {
               <div className="col-span-2 md:col-span-1 flex items-center space-x-2">
                 <div className="flex-1">
                   <label htmlFor="minPrice" className="block text-sm font-medium text-gray-700 mb-1">
-                    Price Range: <span className="text-primary font-semibold">${priceRange.min || 0} - ${priceRange.max || maxPrice}</span>
+                    Price Range: <span className="text-primary font-semibold">{priceRange.min || 0} - {priceRange.max || maxPrice} USD</span>
                   </label>
                   <div className="relative h-6">
                     <input
@@ -243,46 +244,17 @@ export const CarRentals = () => {
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 md:gap-6">
               {filteredCars.map(car => (
-                <div key={car.id} className="bg-white rounded-lg shadow-md overflow-hidden">
-                  <img 
-                    src={`${process.env.NEXT_PUBLIC_API_BASE_URL?.replace('/api', '') || 'https://lankatravelbee.com'}/static/uploads/${car.image_url}`}
-                    alt={car.name} 
-                    className="w-full h-40 md:h-48 object-cover"
-                  />
-                  <div className="p-4 md:p-6">
-                    <div className="flex justify-between items-start">
-                      <h3 className="text-lg md:text-xl font-bold">{car.name}</h3>
-                      <span className="bg-secondary/20 text-primary text-xs font-medium px-2 py-0.5 rounded">
-                        {car.category}
-                      </span>
-                    </div>
-                    <div className="mt-2 text-xs md:text-sm text-gray-600">
-                      <div className="flex items-center mb-1">
-                        <svg className="w-3 h-3 md:w-4 md:h-4 mr-1 text-primary" fill="currentColor" viewBox="0 0 20 20">
-                          <path d="M8 9a2 2 0 100-4 2 2 0 000 4zm0 1a3 3 0 100-6 3 3 0 000 6z"></path>
-                          <path fillRule="evenodd" d="M8 1a7 7 0 100 14A7 7 0 008 1zM3 8a5 5 0 1110 0A5 5 0 013 8z" clipRule="evenodd"></path>
-                        </svg>
-                        {car.seats} seats
-                      </div>
-                      <div className="flex items-center">
-                        <svg className="w-3 h-3 md:w-4 md:h-4 mr-1 text-primary" fill="currentColor" viewBox="0 0 20 20">
-                          <path fillRule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clipRule="evenodd"></path>
-                        </svg>
-                        {car.transmission}
-                      </div>
-                    </div>
-                    <div className="mt-3 md:mt-4 flex justify-between items-center">
-                      <span className="text-base md:text-lg font-bold text-primary">${car.price_per_day}/day</span>
-                      <Button 
-                        href={`/request-quote?carName=${encodeURIComponent(car.name)}`} 
-                        variant="primary"
-                        className="text-xs md:text-sm py-1 md:py-2 px-2 md:px-3"
-                      >
-                        Book Now
-                      </Button>
-                    </div>
-                  </div>
-                </div>
+                <CarCard
+                  key={car.id}
+                  title={car.name}
+                  subtitle={car.category}
+                  imageUrl={`${process.env.NEXT_PUBLIC_API_BASE_URL?.replace('/api', '') || 'https://lankatravelbee.com'}/static/uploads/${car.image_url}`}
+                  linkUrl={`/car/${car.id}`}
+                  seats={car.seats}
+                  transmission={car.transmission}
+                  features={car.features || {}}
+                  isShowcase={true}
+                />
               ))}
             </div>
           )}
@@ -328,14 +300,14 @@ export const CarRentals = () => {
             <div className="space-x-3 md:space-x-4">
               <Button 
                 variant="outline-white" 
-                href="/contact"
+                to="/contact"
                 className="text-sm md:text-base py-1.5 md:py-2"
               >
                 Contact Us
               </Button>
               <Button 
                 variant="secondary" 
-                href="/car-rentals/quote"
+                to="/request-quote"
                 className="text-sm md:text-base py-1.5 md:py-2"
               >
                 Get a Free Quote

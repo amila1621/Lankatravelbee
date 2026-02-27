@@ -93,7 +93,7 @@ const WellnessProgramPage = () => {
                 </div>
                 <div className="flex border-b border-gray-200 pb-2">
                   <span className="text-gray-600 w-32">Price</span>
-                  <span className="text-gray-800 font-medium">From $120 per day</span>
+                  <span className="text-gray-800 font-medium">From 120 USD per day</span>
                 </div>
                 <div className="flex">
                   <span className="text-gray-600 w-32">Location</span>

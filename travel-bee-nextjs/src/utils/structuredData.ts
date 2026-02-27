@@ -140,16 +140,6 @@ export function generateTourPackageSchema(tourPackage: TourPackage): string {
     "description": tourPackage.description,
     "image": tourPackage.image,
     "url": `https://lankatravelbee.com/tour/${tourPackage.id}`,
-    "offers": {
-      "@type": "Offer",
-      "price": tourPackage.price.amount,
-      "priceCurrency": tourPackage.price.currency,
-      "availability": "https://schema.org/InStock",
-      "validFrom": new Date().toISOString(),
-      "seller": {
-        "@id": "https://lankatravelbee.com#organization"
-      }
-    },
     "provider": {
       "@id": "https://lankatravelbee.com#organization"
     },
@@ -401,9 +391,11 @@ export function generatePageSchema(pageType: string, data?: Record<string, unkno
     case 'homepage':
       return `[${generateOrganizationSchema()},${generateWebsiteSchema()},${generateLocalBusinessSchema()}]`;
     case 'tour':
-      return `[${generateOrganizationSchema()},${generateTourPackageSchema(data)}]`;
+      if (!data) throw new Error('Tour data is required for tour schema');
+      return `[${generateOrganizationSchema()},${generateTourPackageSchema(data as unknown as TourPackage)}]`;
     case 'blog':
-      return `[${generateOrganizationSchema()},${generateArticleSchema(data)}]`;
+      if (!data) throw new Error('Blog data is required for blog schema');
+      return `[${generateOrganizationSchema()},${generateArticleSchema(data as unknown as BlogPost)}]`;
     case 'car-rentals':
       return `[${generateOrganizationSchema()},${generateCarRentalSchema()}]`;
     case 'about':

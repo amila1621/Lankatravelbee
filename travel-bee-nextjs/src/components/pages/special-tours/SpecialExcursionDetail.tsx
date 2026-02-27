@@ -185,7 +185,7 @@ const SpecialExcursionDetail = ({ params }: { params: { slug: string } }) => {
               {excursion.price && excursion.price > 0 && (
                 <div className="flex items-center gap-2 bg-white/10 backdrop-blur-sm px-4 py-2 rounded-full">
                   <Star className="h-4 w-4" />
-                  <span>From ${excursion.price}</span>
+                  <span>From {excursion.price} USD</span>
                 </div>
               )}
               {/* Always show special excursion badge */}
@@ -321,7 +321,7 @@ const SpecialExcursionDetail = ({ params }: { params: { slug: string } }) => {
                       {excursion.price && excursion.price > 0 && (
                         <div className="flex items-center gap-3">
                           <Star className="h-5 w-5 text-blue-600" />
-                          <span className="text-gray-700">Starting from: ${excursion.price}</span>
+                          <span className="text-gray-700">Starting from: {excursion.price} USD</span>
                         </div>
                       )}
                       {/* Always show experience type */}

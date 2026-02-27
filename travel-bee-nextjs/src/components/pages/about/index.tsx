@@ -61,16 +61,6 @@ const AboutPage = () => {
               the true essence of Sri Lanka.
             </p>
 
-            <div className="my-12 rounded-2xl overflow-hidden hover:shadow-2xl transition-shadow duration-300">
-              <img 
-                src="/images/about-us.avif" 
-                alt="Lanka Travel Bee Team"
-                className="w-full h-auto object-cover rounded-2xl transform hover:scale-105 transition-transform duration-300"
-                onError={(e) => {
-                  (e.target as HTMLImageElement).src = '/images/default_tour_image.jpg';
-                }}
-              />
-            </div>
 
             <h2 className="text-3xl font-semibold mb-6 text-gray-800">What Sets Us Apart</h2>
             <div className="grid md:grid-cols-2 gap-6 mb-8">

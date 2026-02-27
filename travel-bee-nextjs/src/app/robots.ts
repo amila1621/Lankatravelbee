@@ -23,7 +23,10 @@ export default function robots(): MetadataRoute.Robots {
           '/private/',
           '/tmp/',
           '/api/',
-          '/*?*', // Query parameters
+          '/*?utm_*', // UTM tracking parameters
+          '/*?sessionid*', // Session parameters
+          '/*?token*', // Authentication tokens
+          '/*?debug*', // Debug parameters
           '/feed/',
           '/cgi-bin/',
           '/maintenance',
