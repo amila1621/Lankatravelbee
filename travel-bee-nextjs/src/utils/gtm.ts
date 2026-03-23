@@ -78,6 +78,13 @@ export const trackCarRentalInteraction = (carId, carName, action) => {
   });
 };
 
+export const trackCarCategoryView = (categorySlug: string, carCount: number) => {
+  pushEvent('car_category_view', {
+    category_slug: categorySlug,
+    car_count: carCount
+  });
+};
+
 export default {
   pushEvent,
   trackPageView,
