@@ -145,11 +145,12 @@ export class ThirdPartyScriptManager {
   initializeOptimizedLoading() {
     // Load GTM on user interaction or after 3 seconds
     this.loadOnInteraction(() => {
-      this.loadGoogleTagManager('GTM-XXXXXXX');
+      this.loadGoogleTagManager('GTM-TLB8N8FN');
     });
 
     // Load GA after initial page load
-    this.loadGoogleAnalytics('GA-XXXXXXX');
+    // GA4 is managed via GTM-TLB8N8FN — remove standalone GA load to avoid duplicate tracking
+    // this.loadGoogleAnalytics('GA-XXXXXXX');
 
     // Load Facebook Pixel on scroll or after 4 seconds
     let hasScrolled = false;
