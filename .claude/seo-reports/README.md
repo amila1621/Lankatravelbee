@@ -41,7 +41,7 @@ Status: COMPLETED
 |---|---|---|---|---|
 | P1-01 | Canonical URLs (all pages) + meta titles | 2026-06-05 | P1-01-canonical-urls-2026-06-05.md | DONE ✅ |
 | P1-02 | robots.txt JS/CSS block removed | 2026-06-05 | P1-02-robots-txt-2026-06-05.md | DONE ✅ |
-| P1-03 | Cloudflare HTTPS + www redirect | — | — | OWNER ACTION NEEDED ⚠️ |
+| P1-03 | Cloudflare HTTPS + www redirect | 2026-06-05 | P1-03-cloudflare-redirects-2026-06-05.md | DONE ✅ |
 | P1-04 | Fake schema data flagged with TODOs | 2026-06-05 | P1-04-fake-schema-data-2026-06-05.md | DONE — OWNER REPLACE TODOS ⚠️ |
 | P1-05 | Blog SSR conversion | — | — | PENDING |
 | P1-06 | Sitemap — fake dates fixed, stale file deleted | 2026-06-05 | P1-06-sitemap-fix-2026-06-05.md | DONE ✅ |
