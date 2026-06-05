@@ -540,51 +540,6 @@ def send_quote_notification_email(data):
         # Don't raise the exception, as we don't want the API call to fail if email sending fails
         return False
 
-# Add a test endpoint for mail functionality
-@api.route('/test-mail', methods=['GET'])
-def test_mail():
-    """Test endpoint for mail functionality"""
-    try:
-        # Create test data
-        test_data = {
-            'first_name': 'Test',
-            'last_name': 'User',
-            'email': 'test@example.com',
-            'phone': '1234567890',
-            'country': 'Test Country',
-            'num_adults': 2,
-            'num_children': 1,
-            'date_from': '2023-08-01',
-            'date_to': '2023-08-10',
-            'message': 'This is a test message from the mail test endpoint',
-            'car_name': 'Test Car',
-            'tour_name': 'Test Tour'
-        }
-        
-        # Send test email
-        success = send_quote_notification_email(test_data)
-        
-        if success:
-            return jsonify({
-                'success': True,
-                'message': 'Test email sent successfully'
-            })
-        else:
-            return jsonify({
-                'success': False,
-                'message': 'Failed to send test email. Check server logs for details.'
-            }), 500
-            
-    except Exception as e:
-        import traceback
-        logger.error(f"Error in test_mail: {str(e)}")
-        logger.error(traceback.format_exc())
-        return jsonify({
-            'error': 'Internal server error',
-            'message': str(e),
-            'success': False
-        }), 500
-
 # Keep the existing function for backward compatibility
 @api.route('/request-quote', methods=['POST'])
 def request_quote():
