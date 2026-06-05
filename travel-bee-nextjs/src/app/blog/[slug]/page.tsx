@@ -7,10 +7,13 @@ interface Props {
 
 export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug } = await params;
-  
+
   return {
     title: `${slug.replace(/-/g, ' ')} - Lanka Travel Bee Blog`,
     description: `Read our blog post about ${slug.replace(/-/g, ' ')}. Travel insights and tips for Sri Lanka.`,
+    alternates: {
+      canonical: `https://lankatravelbee.com/blog/${slug}`,
+    },
   };
 }
 

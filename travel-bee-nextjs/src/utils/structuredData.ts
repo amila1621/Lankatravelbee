@@ -62,14 +62,14 @@ export function generateOrganizationSchema(): string {
     url: "https://lankatravelbee.com",
     logo: "https://lankatravelbee.com/assets/images/logo.png",
     address: {
-      streetAddress: "123 Travel Street",
-      addressLocality: "Colombo",
+      streetAddress: "Lanka Travel Bee No. 68/A, St. Mary's Road",
+      addressLocality: "Pallansena North, Kochchikade, Negombo",
       addressRegion: "Western Province",
-      postalCode: "00100",
+      postalCode: "11540",
       addressCountry: "Sri Lanka"
     },
     contactPoint: {
-      telephone: "+94-11-234-5678",
+      telephone: "+94774087251",
       email: "info@lankatravelbee.com",
       contactType: "Customer Service"
     },
@@ -225,20 +225,20 @@ export function generateLocalBusinessSchema(): string {
     "name": "Lanka Travel Bee",
     "description": "Professional travel agency specializing in Sri Lankan tours and car rental services",
     "url": "https://lankatravelbee.com",
-    "telephone": "+94-11-234-5678",
+    "telephone": "+94774087251",
     "email": "info@lankatravelbee.com",
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": "123 Travel Street",
-      "addressLocality": "Colombo",
+      "streetAddress": "Lanka Travel Bee No. 68/A, St. Mary's Road",
+      "addressLocality": "Pallansena North, Kochchikade, Negombo",
       "addressRegion": "Western Province",
-      "postalCode": "00100",
+      "postalCode": "11540",
       "addressCountry": "LK"
     },
     "geo": {
       "@type": "GeoCoordinates",
-      "latitude": "6.9271",
-      "longitude": "79.8612"
+      "latitude": "7.2008",
+      "longitude": "79.8380"
     },
     "openingHours": [
       "Mo-Fr 09:00-18:00",

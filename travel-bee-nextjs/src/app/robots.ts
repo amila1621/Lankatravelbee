@@ -31,9 +31,7 @@ export default function robots(): MetadataRoute.Robots {
           '/cgi-bin/',
           '/maintenance',
           '/*.pdf$',
-          '/*.js$',
-          '/*.css$',
-          '/thank-you', // Don't index thank you pages
+          '/thank-you',
         ],
         crawlDelay: 1,
       },

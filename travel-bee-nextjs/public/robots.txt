@@ -21,8 +21,6 @@ Disallow: */feed/
 Disallow: /cgi-bin/
 Disallow: /maintenance
 Disallow: /*.pdf$
-Disallow: /*.js$
-Disallow: /*.css$
 
 # Crawl delays for specific bots
 User-agent: Googlebot

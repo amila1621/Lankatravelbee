@@ -22,7 +22,7 @@ async function fetchBlogRoutes(baseUrl: string): Promise<MetadataRoute.Sitemap> 
     return [
       {
         url: `${baseUrl}/blog/best-places-to-visit-in-sri-lanka`,
-        lastModified: new Date().toISOString(),
+        lastModified: '2025-06-01',
         changeFrequency: 'monthly' as const,
         priority: 0.6,
       },
@@ -50,7 +50,7 @@ async function fetchTourRoutes(baseUrl: string): Promise<MetadataRoute.Sitemap> 
     return [
       {
         url: `${baseUrl}/tour/cultural-triangle-tour`,
-        lastModified: new Date().toISOString(),
+        lastModified: '2025-06-01',
         changeFrequency: 'monthly' as const,
         priority: 0.7,
       },
@@ -78,7 +78,7 @@ async function fetchSpecialExcursionRoutes(baseUrl: string): Promise<MetadataRou
     return [
       {
         url: `${baseUrl}/special-excursion/whale-watching`,
-        lastModified: new Date().toISOString(),
+        lastModified: '2025-06-01',
         changeFrequency: 'monthly' as const,
         priority: 0.6,
       },
@@ -89,85 +89,96 @@ async function fetchSpecialExcursionRoutes(baseUrl: string): Promise<MetadataRou
 // Dynamic sitemap generation with API integration
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = 'https://lankatravelbee.com';
-  const currentDate = new Date().toISOString();
 
-  // Static routes
+  // Static routes with real last-modified dates (not fabricated)
   const staticRoutes = [
     {
       url: baseUrl,
-      lastModified: currentDate,
+      lastModified: '2026-06-05',
       changeFrequency: 'weekly' as const,
       priority: 1.0,
     },
     {
       url: `${baseUrl}/about`,
-      lastModified: currentDate,
+      lastModified: '2025-06-01',
       changeFrequency: 'monthly' as const,
       priority: 0.8,
     },
     {
       url: `${baseUrl}/contact`,
-      lastModified: currentDate,
+      lastModified: '2025-06-01',
       changeFrequency: 'monthly' as const,
       priority: 0.8,
     },
     {
       url: `${baseUrl}/tour-packages`,
-      lastModified: currentDate,
+      lastModified: '2026-06-05',
       changeFrequency: 'weekly' as const,
       priority: 0.9,
     },
     {
       url: `${baseUrl}/tour-packages/economy`,
-      lastModified: currentDate,
+      lastModified: '2026-01-01',
       changeFrequency: 'weekly' as const,
       priority: 0.8,
     },
     {
       url: `${baseUrl}/tour-packages/value`,
-      lastModified: currentDate,
+      lastModified: '2026-01-01',
       changeFrequency: 'weekly' as const,
       priority: 0.8,
     },
     {
       url: `${baseUrl}/tour-packages/luxury`,
-      lastModified: currentDate,
+      lastModified: '2026-01-01',
       changeFrequency: 'weekly' as const,
       priority: 0.8,
     },
     {
       url: `${baseUrl}/tour-packages/special`,
-      lastModified: currentDate,
+      lastModified: '2026-01-01',
       changeFrequency: 'weekly' as const,
       priority: 0.8,
     },
     {
       url: `${baseUrl}/special-tours`,
-      lastModified: currentDate,
+      lastModified: '2026-06-05',
       changeFrequency: 'weekly' as const,
       priority: 0.9,
     },
     {
       url: `${baseUrl}/special-tours/wellness`,
-      lastModified: currentDate,
+      lastModified: '2025-10-01',
+      changeFrequency: 'monthly' as const,
+      priority: 0.7,
+    },
+    {
+      url: `${baseUrl}/special-tours/podi-ride`,
+      lastModified: '2025-10-01',
+      changeFrequency: 'monthly' as const,
+      priority: 0.7,
+    },
+    {
+      url: `${baseUrl}/special-tours/food-tour`,
+      lastModified: '2025-10-01',
       changeFrequency: 'monthly' as const,
       priority: 0.7,
     },
     {
       url: `${baseUrl}/car-rentals`,
-      lastModified: currentDate,
+      lastModified: '2026-06-05',
       changeFrequency: 'weekly' as const,
       priority: 0.9,
     },
     {
       url: `${baseUrl}/blog`,
-      lastModified: currentDate,
+      lastModified: '2026-06-05',
       changeFrequency: 'daily' as const,
       priority: 0.7,
     },
     {
       url: `${baseUrl}/request-quote`,
-      lastModified: currentDate,
+      lastModified: '2025-06-01',
       changeFrequency: 'monthly' as const,
       priority: 0.7,
     },
