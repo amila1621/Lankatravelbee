@@ -1,13 +1,12 @@
 import { Metadata } from 'next';
+import { generateSEOMetadata } from '@/components/common/SEOHead';
 import EconomyTours from '@/components/pages/tour-packages/economy';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = generateSEOMetadata({
   title: 'Budget & Economy Tour Packages Sri Lanka | Affordable Travel - Lanka Travel Bee',
   description: 'Affordable Sri Lanka tour packages covering all the highlights on a budget. Guesthouses, shared guides, and flexible itineraries from Lanka Travel Bee.',
-  alternates: {
-    canonical: 'https://lankatravelbee.com/tour-packages/economy',
-  },
-};
+  url: 'https://lankatravelbee.com/tour-packages/economy',
+});
 
 export default function EconomyToursPage() {
   return (

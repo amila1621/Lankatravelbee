@@ -70,7 +70,7 @@ export function generateOrganizationSchema(): string {
       addressLocality: "Pallansena North, Kochchikade, Negombo",
       addressRegion: "Western Province",
       postalCode: "11540",
-      addressCountry: "Sri Lanka"
+      addressCountry: "LK"
     },
     contactPoint: {
       telephone: "+94774087251",
@@ -125,14 +125,6 @@ export function generateWebsiteSchema(): string {
     "description": "Discover Sri Lanka with Lanka Travel Bee! Personalized tour packages and reliable car rental services.",
     "publisher": {
       "@id": "https://lankatravelbee.com#organization"
-    },
-    "potentialAction": {
-      "@type": "SearchAction",
-      "target": {
-        "@type": "EntryPoint",
-        "urlTemplate": "https://lankatravelbee.com/search?q={search_term_string}"
-      },
-      "query-input": "required name=search_term_string"
     }
   };
 

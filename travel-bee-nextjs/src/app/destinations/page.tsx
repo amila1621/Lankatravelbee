@@ -1,19 +1,12 @@
 import { Metadata } from 'next';
+import { generateSEOMetadata } from '@/components/common/SEOHead';
 import Link from 'next/link';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = generateSEOMetadata({
   title: 'Sri Lanka Destinations Guide | Best Places to Visit in Sri Lanka',
   description: 'Explore Sri Lanka\'s best destinations: Sigiriya, Ella, Yala, Galle Fort, Kandy, and Arugam Bay. Expert guides and tours from Lanka Travel Bee, Negombo.',
-  alternates: {
-    canonical: 'https://lankatravelbee.com/destinations',
-  },
-  openGraph: {
-    title: 'Sri Lanka Destinations Guide | Best Places to Visit',
-    description: 'Explore Sri Lanka\'s most iconic destinations with expert guides from Lanka Travel Bee.',
-    url: 'https://lankatravelbee.com/destinations',
-    type: 'website',
-  },
-};
+  url: 'https://lankatravelbee.com/destinations',
+});
 
 const destinations = [
   {

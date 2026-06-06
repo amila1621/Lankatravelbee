@@ -38,7 +38,13 @@ async function fetchBlogImages(): Promise<{ slug: string; title: string; feature
 }
 
 function escapeXml(str: string): string {
-  return str
+  const unescaped = str
+    .replace(/&amp;/g, '&')
+    .replace(/&lt;/g, '<')
+    .replace(/&gt;/g, '>')
+    .replace(/&quot;/g, '"')
+    .replace(/&apos;/g, "'");
+  return unescaped
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')

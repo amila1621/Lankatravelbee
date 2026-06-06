@@ -3,6 +3,13 @@ import React, { useState } from 'react';
 import Link from 'next/link';
 import { logoImage, logoTransparent } from '../common/LogoAssets';
 
+const SOCIAL_URLS: Record<string, string> = {
+  facebook: 'https://www.facebook.com/lankatravelbee',
+  instagram: 'https://www.instagram.com/lankatravelbee',
+  twitter: 'https://www.twitter.com/lankatravelbee',
+  youtube: 'https://www.youtube.com/lankatravelbee',
+};
+
 const Footer = () => {
   const currentYear = new Date().getFullYear();
   const [email, setEmail] = useState('');
@@ -120,9 +127,11 @@ const Footer = () => {
             </p>
             <div className="flex space-x-4 mb-6">
               {['facebook', 'instagram', 'twitter', 'youtube'].map(platform => (
-                <a 
-                  key={platform} 
-                  href="#" 
+                <a
+                  key={platform}
+                  href={SOCIAL_URLS[platform] || '#'}
+                  target="_blank"
+                  rel="noopener noreferrer"
                   className="bg-gray-800/50 hover:bg-[var(--primary-color)] transition-colors p-2.5 rounded-full text-gray-300 hover:text-white"
                   aria-label={platform}
                 >

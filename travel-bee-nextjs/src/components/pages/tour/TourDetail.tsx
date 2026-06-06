@@ -8,7 +8,46 @@ import Breadcrumb from '@/components/common/Breadcrumb';
 import { getImageUrl, generateTourSchema, generateFaqSchema } from '@/utils/tourHelpers';
 import { trackTourInteraction } from '@/utils/gtm';
 
-const TourDetail = () => {
+export interface TourFAQ {
+  question: string;
+  answer: string;
+}
+
+export interface Tour {
+  id: string;
+  title: string;
+  subtitle?: string;
+  description: string;
+  image?: string;
+  images?: string[];
+  duration?: string;
+  price?: number;
+  category?: string;
+  subcategory?: string;
+  itinerary?: string;
+  inclusions?: string;
+  exclusions?: string;
+  additional_info?: string;
+  days?: string[];
+  slug?: string;
+}
+
+const DEFAULT_FAQS: TourFAQ[] = [
+  {
+    question: "What is included in this Sri Lanka tour package?",
+    answer: "This tour package typically includes accommodation, transportation with a professional driver, entrance fees to attractions mentioned in the itinerary, and the services mentioned in the inclusions section."
+  },
+  {
+    question: "How can I book this Sri Lanka tour?",
+    answer: "You can request a free quote through our website by clicking the 'Request a Free Quote' button. Our team will get back to you within 24 hours with availability and pricing details."
+  },
+  {
+    question: "Is this tour customizable?",
+    answer: "Yes, we can customize this tour to match your preferences, budget, and schedule. Just let us know your requirements when requesting a free quote."
+  }
+];
+
+const TourDetail = ({ initialData }: { initialData?: Tour | null } = {}) => {
   const { slug } = useParams();
   const [activeSection, setActiveSection] = useState('overview');
   const [isSticky, setIsSticky] = useState(false);
@@ -18,37 +57,23 @@ const TourDetail = () => {
   const [isImageFullscreen, setIsImageFullscreen] = useState(false);
   const sectionRefs = useRef<{[key: string]: HTMLElement | null}>({});
 
-  interface FAQ {
-    question: string;
-    answer: string;
-  }
-
-  interface Tour {
-    id: string;
-    title: string;
-    subtitle?: string;
-    description: string;
-    image?: string;
-    images?: string[]; // Added for gallery
-    duration?: string;
-    price?: number;
-    category?: string;
-    subcategory?: string;
-    itinerary?: string;
-    inclusions?: string;
-    exclusions?: string;
-    additional_info?: string;
-    days?: string[];
-    slug?: string;
-  }
-
-  const [tour, setTour] = useState<Tour | null>(null);
-  const [loading, setLoading] = useState(true);
+  const [tour, setTour] = useState<Tour | null>(initialData ?? null);
+  const [loading, setLoading] = useState(initialData == null);
   const [error, setError] = useState<string | null>(null);
   const [relatedTours, setRelatedTours] = useState<Tour[]>([]);
-  const [faqs, setFaqs] = useState<FAQ[]>([]);
+  const [faqs, setFaqs] = useState<TourFAQ[]>(initialData ? DEFAULT_FAQS : []);
 
   useEffect(() => {
+    window.scrollTo(0, 0);
+
+    if (initialData) {
+      // Data was pre-fetched server-side — only load secondary data client-side
+      TourService.getFeaturedTours(3)
+        .then(data => setRelatedTours(data || []))
+        .catch(() => {});
+      return;
+    }
+
     const fetchTourData = async () => {
       try {
         setLoading(true);
@@ -57,31 +82,14 @@ const TourDetail = () => {
         console.log('Tour data received:', data);
         setTour(data);
 
-        // Fetch related tours if available
         if (data.id) {
           try {
-            // Add a function to TourService to get related tours
             const relatedData = await TourService.getFeaturedTours(3);
             setRelatedTours(relatedData || []);
           } catch (err) {
             console.error('Error fetching related tours:', err);
           }
-
-          // Set default FAQs for SEO
-          setFaqs([
-            {
-              question: "What is included in this Sri Lanka tour package?",
-              answer: `This tour package typically includes accommodation, transportation with a professional driver, entrance fees to attractions mentioned in the itinerary, and the services mentioned in the inclusions section.`
-            },
-            {
-              question: "How can I book this Sri Lanka tour?",
-              answer: "You can request a free quote through our website by clicking the 'Request a Free Quote' button. Our team will get back to you within 24 hours with availability and pricing details."
-            },
-            {
-              question: "Is this tour customizable?",
-              answer: "Yes, we can customize this tour to match your preferences, budget, and schedule. Just let us know your requirements when requesting a free quote."
-            }
-          ]);
+          setFaqs(DEFAULT_FAQS);
         }
 
         setLoading(false);
@@ -102,9 +110,6 @@ const TourDetail = () => {
     };
 
     fetchTourData();
-
-    // Scroll to top when component mounts or slug changes
-    window.scrollTo(0, 0);
   }, [slug]);
 
   // Track tour view in a separate effect that runs after tour is loaded
@@ -235,7 +240,7 @@ const TourDetail = () => {
   ].filter(Boolean) as { id: string; label: string }[];
 
   // Generate schema markup for SEO
-  const schemaTour = generateTourSchema(tour);
+  const schemaTour = generateTourSchema({ ...tour, slug: slug as string });
   const schemaFAQ = generateFaqSchema(faqs);
 
   return (

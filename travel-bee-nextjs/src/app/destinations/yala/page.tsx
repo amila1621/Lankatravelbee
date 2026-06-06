@@ -1,19 +1,13 @@
 import { Metadata } from 'next';
+import { generateSEOMetadata } from '@/components/common/SEOHead';
 import Link from 'next/link';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = generateSEOMetadata({
   title: 'Yala National Park Guide | Sri Lanka Safari | Lanka Travel Bee',
   description: 'Complete guide to Yala National Park. Leopard safaris, elephant herds, sloth bears, and 200+ bird species. Safari tips and tours from Negombo.',
-  alternates: {
-    canonical: 'https://lankatravelbee.com/destinations/yala',
-  },
-  openGraph: {
-    title: 'Yala National Park Guide | Sri Lanka\'s Premier Safari Destination',
-    description: 'Everything you need to know about visiting Yala — home to the world\'s highest density of leopards and hundreds of elephants.',
-    url: 'https://lankatravelbee.com/destinations/yala',
-    type: 'article',
-  },
-};
+  url: 'https://lankatravelbee.com/destinations/yala',
+  type: 'article',
+});
 
 const faqSchema = {
   '@context': 'https://schema.org',

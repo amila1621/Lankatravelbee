@@ -1,19 +1,13 @@
 import { Metadata } from 'next';
+import { generateSEOMetadata } from '@/components/common/SEOHead';
 import Link from 'next/link';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = generateSEOMetadata({
   title: 'Ella Travel Guide | Sri Lanka Mountain Village | Lanka Travel Bee',
   description: 'Complete guide to Ella, Sri Lanka. Nine Arch Bridge, Little Adam\'s Peak, Ella Rock, Ravana Falls, and tea estates. Hikes and tours from Negombo.',
-  alternates: {
-    canonical: 'https://lankatravelbee.com/destinations/ella',
-  },
-  openGraph: {
-    title: "Ella Travel Guide | Sri Lanka's Mountain Escape",
-    description: 'Everything you need to know about visiting Ella — the cool mountain village surrounded by tea estates, waterfalls, and jungle-covered peaks.',
-    url: 'https://lankatravelbee.com/destinations/ella',
-    type: 'article',
-  },
-};
+  url: 'https://lankatravelbee.com/destinations/ella',
+  type: 'article',
+});
 
 const faqSchema = {
   '@context': 'https://schema.org',

@@ -64,6 +64,19 @@ export const getImageUrl = (image) => {
 const safeJsonLd = (obj: object): string =>
   JSON.stringify(obj).replace(/<\//g, '<\\/');
 
+const getTouristType = (tour: { title?: string }): string[] => {
+  const t = (tour.title || '').toLowerCase();
+  const types: string[] = [];
+  if (t.includes('luxury')) types.push('Luxury');
+  if (t.includes('wildlife') || t.includes('safari') || t.includes('yala')) types.push('Wildlife');
+  if (t.includes('honeymoon') || t.includes('romantic')) types.push('Honeymoon');
+  if (t.includes('family')) types.push('Family');
+  if (t.includes('adventure')) types.push('Adventure');
+  if (t.includes('cultural') || t.includes('heritage') || t.includes('temple') || t.includes('ancient')) types.push('Cultural');
+  if (t.includes('beach') || t.includes('coast') || t.includes('surf')) types.push('Sightseeing');
+  return types.length ? types.slice(0, 3) : ['Sightseeing', 'Cultural'];
+};
+
 export const generateTourSchema = (tour, baseUrl = 'https://lankatravelbee.com') => {
   if (!tour) return '';
   
@@ -80,14 +93,16 @@ export const generateTourSchema = (tour, baseUrl = 'https://lankatravelbee.com')
     "description": tour.description?.replace(/<\/?[^>]+(>|$)/g, "") || `${tour.title} - Sri Lanka tour package and Rent a car with Driver by Lanka Travel Bee`,
     "url": `${baseUrl}/tour/${tour.slug || tour.id}`,
     "image": imageUrl,
-    "touristType": ["Sightseeing", "Adventure", "Cultural", "Wildlife", "Heritage", "Honeymoon", "Family", "Luxury", "Value", "Economy", "Beach", "Wellness", "Food", "Car Rental"],
-    "offers": {
-      "@type": "Offer",
-      "price": tour.price || "",
-      "priceCurrency": "USD",
-      "availability": "https://schema.org/InStock",
-      "priceValidUntil": new Date(new Date().setFullYear(new Date().getFullYear() + 1)).toISOString().split('T')[0]
-    },
+    "touristType": getTouristType(tour),
+    ...(tour.price ? {
+      "offers": {
+        "@type": "Offer",
+        "price": String(tour.price),
+        "priceCurrency": "USD",
+        "availability": "https://schema.org/InStock",
+        "priceValidUntil": new Date(new Date().setFullYear(new Date().getFullYear() + 1)).toISOString().split('T')[0]
+      }
+    } : {}),
     "provider": {
       "@type": "TravelAgency",
       "name": "Lanka Travel Bee",

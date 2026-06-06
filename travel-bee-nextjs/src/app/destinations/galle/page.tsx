@@ -1,19 +1,13 @@
 import { Metadata } from 'next';
+import { generateSEOMetadata } from '@/components/common/SEOHead';
 import Link from 'next/link';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = generateSEOMetadata({
   title: 'Galle Travel Guide | Dutch Colonial Fort | Lanka Travel Bee',
   description: 'Complete guide to Galle, Sri Lanka. Explore the UNESCO-listed Dutch Fort, colonial ramparts, boutique galleries, and southern beaches. Tours from Negombo.',
-  alternates: {
-    canonical: 'https://lankatravelbee.com/destinations/galle',
-  },
-  openGraph: {
-    title: "Galle Travel Guide | Sri Lanka's Colonial Fort City",
-    description: 'Everything you need to know about visiting Galle Fort — the best-preserved colonial sea fort in Asia.',
-    url: 'https://lankatravelbee.com/destinations/galle',
-    type: 'article',
-  },
-};
+  url: 'https://lankatravelbee.com/destinations/galle',
+  type: 'article',
+});
 
 const faqSchema = {
   '@context': 'https://schema.org',

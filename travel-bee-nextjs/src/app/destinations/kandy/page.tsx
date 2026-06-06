@@ -1,19 +1,13 @@
 import { Metadata } from 'next';
+import { generateSEOMetadata } from '@/components/common/SEOHead';
 import Link from 'next/link';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = generateSEOMetadata({
   title: 'Kandy Travel Guide | Temple of the Tooth | Lanka Travel Bee',
   description: 'Complete guide to Kandy. Temple of the Sacred Tooth Relic, Peradeniya Gardens, Esala Perahera, and Kandy Lake. Cultural tours from Negombo.',
-  alternates: {
-    canonical: 'https://lankatravelbee.com/destinations/kandy',
-  },
-  openGraph: {
-    title: "Kandy Travel Guide | Sri Lanka's Sacred Cultural Capital",
-    description: 'Everything you need to know about visiting Kandy — Sri Lanka\'s last royal capital and home of the Sacred Tooth Relic.',
-    url: 'https://lankatravelbee.com/destinations/kandy',
-    type: 'article',
-  },
-};
+  url: 'https://lankatravelbee.com/destinations/kandy',
+  type: 'article',
+});
 
 const faqSchema = {
   '@context': 'https://schema.org',

@@ -64,8 +64,8 @@ export const metadata: Metadata = {
     "apple-mobile-web-app-status-bar-style": "default",
     "apple-mobile-web-app-title": "Lanka Travel Bee",
     "mobile-web-app-capable": "yes",
-    "theme-color": "#2563eb",
-    "msapplication-TileColor": "#2563eb",
+    "theme-color": "#5b8e2d",
+    "msapplication-TileColor": "#5b8e2d",
   },
 };
 

@@ -1,19 +1,13 @@
 import { Metadata } from 'next';
+import { generateSEOMetadata } from '@/components/common/SEOHead';
 import Link from 'next/link';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = generateSEOMetadata({
   title: 'Arugam Bay Travel Guide | Sri Lanka Surf | Lanka Travel Bee',
   description: 'Complete guide to Arugam Bay. Pottuvil Point surf, Kumana safari, Whiskey Point, and east coast beaches. Best time to visit and tours from Negombo.',
-  alternates: {
-    canonical: 'https://lankatravelbee.com/destinations/arugam-bay',
-  },
-  openGraph: {
-    title: 'Arugam Bay Travel Guide | Asia\'s Best Surf Point Break',
-    description: 'Everything you need to know about Arugam Bay — Sri Lanka\'s world-famous surf village on the east coast.',
-    url: 'https://lankatravelbee.com/destinations/arugam-bay',
-    type: 'article',
-  },
-};
+  url: 'https://lankatravelbee.com/destinations/arugam-bay',
+  type: 'article',
+});
 
 const faqSchema = {
   '@context': 'https://schema.org',

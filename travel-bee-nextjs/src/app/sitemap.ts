@@ -18,15 +18,7 @@ async function fetchBlogRoutes(baseUrl: string): Promise<MetadataRoute.Sitemap> 
     }));
   } catch (error) {
     console.warn('Failed to fetch blog routes for sitemap:', error);
-    // Fallback to static routes
-    return [
-      {
-        url: `${baseUrl}/blog/best-places-to-visit-in-sri-lanka`,
-        lastModified: '2025-06-01',
-        changeFrequency: 'monthly' as const,
-        priority: 0.6,
-      },
-    ];
+    return [];
   }
 }
 

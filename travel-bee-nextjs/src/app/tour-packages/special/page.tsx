@@ -1,13 +1,12 @@
 import { Metadata } from 'next';
+import { generateSEOMetadata } from '@/components/common/SEOHead';
 import SpecialTours from '@/components/pages/tour-packages/special';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = generateSEOMetadata({
   title: 'Special Tour Packages Sri Lanka | Unique Curated Experiences - Lanka Travel Bee',
   description: 'Unique Sri Lanka tour packages for wildlife, wellness, honeymoons, and cultural immersion. Special interest itineraries from Lanka Travel Bee, Negombo.',
-  alternates: {
-    canonical: 'https://lankatravelbee.com/tour-packages/special',
-  },
-};
+  url: 'https://lankatravelbee.com/tour-packages/special',
+});
 
 export default function SpecialToursPage() {
   return (

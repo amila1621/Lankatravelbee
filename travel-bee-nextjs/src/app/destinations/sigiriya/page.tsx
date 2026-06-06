@@ -1,19 +1,13 @@
 import { Metadata } from 'next';
+import { generateSEOMetadata } from '@/components/common/SEOHead';
 import Link from 'next/link';
 
-export const metadata: Metadata = {
+export const metadata: Metadata = generateSEOMetadata({
   title: 'Sigiriya Travel Guide | Sri Lanka\'s Rock Fortress | Lanka Travel Bee',
   description: 'Complete guide to Sigiriya. UNESCO rock fortress, ancient frescoes, Lion Gate, and water gardens. Best time to visit and tours from Negombo.',
-  alternates: {
-    canonical: 'https://lankatravelbee.com/destinations/sigiriya',
-  },
-  openGraph: {
-    title: 'Sigiriya Travel Guide | Sri Lanka\'s Ancient Rock Fortress',
-    description: 'Everything you need to know about visiting Sigiriya — the ancient rock fortress rising 200 metres above Sri Lanka\'s cultural triangle.',
-    url: 'https://lankatravelbee.com/destinations/sigiriya',
-    type: 'article',
-  },
-};
+  url: 'https://lankatravelbee.com/destinations/sigiriya',
+  type: 'article',
+});
 
 const faqSchema = {
   '@context': 'https://schema.org',
