@@ -1,6 +1,10 @@
 // Structured Data (JSON-LD) utilities for SEO optimization
 // Following Google's guidelines for travel and tourism websites
 
+// Escapes </ sequences so serialized JSON is safe for inline script injection
+const safeJsonLd = (obj: object): string =>
+  JSON.stringify(obj, null, 2).replace(/<\//g, '<\\/');
+
 export interface Organization {
   name: string;
   description: string;
@@ -88,6 +92,11 @@ export function generateOrganizationSchema(): string {
     "@id": `${organization.url}#organization`,
     foundingDate: "2020",
     numberOfEmployees: "10-50",
+    geo: {
+      "@type": "GeoCoordinates",
+      "latitude": "7.2008",
+      "longitude": "79.8380"
+    },
     areaServed: {
       "@type": "Country",
       "name": "Sri Lanka"
@@ -102,7 +111,7 @@ export function generateOrganizationSchema(): string {
     priceRange: "$$"
   };
 
-  return JSON.stringify(schema, null, 2);
+  return safeJsonLd(schema);
 }
 
 // Website Schema (for homepage)
@@ -127,7 +136,7 @@ export function generateWebsiteSchema(): string {
     }
   };
 
-  return JSON.stringify(schema, null, 2);
+  return safeJsonLd(schema);
 }
 
 // Tour Package Schema
@@ -164,7 +173,7 @@ export function generateTourPackageSchema(tourPackage: TourPackage): string {
     }
   };
 
-  return JSON.stringify(schema, null, 2);
+  return safeJsonLd(schema);
 }
 
 // Blog Article Schema
@@ -197,7 +206,7 @@ export function generateArticleSchema(blogPost: BlogPost): string {
     "inLanguage": "en-US"
   };
 
-  return JSON.stringify(schema, null, 2);
+  return safeJsonLd(schema);
 }
 
 // Breadcrumb Schema
@@ -213,7 +222,7 @@ export function generateBreadcrumbSchema(breadcrumbs: BreadcrumbItem[]): string 
     }))
   };
 
-  return JSON.stringify(schema, null, 2);
+  return safeJsonLd(schema);
 }
 
 // Local Business Schema
@@ -229,8 +238,8 @@ export function generateLocalBusinessSchema(): string {
     "email": "info@lankatravelbee.com",
     "address": {
       "@type": "PostalAddress",
-      "streetAddress": "Lanka Travel Bee No. 68/A, St. Mary's Road",
-      "addressLocality": "Pallansena North, Kochchikade, Negombo",
+      "streetAddress": "No. 68/A, St. Mary's Road",
+      "addressLocality": "Kochchikade, Negombo",
       "addressRegion": "Western Province",
       "postalCode": "11540",
       "addressCountry": "LK"
@@ -272,16 +281,9 @@ export function generateLocalBusinessSchema(): string {
         }
       ]
     },
-    "aggregateRating": {
-      "@type": "AggregateRating",
-      "ratingValue": "4.9",
-      "reviewCount": "156",
-      "bestRating": "5",
-      "worstRating": "1"
-    }
   };
 
-  return JSON.stringify(schema, null, 2);
+  return safeJsonLd(schema);
 }
 
 // FAQ Schema
@@ -299,7 +301,7 @@ export function generateFAQSchema(faqs: Array<{question: string; answer: string}
     }))
   };
 
-  return JSON.stringify(schema, null, 2);
+  return safeJsonLd(schema);
 }
 
 // Car Rental Service Schema
@@ -351,7 +353,7 @@ export function generateCarRentalSchema(): string {
     }
   };
 
-  return JSON.stringify(schema, null, 2);
+  return safeJsonLd(schema);
 }
 
 // Review Schema
@@ -382,7 +384,7 @@ export function generateReviewSchema(reviews: Array<{
     }))
   };
 
-  return JSON.stringify(schema, null, 2);
+  return safeJsonLd(schema);
 }
 
 // Combined schema generator for different page types

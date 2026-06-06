@@ -57,8 +57,16 @@ export default function robots(): MetadataRoute.Robots {
         allow: '/assets/images/',
         disallow: '/assets/images/temp/',
       },
+      // AI search crawlers — allow for AI Overviews, ChatGPT, Perplexity, Claude
+      { userAgent: 'GPTBot', allow: '/' },
+      { userAgent: 'ChatGPT-User', allow: '/' },
+      { userAgent: 'anthropic-ai', allow: '/' },
+      { userAgent: 'ClaudeBot', allow: '/' },
+      { userAgent: 'PerplexityBot', allow: '/' },
+      { userAgent: 'YouBot', allow: '/' },
+      { userAgent: 'Applebot', allow: '/' },
     ],
-    sitemap: `${baseUrl}/sitemap.xml`,
+    sitemap: [`${baseUrl}/sitemap.xml`, `${baseUrl}/image-sitemap.xml`],
     host: baseUrl,
   };
 }

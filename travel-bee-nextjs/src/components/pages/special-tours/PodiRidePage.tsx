@@ -194,7 +194,7 @@ const PodiRidePage = () => {
           {/* Tab Content */}
           <div className="mb-12">
             {/* About Tab */}
-            {activeTab === 'about' && (
+            <div className={activeTab === 'about' ? '' : 'hidden'}>
               <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
@@ -247,10 +247,10 @@ const PodiRidePage = () => {
                   </div>
                 </div>
               </motion.div>
-            )}
-            
+            </div>
+
             {/* Features Tab */}
-            {activeTab === 'features' && (
+            <div className={activeTab === 'features' ? '' : 'hidden'}>
               <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
@@ -313,10 +313,10 @@ const PodiRidePage = () => {
                   ))}
                 </div>
               </motion.div>
-            )}
-            
+            </div>
+
             {/* FAQ Tab */}
-            {activeTab === 'faq' && (
+            <div className={activeTab === 'faq' ? '' : 'hidden'}>
               <motion.div
                 initial={{ opacity: 0 }}
                 animate={{ opacity: 1 }}
@@ -367,7 +367,7 @@ const PodiRidePage = () => {
                   </div>
                 </div>
               </motion.div>
-            )}
+            </div>
           </div>
         </motion.div>
       </div>

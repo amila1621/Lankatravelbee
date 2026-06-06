@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import "./globals.css";
 import Header from "../components/layout/Header";
 import Footer from "../components/layout/footer";
-import SEOComponent from "../components/common/SEOHead";
 import Script from "next/script";
 
 export const metadata: Metadata = {
@@ -36,11 +35,6 @@ export const metadata: Metadata = {
     images: ["https://lankatravelbee.com/assets/images/og-image.jpg"],
     site: "@lankatravelbee",
     creator: "@lankatravelbee",
-  },
-
-  // Additional metadata
-  alternates: {
-    canonical: "https://lankatravelbee.com",
   },
 
   robots: {
@@ -83,7 +77,6 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
-        <SEOComponent schemaType="homepage" />
         {/* Google Tag Manager */}
         <Script id="gtm-head" strategy="afterInteractive">{`
           (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -91,6 +84,19 @@ export default function RootLayout({
           j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
           'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
           })(window,document,'script','dataLayer','GTM-TLB8N8FN');
+        `}</Script>
+        {/* Matomo */}
+        <Script id="matomo" strategy="afterInteractive">{`
+          var _paq = window._paq = window._paq || [];
+          _paq.push(['trackPageView']);
+          _paq.push(['enableLinkTracking']);
+          (function() {
+            var u="//localhost:3004/";
+            _paq.push(['setTrackerUrl', u+'matomo.php']);
+            _paq.push(['setSiteId', '1']);
+            var d=document, g=d.createElement('script'), s=d.getElementsByTagName('script')[0];
+            g.async=true; g.src=u+'matomo.js'; s.parentNode.insertBefore(g,s);
+          })();
         `}</Script>
       </head>
       <body className="antialiased">

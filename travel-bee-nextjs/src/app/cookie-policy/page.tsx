@@ -3,7 +3,7 @@ import { Metadata } from 'next';
 export const metadata: Metadata = {
   title: 'Cookie Policy - Lanka Travel Bee',
   description: 'Learn about how Lanka Travel Bee uses cookies to improve your browsing experience and provide personalized services.',
-  robots: 'index, follow',
+  alternates: { canonical: 'https://lankatravelbee.com/cookie-policy' },
 };
 
 export default function CookiePolicyPage() {

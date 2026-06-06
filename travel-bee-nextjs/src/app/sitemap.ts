@@ -12,7 +12,7 @@ async function fetchBlogRoutes(baseUrl: string): Promise<MetadataRoute.Sitemap> 
     const posts = await response.json();
     return posts.map((post: any) => ({
       url: `${baseUrl}/blog/${post.slug}`,
-      lastModified: post.updated_at || post.created_at || new Date().toISOString(),
+      lastModified: post.updated_at || post.created_at || '2025-06-01',
       changeFrequency: 'monthly' as const,
       priority: 0.6,
     }));
@@ -41,7 +41,7 @@ async function fetchTourRoutes(baseUrl: string): Promise<MetadataRoute.Sitemap> 
     const tours = await response.json();
     return tours.map((tour: any) => ({
       url: `${baseUrl}/tour/${tour.slug}`,
-      lastModified: tour.updated_at || tour.created_at || new Date().toISOString(),
+      lastModified: tour.updated_at || tour.created_at || '2025-06-01',
       changeFrequency: 'monthly' as const,
       priority: 0.7,
     }));
@@ -69,7 +69,7 @@ async function fetchSpecialExcursionRoutes(baseUrl: string): Promise<MetadataRou
     const excursions = await response.json();
     return excursions.map((excursion: any) => ({
       url: `${baseUrl}/special-excursion/${excursion.slug}`,
-      lastModified: excursion.updated_at || excursion.created_at || new Date().toISOString(),
+      lastModified: excursion.updated_at || excursion.created_at || '2025-06-01',
       changeFrequency: 'monthly' as const,
       priority: 0.6,
     }));
@@ -179,6 +179,49 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     {
       url: `${baseUrl}/request-quote`,
       lastModified: '2025-06-01',
+      changeFrequency: 'monthly' as const,
+      priority: 0.7,
+    },
+    // Destination guides — created 2026-06-05
+    {
+      url: `${baseUrl}/destinations`,
+      lastModified: '2026-06-05',
+      changeFrequency: 'monthly' as const,
+      priority: 0.8,
+    },
+    {
+      url: `${baseUrl}/destinations/sigiriya`,
+      lastModified: '2026-06-05',
+      changeFrequency: 'monthly' as const,
+      priority: 0.7,
+    },
+    {
+      url: `${baseUrl}/destinations/ella`,
+      lastModified: '2026-06-05',
+      changeFrequency: 'monthly' as const,
+      priority: 0.7,
+    },
+    {
+      url: `${baseUrl}/destinations/yala`,
+      lastModified: '2026-06-05',
+      changeFrequency: 'monthly' as const,
+      priority: 0.7,
+    },
+    {
+      url: `${baseUrl}/destinations/galle`,
+      lastModified: '2026-06-05',
+      changeFrequency: 'monthly' as const,
+      priority: 0.7,
+    },
+    {
+      url: `${baseUrl}/destinations/kandy`,
+      lastModified: '2026-06-05',
+      changeFrequency: 'monthly' as const,
+      priority: 0.7,
+    },
+    {
+      url: `${baseUrl}/destinations/arugam-bay`,
+      lastModified: '2026-06-05',
       changeFrequency: 'monthly' as const,
       priority: 0.7,
     },

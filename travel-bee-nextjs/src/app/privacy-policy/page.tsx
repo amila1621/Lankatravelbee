@@ -3,7 +3,7 @@ import { Metadata } from 'next';
 export const metadata: Metadata = {
   title: 'Privacy Policy - Lanka Travel Bee',
   description: 'Learn how Lanka Travel Bee collects, uses, and protects your personal information when you use our travel services.',
-  robots: 'index, follow',
+  alternates: { canonical: 'https://lankatravelbee.com/privacy-policy' },
 };
 
 export default function PrivacyPolicyPage() {

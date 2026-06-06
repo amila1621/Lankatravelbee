@@ -3,7 +3,7 @@ import { Metadata } from 'next';
 export const metadata: Metadata = {
   title: 'Terms & Conditions - Lanka Travel Bee',
   description: 'Read our terms and conditions for booking tour packages and travel services with Lanka Travel Bee.',
-  robots: 'index, follow',
+  alternates: { canonical: 'https://lankatravelbee.com/terms-conditions' },
 };
 
 export default function TermsConditionsPage() {

@@ -240,6 +240,18 @@ const TourDetail = () => {
 
   return (
     <>
+      {schemaTour && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: schemaTour }}
+        />
+      )}
+      {schemaFAQ && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: schemaFAQ }}
+        />
+      )}
       <div className="bg-gradient-to-r from-primary to-primary/80 text-white">
         <div className="container mx-auto px-4 py-6 md:py-8">
           <Breadcrumb

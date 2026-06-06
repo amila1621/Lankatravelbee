@@ -39,15 +39,17 @@ const AboutPage = () => {
         >
        
           <div className="bg-lime-500 rounded-2xl p-8 text-white mb-12">
-          <span className="text-xs uppercase tracking-wider font-medium bg-white/20 px-2 py-1 rounded-full inline-block mb-3">
-            SPECIAL PROGRAM
-          </span>
-          <h2 className="text-4xl md:text-5xl font-bold mb-4">About Us</h2>
+          <h1 className="text-4xl md:text-5xl font-bold mb-4">About Lanka Travel Bee</h1>
           <p className="text-xl opacity-90 max-w-2xl mb-6">
-              Welcome to Lanka Travel Bee, your trusted partner for discovering the wonders of Sri Lanka. 
-              We are passionate about showcasing the beauty, culture, and diversity of our island paradise 
-              to travelers from around the world.
+              Your trusted Sri Lanka tour operator based in Negombo. We plan personalised holidays,
+              private tours, and car hire for travellers discovering the island for the first time —
+              or the fifth.
             </p>
+            <div className="flex flex-wrap gap-4 text-sm text-white/80 mt-2">
+              <span>No. 68/A, St. Mary&apos;s Road, Kochchikade, Negombo 11540</span>
+              <span>|</span>
+              <span>+94 77 408 7251</span>
+            </div>
             </div>
 
 

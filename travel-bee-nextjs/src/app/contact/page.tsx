@@ -2,8 +2,8 @@ import { Metadata } from 'next';
 import Contact from '@/components/pages/contact';
 
 export const metadata: Metadata = {
-  title: 'Contact Lanka Travel Bee | Book Your Sri Lanka Tour',
-  description: 'Get in touch with Lanka Travel Bee for your Sri Lanka travel needs. We are here to help plan your perfect trip.',
+  title: 'Book Your Sri Lanka Tour | Contact Lanka Travel Bee',
+  description: 'Reach Lanka Travel Bee in Negombo. Call +94774087251, email us, or fill in the form to plan your Sri Lanka holiday.',
   alternates: {
     canonical: 'https://lankatravelbee.com/contact',
   },

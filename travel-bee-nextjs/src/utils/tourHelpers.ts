@@ -60,6 +60,10 @@ export const getImageUrl = (image) => {
  * @param {string} baseUrl - Base URL of the website
  * @returns {string} JSON-LD schema markup
  */
+// Prevents </script> from closing the script tag early when injected via dangerouslySetInnerHTML
+const safeJsonLd = (obj: object): string =>
+  JSON.stringify(obj).replace(/<\//g, '<\\/');
+
 export const generateTourSchema = (tour, baseUrl = 'https://lankatravelbee.com') => {
   if (!tour) return '';
   
@@ -91,7 +95,7 @@ export const generateTourSchema = (tour, baseUrl = 'https://lankatravelbee.com')
     }
   };
   
-  return JSON.stringify(schema);
+  return safeJsonLd(schema);
 };
 
 /**
@@ -115,5 +119,5 @@ export const generateFaqSchema = (faqs) => {
     }))
   };
   
-  return JSON.stringify(schema);
+  return safeJsonLd(schema);
 };
