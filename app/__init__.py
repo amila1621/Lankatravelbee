@@ -112,6 +112,11 @@ def create_app(config_class=Config):
     def utility_processor():
         return dict(generate_breadcrumbs=generate_breadcrumbs)
 
+    # Start the weekly auto-blog scheduler (once per process)
+    if not app.config.get('TESTING'):
+        from app.auto_blog.scheduler import create_scheduler
+        create_scheduler(app)
+
     logger.debug("create_app function completed")
     return app
 

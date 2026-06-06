@@ -1,0 +1,97 @@
+{% extends "admin_base.html" %}
+{% block title %}Auto Blog Queue{% endblock %}
+{% block content %}
+
+<h1>Auto Blog Queue</h1>
+<p class="text-muted">
+  Add blog post titles below. The scheduler picks one <strong>every Monday at 09:00 (Sri Lanka time)</strong>
+  and publishes it automatically. Use <em>Run Now</em> to trigger a post immediately.
+</p>
+
+<!-- Add titles form -->
+<div class="card mb-4">
+  <div class="card-header"><strong>Add Titles to Queue</strong></div>
+  <div class="card-body">
+    <form method="POST">
+      <div class="mb-3">
+        <label for="titles" class="form-label">Blog post titles (one per line)</label>
+        <textarea
+          class="form-control"
+          id="titles"
+          name="titles"
+          rows="5"
+          placeholder="Best time to visit Sri Lanka&#10;Sri Lanka 10-day itinerary&#10;Sigiriya travel guide"
+        ></textarea>
+      </div>
+      <button type="submit" class="btn btn-primary">Add to Queue</button>
+    </form>
+  </div>
+</div>
+
+<!-- Queue table -->
+<table class="table table-striped">
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>Title</th>
+      <th>Status</th>
+      <th>Added</th>
+      <th>Processed</th>
+      <th>Actions</th>
+    </tr>
+  </thead>
+  <tbody>
+    {% for item in items %}
+    <tr>
+      <td>{{ item.id }}</td>
+      <td>{{ item.title }}</td>
+      <td>
+        {% if item.status == 'pending' %}
+          <span class="badge bg-secondary">Pending</span>
+        {% elif item.status == 'processing' %}
+          <span class="badge bg-warning text-dark">Processing…</span>
+        {% elif item.status == 'published' %}
+          <span class="badge bg-success">Published</span>
+        {% elif item.status == 'failed' %}
+          <span class="badge bg-danger" title="{{ item.error_message }}">Failed</span>
+        {% endif %}
+      </td>
+      <td>{{ item.created_at.strftime('%Y-%m-%d') }}</td>
+      <td>{{ item.processed_at.strftime('%Y-%m-%d %H:%M') if item.processed_at else '—' }}</td>
+      <td>
+        {% if item.status == 'published' and item.blog %}
+          <a href="{{ url_for('admin_blueprint.edit_blog', id=item.blog_id) }}"
+             class="btn btn-sm btn-outline-primary">View Post</a>
+        {% endif %}
+
+        {% if item.status == 'pending' %}
+          <form action="{{ url_for('admin_blueprint.run_queue_item', id=item.id) }}"
+                method="POST" class="d-inline">
+            <button type="submit" class="btn btn-sm btn-success"
+                    onclick="return confirm('Start pipeline now for this title?')">
+              Run Now
+            </button>
+          </form>
+          <form action="{{ url_for('admin_blueprint.delete_queue_item', id=item.id) }}"
+                method="POST" class="d-inline">
+            <button type="submit" class="btn btn-sm btn-danger"
+                    onclick="return confirm('Remove this title from the queue?')">
+              Delete
+            </button>
+          </form>
+        {% endif %}
+
+        {% if item.status == 'failed' %}
+          <small class="text-danger d-block mt-1" style="max-width:300px">
+            {{ item.error_message[:120] if item.error_message else '' }}
+          </small>
+        {% endif %}
+      </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="6" class="text-center text-muted">Queue is empty — add some titles above.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{% endblock %}

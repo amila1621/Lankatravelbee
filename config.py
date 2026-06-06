@@ -48,6 +48,10 @@ class Config:
         'https://lankatravelbee.com'
     ]
     
+    # Auto-blog pipeline API keys
+    ANTHROPIC_API_KEY = REMOVED_SECRET'ANTHROPIC_API_KEY', '')
+    UNSPLASH_ACCESS_KEY = REMOVED_SECRET'UNSPLASH_ACCESS_KEY', '')
+
     # Flask security options
     SESSION_COOKIE_SECURE = False  # Set to True in production with HTTPS
     SESSION_COOKIE_HTTPONLY = True

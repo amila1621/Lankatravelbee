@@ -1,7 +1,7 @@
 from flask import Blueprint, render_template, redirect, url_for, flash, request, current_app, jsonify
 from flask_login import login_user, login_required, logout_user, current_user
 from urllib.parse import urlparse
-from app.models import User, Car, Tour, Booking, VehicleCategory, TourDay
+from app.models import User, Car, Tour, Booking, VehicleCategory, TourDay, BlogQueue
 from .forms import LoginForm, CarForm, TourForm, BlogForm
 from app import db, is_maintenance_mode
 from werkzeug.utils import secure_filename
@@ -917,3 +917,56 @@ def upload_image_ckeditor():
     else:
         logger.warning(f"File type not allowed: {file.filename}")
         return jsonify({'error': {'message': 'File type not allowed'}}), 400
+
+# ---------------------------------------------------------------------------
+# Auto Blog Queue
+# ---------------------------------------------------------------------------
+
+@admin_blueprint.route('/blog-queue', methods=['GET', 'POST'])
+@login_required
+def manage_blog_queue():
+    if request.method == 'POST':
+        raw = request.form.get('titles', '')
+        titles = [t.strip() for t in raw.splitlines() if t.strip()]
+        added = 0
+        for title in titles:
+            existing = BlogQueue.query.filter_by(title=title, status='pending').first()
+            if not existing:
+                db.session.add(BlogQueue(title=title))
+                added += 1
+        db.session.commit()
+        flash(f'{added} title(s) added to queue.', 'success')
+        return redirect(url_for('admin_blueprint.manage_blog_queue'))
+
+    items = BlogQueue.query.order_by(BlogQueue.created_at.desc()).all()
+    return render_template('manage_blog_queue.html', items=items)
+
+
+@admin_blueprint.route('/blog-queue/delete/<int:id>', methods=['POST'])
+@login_required
+def delete_queue_item(id):
+    item = BlogQueue.query.get_or_404(id)
+    if item.status == 'pending':
+        db.session.delete(item)
+        db.session.commit()
+        flash('Queue item removed.', 'success')
+    else:
+        flash('Only pending items can be deleted.', 'warning')
+    return redirect(url_for('admin_blueprint.manage_blog_queue'))
+
+
+@admin_blueprint.route('/blog-queue/run/<int:id>', methods=['POST'])
+@login_required
+def run_queue_item(id):
+    from threading import Thread
+    from app.auto_blog.pipeline import run_blog_pipeline
+
+    item = BlogQueue.query.get_or_404(id)
+    if item.status != 'pending':
+        flash('Only pending items can be run.', 'warning')
+        return redirect(url_for('admin_blueprint.manage_blog_queue'))
+
+    app = current_app._get_current_object()
+    Thread(target=run_blog_pipeline, args=(id, app), daemon=True).start()
+    flash(f'Pipeline started for "{item.title}". Check back in a few minutes.', 'success')
+    return redirect(url_for('admin_blueprint.manage_blog_queue'))
