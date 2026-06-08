@@ -125,6 +125,8 @@ export const CarRentals = () => {
         <div className="bg-gradient-to-r from-primary to-primary/80 text-white">
           <div className="container mx-auto rounded-lg px-4 py-8 md:py-12">
             <Breadcrumb />
+            <h1 className="text-3xl md:text-4xl font-bold mt-4">Car Hire with Driver in Sri Lanka</h1>
+            <p className="mt-2 text-lime-100 text-lg">Private driver hire, car rental with driver, and island-wide transfers — based in Negombo.</p>
           </div>
         </div>
 
@@ -248,7 +250,7 @@ export const CarRentals = () => {
                   key={car.id}
                   title={car.name}
                   subtitle={car.category}
-                  imageUrl={`${process.env.NEXT_PUBLIC_API_BASE_URL?.replace('/api', '') || 'https://lankatravelbee.com'}/static/uploads/${car.image_url}`}
+                  imageUrl={`https://lankatravelbee.com/static/uploads/${car.image_url}`}
                   linkUrl={`/car/${car.id}`}
                   seats={car.seats}
                   transmission={car.transmission}

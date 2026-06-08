@@ -82,6 +82,10 @@ const config = withPWA({
   register: true,
   skipWaiting: true,
   disable: process.env.NODE_ENV === 'development',
+  // Don't precache images — they're too large and the mass install-time fetch hurts first-visit LCP.
+  // Images are still cached at runtime via the CacheFirst rule below.
+  publicExcludes: ['!**/*.{png,jpg,jpeg,svg,webp,avif,gif,ico,zip}'],
+  buildExcludes: [/\.(png|jpg|jpeg|svg|webp|avif|gif|ico)$/i, /\/media\//],
   runtimeCaching: [
     {
       urlPattern: /^https:\/\/fonts\.googleapis\.com/,

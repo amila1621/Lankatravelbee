@@ -251,6 +251,8 @@ const TourPackages = () => {
         <div className="bg-gradient-to-r from-lime-600 to-lime-500 text-white">
           <div className="container mx-auto rounded-lg px-4 py-8 md:py-12">
             <Breadcrumb />
+            <h1 className="text-3xl md:text-4xl font-bold mt-4">Sri Lanka Holiday Packages &amp; Tour Packages</h1>
+            <p className="mt-2 text-lime-100 text-lg">Economy, value, luxury and custom Sri Lanka tours — all departing from Negombo.</p>
           </div>
         </div>
 
@@ -315,7 +317,7 @@ const TourPackages = () => {
             <h2 className="text-2xl font-bold mb-4">Can't find what you're looking for?</h2>
             <p className="mb-6">We can create a custom tour package tailored to your preferences.</p>
             <Link 
-              href="/contact-us" 
+              href="/contact" 
               className="bg-lime-600 text-white px-6 py-3 rounded-full hover:bg-lime-700 transition inline-block"
             >
               Contact Us for Custom Tours

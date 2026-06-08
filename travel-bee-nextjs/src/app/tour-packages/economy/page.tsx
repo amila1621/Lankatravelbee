@@ -3,8 +3,8 @@ import { generateSEOMetadata } from '@/components/common/SEOHead';
 import EconomyTours from '@/components/pages/tour-packages/economy';
 
 export const metadata: Metadata = generateSEOMetadata({
-  title: 'Budget & Economy Tour Packages Sri Lanka | Affordable Travel - Lanka Travel Bee',
-  description: 'Affordable Sri Lanka tour packages covering all the highlights on a budget. Guesthouses, shared guides, and flexible itineraries from Lanka Travel Bee.',
+  title: 'Budget Tour Packages Sri Lanka | Economy & Affordable Travel - Lanka Travel Bee',
+  description: 'Sri Lanka budget tour packages covering all the highlights at affordable prices. Economy guesthouses, shared guides, and flexible itineraries from Lanka Travel Bee in Negombo.',
   url: 'https://lankatravelbee.com/tour-packages/economy',
 });
 

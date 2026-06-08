@@ -40,18 +40,22 @@ export const getDuration = (title, defaultDuration) => {
 
 export const getImageUrl = (image) => {
   if (!image) return '/images/default_tour_image.jpg';
-  
+
   // If it's already a full URL, return it as is
   if (image.startsWith('http')) return image;
-  
-  // If it already has the static/uploads path, use the backend URL
+
+  // Hardcoded production URL — never use env vars for image URLs.
+  // .env.local overrides .env.production during build, which would
+  // inject localhost into production HTML (CORS/loopback errors).
+  const PRODUCTION_URL = 'https://lankatravelbee.com';
+
+  // If it already has the static/uploads path
   if (image.startsWith('/static/uploads/')) {
-    return `${process.env.NEXT_PUBLIC_API_BASE_URL?.replace('/api', '') || 'https://lankatravelbee.com'}${image}`;
+    return `${PRODUCTION_URL}${image}`;
   }
-  
-  // Otherwise prepend the backend URL with uploads path
-  const baseUrl = process.env.NEXT_PUBLIC_API_BASE_URL?.replace('/api', '') || 'https://lankatravelbee.com';
-  return `${baseUrl}/static/uploads/${image}`;
+
+  // Otherwise prepend the production URL with uploads path
+  return `${PRODUCTION_URL}/static/uploads/${image}`;
 };
 
 /**

@@ -1,7 +1,7 @@
 'use client';
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
-import { Car, Bus, Truck, ChevronLeft, ChevronRight } from 'lucide-react';
+import { CarIcon as Car, BusIcon as Bus, TruckIcon as Truck, ChevronLeftIcon as ChevronLeft, ChevronRightIcon as ChevronRight } from '@/utils/optimizedIcons';
 import { CarService } from '@/lib/car';
 import { trackCarRentalInteraction } from '@/utils/gtm';
 import CarCard from '@/components/cars/CarCard';
@@ -285,8 +285,8 @@ const CarRentalShowcase = () => {
     return {
       title: vehicle.name,
       subtitle: vehicle.category, // Make sure this is set correctly to identify 'Car' category
-      imageUrl: vehicle.image_url 
-        ? `${process.env.NEXT_PUBLIC_API_BASE_URL?.replace('/api', '') || 'https://lankatravelbee.com'}/static/uploads/${vehicle.image_url}` 
+      imageUrl: vehicle.image_url
+        ? `https://lankatravelbee.com/static/uploads/${vehicle.image_url}`
         : '/public/images/cars/car.webp',
       linkUrl: `/car-rentals/${vehicle.id}`,
       details: vehicle.description || `${vehicle.category} for comfortable travel`,

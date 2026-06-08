@@ -142,7 +142,7 @@ export const ValueTours = () => {
           <h2 className="text-2xl font-bold mb-4">Can't find what you're looking for?</h2>
           <p className="mb-6">We can create a custom tour package tailored to your preferences.</p>
           <Link 
-            href="/contact-us" 
+            href="/contact" 
             className="bg-lime-600 text-white px-6 py-3 rounded-full hover:bg-lime-700 transition inline-block"
           >
             Contact Us for Custom Tours

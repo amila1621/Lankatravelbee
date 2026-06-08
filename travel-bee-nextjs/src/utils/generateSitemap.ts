@@ -12,43 +12,42 @@ const pages = [
   // Main pages
   '',
   '/about',
-  '/services',
   '/destinations',
   '/contact',
-  
+
   // Tour packages
   '/tour-packages',
   '/tour-packages/economy',
   '/tour-packages/value',
   '/tour-packages/luxury',
   '/tour-packages/special',
-  
+
   // Special tours
   '/special-tours',
   '/special-tours/wellness',
   '/special-tours/podi-ride',
   '/special-tours/food-tour',
-  
+
   // Car rentals
   '/car-rentals',
-  '/car-rentals/quote',
-  
-  // Sri Lanka information
-  '/sri-lanka',
-  
+
+  // Destination pages
+  '/destinations/sigiriya',
+  '/destinations/ella',
+  '/destinations/yala',
+  '/destinations/galle',
+  '/destinations/kandy',
+  '/destinations/arugam-bay',
+
   // Blog and info pages
   '/blog',
-  '/terms-and-conditions',
+  '/terms-conditions',
   '/privacy-policy',
   '/cookie-policy',
-  
+
   // Request and booking pages
   '/request-quote',
-  '/request-quote/thank-you',
-  
-  // Cordelia Cruises
-  '/cordelia-cruises',
-  
+
   // Sitemap
   '/sitemap',
 ];

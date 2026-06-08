@@ -8,42 +8,42 @@ const DestinationHighlights = () => {
       name: 'Sigiriya',
       image: '/public/images/destination-sigiriya.jpg',
       description: 'Ancient rock fortress with spectacular views',
-      linkTo: '/filtered-tours?destination=sigiriya'
+      linkTo: '/destinations/sigiriya'
     },
     {
       id: 2,
       name: 'Kandy',
       image: '/public/images/destination-kandy.jpg',
       description: 'Cultural capital with the sacred Temple of the Tooth',
-      linkTo: '/filtered-tours?destination=kandy'
+      linkTo: '/destinations/kandy'
     },
     {
       id: 3,
       name: 'Yala National Park',
       image: '/public/images/destination-yala.jpg',
       description: 'Safari adventures with leopards and elephants',
-      linkTo: '/filtered-tours?destination=yala'
+      linkTo: '/destinations/yala'
     },
     {
       id: 4,
       name: 'Ella',
       image: '/public/images/destination-ella.jpg',
       description: 'Scenic hiking trails and tea plantations',
-      linkTo: '/filtered-tours?destination=ella'
+      linkTo: '/destinations/ella'
     },
     {
       id: 5,
       name: 'Mirissa',
       image: '/public/images/destination-mirissa.jpg',
       description: 'Stunning beaches and whale watching',
-      linkTo: '/filtered-tours?destination=mirissa'
+      linkTo: '/destinations'
     },
     {
       id: 6,
       name: 'Anuradhapura',
       image: '/public/images/destination-anuradhapura.jpg',
       description: 'Ancient city with sacred Buddhist sites',
-      linkTo: '/filtered-tours?destination=anuradhapura'
+      linkTo: '/destinations'
     }
   ];
 
@@ -92,7 +92,7 @@ const DestinationHighlights = () => {
         
         <div className="text-center mt-12">
           <Link
-            href="/filtered-tours"  // Fixed link to available route
+            href="/destinations"
             className="inline-block bg-blue-600 hover:bg-blue-700 text-white font-semibold py-3 px-8 rounded-full transition-colors shadow-md"
           >
             Explore All Destinations

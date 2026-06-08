@@ -18,7 +18,6 @@ export const Sitemap = () => {
       routes: [
         { path: '/', label: 'Home' },
         { path: '/about', label: 'About Us' },
-        { path: '/services', label: 'Services' },
         { path: '/destinations', label: 'Destinations' },
         { path: '/contact', label: 'Contact Us' },
         { path: '/blog', label: 'Blog' }
@@ -32,17 +31,18 @@ export const Sitemap = () => {
         { path: '/tour-packages/value', label: 'Value Tours' },
         { path: '/tour-packages/luxury', label: 'Luxury Tours' },
         { path: '/tour-packages/special', label: 'Special Tours' },
-        { path: '/filtered-tours?type=honeymoon', label: 'Honeymoon Packages' },
-        { path: '/filtered-tours?type=family', label: 'Family Tours' }
+        { path: '/tour-packages/special', label: 'Special Tours' }
       ]
     },
     {
       section: 'Sri Lanka Information',
       routes: [
-        { path: '/sri-lanka', label: 'About Sri Lanka' },
-        { path: '/blog/category/travel-tips', label: 'Travel Tips' },
-        { path: '/blog/category/destinations', label: 'Destination Guides' },
-        { path: '/blog/category/culture', label: 'Culture & Traditions' }
+        { path: '/destinations/sigiriya', label: 'Sigiriya' },
+        { path: '/destinations/ella', label: 'Ella' },
+        { path: '/destinations/yala', label: 'Yala' },
+        { path: '/destinations/galle', label: 'Galle' },
+        { path: '/destinations/kandy', label: 'Kandy' },
+        { path: '/destinations/arugam-bay', label: 'Arugam Bay' }
       ]
     },
     {
@@ -52,7 +52,7 @@ export const Sitemap = () => {
         { path: '/special-tours/wellness', label: 'Wellness Program' },
         { path: '/special-tours/podi-ride', label: 'Podi Ride' },
         { path: '/special-tours/food-tour', label: 'Food Tour' },
-        { path: '/cordelia-cruises', label: 'Cordelia Cruises' }
+        { path: '/special-tours', label: 'All Special Tours' }
       ]
     },
     {
@@ -63,20 +63,20 @@ export const Sitemap = () => {
         { path: '/car-rentals?category=Luxury_Car', label: 'Luxury Cars' },
         { path: '/car-rentals?category=Van', label: 'Vans' },
         { path: '/car-rentals?category=Bus', label: 'Buses' },
-        { path: '/car-rentals/quote', label: 'Get Car Rental Free Quote' }
+        { path: '/request-quote', label: 'Get Car Rental Free Quote' }
       ]
     },
     {
       section: 'Services & Booking',
       routes: [
         { path: '/request-quote', label: 'Request a Free Quote' },
-        { path: '/services', label: 'Our Services' }
+        { path: '/tour-packages', label: 'Our Tour Packages' }
       ]
     },
     {
       section: 'Legal & Information',
       routes: [
-        { path: '/terms-and-conditions', label: 'Terms & Conditions' },
+        { path: '/terms-conditions', label: 'Terms & Conditions' },
         { path: '/privacy-policy', label: 'Privacy Policy' },
         { path: '/cookie-policy', label: 'Cookie Policy' },
         { path: '/sitemap.xml', label: 'XML Sitemap', external: true }

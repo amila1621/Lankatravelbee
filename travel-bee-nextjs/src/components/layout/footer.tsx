@@ -56,12 +56,12 @@ const Footer = () => {
     {
       title: 'Destinations',
       links: [
-        { text: 'Colombo', url: '/filtered-tours?destination=colombo' },
-        { text: 'Kandy', url: '/filtered-tours?destination=kandy' },
-        { text: 'Sigiriya', url: '/filtered-tours?destination=sigiriya' },
-        { text: 'Yala', url: '/filtered-tours?destination=yala' },
-        { text: 'Ella', url: '/filtered-tours?destination=ella' },
-        { text: 'Mirissa', url: '/filtered-tours?destination=mirissa' }
+        { text: 'Colombo', url: '/destinations' },
+        { text: 'Kandy', url: '/destinations/kandy' },
+        { text: 'Sigiriya', url: '/destinations/sigiriya' },
+        { text: 'Yala', url: '/destinations/yala' },
+        { text: 'Ella', url: '/destinations/ella' },
+        { text: 'Mirissa', url: '/destinations' }
       ]
     },
     {
@@ -70,7 +70,7 @@ const Footer = () => {
         { text: 'About Us', url: '/about' },
         { text: 'Contact', url: '/contact' },
         { text: 'Blog', url: '/blog' },
-        { text: 'Terms & Conditions', url: '/terms-and-conditions' },
+        { text: 'Terms & Conditions', url: '/terms-conditions' },
         { text: 'Privacy Policy', url: '/privacy-policy' },
         { text: 'Sitemap', url: '/sitemap' }
       ]

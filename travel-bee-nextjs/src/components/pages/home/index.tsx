@@ -1,13 +1,13 @@
 'use client';
 import React, { useEffect } from "react";
+import dynamic from "next/dynamic";
 import HeroOptimized from "@/components/home/HeroOptimized";
 import TourCategories from "@/components/home/TourCategories";
-import OptimizedFeaturedTours from "@/components/home/OptimizedFeaturedTours";
-import CarRentalShowcase from "@/components/home/CarRentalShowcase";
-import DestinationHighlights from "@/components/home/DestinationHighlights";
-import Testimonials from "@/components/home/Testimonials";
-import RecentBlogs from "@/components/home/RecentBlogs";
-import SpecialEventBanners from "@/components/home/SpecialEvent";
+
+// Below-fold sections loaded lazily to reduce initial JS bundle
+const CarRentalShowcase = dynamic(() => import("@/components/home/CarRentalShowcase"));
+const SpecialEventBanners = dynamic(() => import("@/components/home/SpecialEvent"));
+const OptimizedFeaturedTours = dynamic(() => import("@/components/home/OptimizedFeaturedTours"));
 // import NewsletterSection from '@/component/common/NewsletterSection';
 
 const HomePage = () => {

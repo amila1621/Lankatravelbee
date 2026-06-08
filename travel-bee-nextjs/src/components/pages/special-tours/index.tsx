@@ -42,16 +42,7 @@ const SpecialTours = () => {
       icon: '🚌',
       type: 'static'
     },
-    {
-      id: 'course-excursion',
-      title: 'Course Excursion',
-      description: 'Educational adventures designed for curious minds with structured learning',
-      color: 'blue',
-      path: '/special-tours/course-excursion',
-      icon: '🎓',
-      type: 'static'
-    },
-    
+
   ];
 
   useEffect(() => {

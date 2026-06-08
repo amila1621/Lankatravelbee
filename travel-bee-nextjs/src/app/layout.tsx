@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import "./globals.css";
 import Header from "../components/layout/Header";
 import Footer from "../components/layout/footer";
+import WhatsAppFloat from "../components/common/WhatsAppFloat";
 import Script from "next/script";
 
 export const metadata: Metadata = {
@@ -77,6 +78,11 @@ export default function RootLayout({
   return (
     <html lang="en">
       <head>
+        {/* Preconnect to third-party origins */}
+        <link rel="preconnect" href="https://www.googletagmanager.com" />
+        <link rel="preconnect" href="https://www.google-analytics.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+
         {/* Google Tag Manager */}
         <Script id="gtm-head" strategy="afterInteractive">{`
           (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
@@ -104,6 +110,7 @@ export default function RootLayout({
           </main>
           <Footer />
         </div>
+        <WhatsAppFloat />
       </body>
     </html>
   );

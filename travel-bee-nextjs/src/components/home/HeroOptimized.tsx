@@ -1,12 +1,13 @@
 'use client';
 import React, { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
-import { motion } from 'framer-motion';
+import Image from 'next/image';
 
 const HeroOptimized = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
   const [isLoaded, setIsLoaded] = useState(false);
   const intervalRef = useRef<NodeJS.Timeout | null>(null);
+  const containerRef = useRef<HTMLDivElement | null>(null);
   
   const heroData = {
     title: 'Discover the Beauty of Sri Lanka',
@@ -31,17 +32,24 @@ const HeroOptimized = () => {
     ]
   };
 
-  // Auto-slide functionality
+  // Auto-slide — pauses when hero is off-screen (saves CPU + paint)
   useEffect(() => {
-    intervalRef.current = setInterval(() => {
-      setCurrentSlide((prev) => (prev + 1) % heroData.images.length);
-    }, 5000);
-
-    return () => {
-      if (intervalRef.current) {
-        clearInterval(intervalRef.current);
-      }
+    const start = () => {
+      intervalRef.current = setInterval(() => {
+        setCurrentSlide((prev) => (prev + 1) % heroData.images.length);
+      }, 5000);
     };
+    const stop = () => {
+      if (intervalRef.current) clearInterval(intervalRef.current);
+    };
+
+    const observer = new IntersectionObserver(
+      ([entry]) => { entry.isIntersecting ? start() : stop(); },
+      { threshold: 0.1 }
+    );
+    if (containerRef.current) observer.observe(containerRef.current);
+
+    return () => { stop(); observer.disconnect(); };
   }, [heroData.images.length]);
 
   // Manual slide navigation
@@ -64,22 +72,24 @@ const HeroOptimized = () => {
   };
 
   return (
-    <div className="relative h-[100svh] w-full overflow-hidden">
+    <div ref={containerRef} className="relative h-[100svh] w-full overflow-hidden">
       {/* Image Slider */}
       <div className="absolute inset-0 h-full w-full">
         {heroData.images.map((image, index) => (
           <div
             key={index}
-            className={`absolute inset-0 h-full w-full bg-cover bg-center transition-opacity duration-1000 ${
+            className={`absolute inset-0 h-full w-full transition-opacity duration-1000 ${
               index === currentSlide ? 'opacity-100' : 'opacity-0'
             }`}
-            style={{ backgroundImage: `url('${image.src}')` }}
           >
-            <img
+            <Image
               src={image.src}
               alt={image.alt}
-              className="hidden"
-              onLoad={() => setIsLoaded(true)}
+              fill
+              sizes="100vw"
+              priority={index === 0}
+              className="object-cover object-center"
+              onLoad={() => index === 0 && setIsLoaded(true)}
             />
           </div>
         ))}
@@ -111,36 +121,29 @@ const HeroOptimized = () => {
       {/* Content */}
       <div className="relative z-10 flex h-full items-center justify-center text-center px-4 pb-20 md:pb-0">
         <div className="max-w-4xl">
-          <motion.span
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="inline-block text-white/90 uppercase tracking-[0.2em] text-sm md:text-base mb-4 font-medium"
+          <span
+            className="hero-fade-up inline-block text-white/90 uppercase tracking-[0.2em] text-sm md:text-base mb-4 font-medium"
           >
             Welcome to Sri Lanka
-          </motion.span>
-          <motion.h1 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="text-4xl sm:text-5xl md:text-7xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-white to-white/80 mb-4 md:mb-6 leading-tight tracking-tight"
+          </span>
+          <h1
+            className="hero-fade-up text-4xl sm:text-5xl md:text-7xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-white to-white/80 mb-4 md:mb-6 leading-tight tracking-tight"
+            style={{ animationDelay: '0.1s' }}
           >
             {heroData.title}
-          </motion.h1>
-          <motion.p 
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.2 }}
-            className="text-lg sm:text-xl md:text-2xl text-white/90 mb-6 md:mb-8 font-light tracking-wide"
+          </h1>
+          <p
+            className="hero-fade-up text-lg sm:text-xl md:text-2xl text-white/90 mb-6 md:mb-8 font-light tracking-wide"
+            style={{ animationDelay: '0.2s' }}
           >
             {heroData.subtitle}
-          </motion.p>
-          <motion.p 
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 0.4 }}
-            className="text-base md:text-lg text-white/80 mb-10 md:mb-12 font-light tracking-wider"
+          </p>
+          <p
+            className="hero-fade-in text-base md:text-lg text-white/80 mb-10 md:mb-12 font-light tracking-wider"
+            style={{ animationDelay: '0.4s' }}
           >
             Crafting Unforgettable Journeys Since 2020
-          </motion.p>
+          </p>
           
           {/* CTA Buttons */}
           <div className="flex flex-col sm:flex-row justify-center gap-4 sm:gap-6 px-4 sm:px-0">

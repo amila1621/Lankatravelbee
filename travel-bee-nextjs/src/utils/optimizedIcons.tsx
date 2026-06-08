@@ -78,6 +78,24 @@ export const MenuIcon = ({ className = '', size = 20, color = 'currentColor' }: 
   </svg>
 );
 
+export const ChevronLeftIcon = ({ className = '', size = 20, color = 'currentColor' }: IconProps) => (
+  <svg width={size} height={size} className={className} fill="none" stroke={color} viewBox="0 0 24 24">
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+  </svg>
+);
+
+export const BusIcon = ({ className = '', size = 20, color = 'currentColor' }: IconProps) => (
+  <svg width={size} height={size} className={className} fill="none" stroke={color} viewBox="0 0 24 24">
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 6h8M3 6h18v12H3V6zM3 14h18M7 18v2m10-2v2M5 10h2m10 0h2" />
+  </svg>
+);
+
+export const TruckIcon = ({ className = '', size = 20, color = 'currentColor' }: IconProps) => (
+  <svg width={size} height={size} className={className} fill="none" stroke={color} viewBox="0 0 24 24">
+    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M1 3h15v13H1zM16 8h4l3 3v5h-7V8zM5.5 21a1.5 1.5 0 100-3 1.5 1.5 0 000 3zm13 0a1.5 1.5 0 100-3 1.5 1.5 0 000 3z" />
+  </svg>
+);
+
 export const ArrowRightIcon = ({ className = '', size = 20, color = 'currentColor' }: IconProps) => (
   <svg width={size} height={size} className={className} fill="none" stroke={color} viewBox="0 0 24 24">
     <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" />
@@ -107,11 +125,14 @@ export const InstagramIcon = ({ className = '', size = 20, color = 'currentColor
 // Create a mapping for easy icon selection
 export const Icons = {
   chevronRight: ChevronRightIcon,
+  chevronLeft: ChevronLeftIcon,
   star: StarIcon,
   mapPin: MapPinIcon,
   calendar: CalendarIcon,
   users: UsersIcon,
   car: CarIcon,
+  bus: BusIcon,
+  truck: TruckIcon,
   phone: PhoneIcon,
   email: EmailIcon,
   check: CheckIcon,

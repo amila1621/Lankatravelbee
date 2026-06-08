@@ -45,7 +45,7 @@ return (
     <div className={`${showBackground ? bgColor : ''} py-4 mt-[60px] md:mt-[80px] rounded-lg`}>
         <div className="container mx-auto px-4">
             <div className="flex flex-col md:flex-row justify-between items-start md:items-center">
-                <h1 className="font-bold text-black mb-2 md:mb-0">{currentPageTitle}</h1>
+                <div className="font-bold text-black mb-2 md:mb-0 text-2xl">{currentPageTitle}</div>
                 
                 <nav className="flex" aria-label="Breadcrumb">
                     <ol className="inline-flex items-center space-x-1 md:space-x-3">

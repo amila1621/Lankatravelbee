@@ -2,9 +2,6 @@
 import { useState, useEffect } from 'react';
 import Link from "next/link";
 import { usePathname } from 'next/navigation';
-import { motion, AnimatePresence } from 'framer-motion';
-import { FaBars, FaTimes, FaPhone, FaEnvelope } from 'react-icons/fa';
-import { IoIosArrowDown } from 'react-icons/io';
 import { logoImage, logoTransparent } from '../common/LogoAssets'; 
 
 const Navbar = () => {
@@ -72,7 +69,6 @@ const Navbar = () => {
         { name: 'Wellness Program', path: '/special-tours/wellness' },
         { name: 'Podi Ride', path: '/special-tours/podi-ride' },
         { name: 'Food Tour', path: '/special-tours/food-tour' },
-        { name: 'Course Excursion', path: '/special-tours/course-excursion' },
         { name: 'All Special Tours', path: '/special-tours' }
       ]
     },
@@ -288,7 +284,7 @@ const Navbar = () => {
                 
                 {/* Contact info for mobile */}
                 <div className="mt-8 px-4 py-6 bg-gray-50 rounded-lg">
-                  <h3 className="text-lg font-semibold text-gray-800 mb-3">Contact Us</h3>
+                  <div className="text-lg font-semibold text-gray-800 mb-3">Contact Us</div>
                   <div className="space-y-2">
                     <div className="flex items-start">
                       <svg className="w-5 h-5 text-[#5b8e2d] mt-1 mr-3 flex-shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">

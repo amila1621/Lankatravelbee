@@ -396,7 +396,7 @@ const TourDetail = ({ initialData }: { initialData?: Tour | null } = {}) => {
               animate={{ opacity: 1, x: 0 }}
               transition={{ duration: 0.4, delay: 0.2 }}
             >
-              <h3 className="font-bold text-gray-800 mb-4 text-lg">Tour Sections</h3>
+              <div className="font-bold text-gray-800 mb-4 text-lg">Tour Sections</div>
               <nav>
                 <ul className="space-y-1">
                   {navItems.map((item) => (
@@ -486,8 +486,8 @@ const TourDetail = ({ initialData }: { initialData?: Tour | null } = {}) => {
                           {index + 1}
                         </div>
                         <div>
-                          <h4 className="font-medium text-base md:text-lg text-gray-800">Day {index + 1}</h4>
-                          <p className="text-sm md:text-base text-gray-600">{day}</p>
+                          <h4 className="font-medium text-base md:text-lg text-gray-800">{day.title || `Day ${day.day_number || index + 1}`}</h4>
+                          <p className="text-sm md:text-base text-gray-600">{day.description}</p>
                         </div>
                       </motion.div>
                     ))}
