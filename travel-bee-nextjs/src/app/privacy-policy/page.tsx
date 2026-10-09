@@ -1,4 +1,5 @@
 import { Metadata } from 'next';
+import { LegalLayout, LegalSection, LegalList } from '@/components/legal/LegalLayout';
 
 export const metadata: Metadata = {
   title: 'Privacy Policy - Lanka Travel Bee',
@@ -6,92 +7,103 @@ export const metadata: Metadata = {
   alternates: { canonical: 'https://lankatravelbee.com/privacy-policy' },
 };
 
+const sections = [
+  { id: 'information-we-collect', title: 'Information We Collect' },
+  { id: 'how-we-use', title: 'How We Use Your Information' },
+  { id: 'information-sharing', title: 'Information Sharing' },
+  { id: 'data-security', title: 'Data Security' },
+  { id: 'your-rights', title: 'Your Rights' },
+  { id: 'contact', title: 'Contact Us' },
+];
+
 export default function PrivacyPolicyPage() {
   return (
-    <div className="min-h-screen bg-gray-50">
-      {/* Hero Section */}
-      <div className="bg-gradient-to-r from-lime-600 to-lime-500 text-white py-16">
-        <div className="container mx-auto px-4">
-          <h1 className="text-4xl md:text-5xl font-bold mb-4">Privacy Policy</h1>
-          <p className="text-xl text-lime-100">Your Privacy Matters to Us</p>
+    <LegalLayout title="Privacy Policy" subtitle="Your privacy matters to us" sections={sections}>
+      <LegalSection number={1} id="information-we-collect" title="Information We Collect">
+        <p>
+          We collect information you provide directly to us, such as when you create an account, make a booking, or
+          contact us for support.
+        </p>
+        <p className="pt-1 font-medium text-accent">Personal information</p>
+        <LegalList
+          items={[
+            'Name and contact information',
+            'Payment and billing information',
+            'Travel preferences and requirements',
+            'Communication history with us',
+          ]}
+        />
+      </LegalSection>
+
+      <LegalSection number={2} id="how-we-use" title="How We Use Your Information">
+        <p>We use the information we collect to:</p>
+        <LegalList
+          items={[
+            'Process your bookings and provide travel services',
+            'Communicate with you about your trips',
+            'Improve our services and website',
+            'Send you marketing communications (with your consent)',
+          ]}
+        />
+      </LegalSection>
+
+      <LegalSection number={3} id="information-sharing" title="Information Sharing">
+        <p>
+          We do not sell, trade, or otherwise transfer your personal information to third parties without your consent,
+          except as described in this policy.
+        </p>
+        <p className="pt-1 font-medium text-accent">Service providers</p>
+        <p>
+          We may share your information with trusted service providers who assist us in operating our website and
+          conducting our business.
+        </p>
+      </LegalSection>
+
+      <LegalSection number={4} id="data-security" title="Data Security">
+        <p>
+          We implement appropriate security measures to protect your personal information against unauthorized access,
+          alteration, disclosure, or destruction.
+        </p>
+      </LegalSection>
+
+      <LegalSection number={5} id="your-rights" title="Your Rights">
+        <p>You have the right to:</p>
+        <LegalList
+          items={[
+            'Access your personal information',
+            'Correct inaccurate information',
+            'Request deletion of your information',
+            'Opt out of marketing communications',
+          ]}
+        />
+      </LegalSection>
+
+      <LegalSection number={6} id="contact" title="Contact Us">
+        <p>If you have questions about this privacy policy, please contact us at:</p>
+        <div className="rounded-lg bg-secondary/40 p-5 md:p-6">
+          <p className="font-semibold text-accent">Lanka Travel Bee Privacy Team</p>
+          <p className="mt-2 text-sm text-gray-700">
+            Email:{' '}
+            <a href="mailto:info@lankatravelbee.com" className="font-medium text-primary hover:underline">
+              info@lankatravelbee.com
+            </a>
+            <br />
+            Phone:{' '}
+            <a href="tel:+94774087251" className="font-medium text-primary hover:underline">
+              +94 77 408 7251
+            </a>
+          </p>
+          <address className="mt-3 text-sm not-italic text-gray-700">
+            Lanka Travel Bee
+            <br />
+            No. 68/A, St. Mary&apos;s Road, Pallansena North,
+            <br />
+            Kochchikade, Negombo (11540)
+            <br />
+            Sri Lanka
+          </address>
         </div>
-      </div>
-
-      {/* Content */}
-      <div className="container mx-auto px-4 py-12">
-        <div className="max-w-4xl mx-auto bg-white rounded-lg shadow-lg p-8">
-          <div className="prose prose-lg max-w-none">
-            <h2>Information We Collect</h2>
-            <p>
-              We collect information you provide directly to us, such as when you create an account, 
-              make a booking, or contact us for support.
-            </p>
-
-            <h3>Personal Information</h3>
-            <ul>
-              <li>Name and contact information</li>
-              <li>Payment and billing information</li>
-              <li>Travel preferences and requirements</li>
-              <li>Communication history with us</li>
-            </ul>
-
-            <h3>How We Use Your Information</h3>
-            <p>We use the information we collect to:</p>
-            <ul>
-              <li>Process your bookings and provide travel services</li>
-              <li>Communicate with you about your trips</li>
-              <li>Improve our services and website</li>
-              <li>Send you marketing communications (with your consent)</li>
-            </ul>
-
-            <h3>Information Sharing</h3>
-            <p>
-              We do not sell, trade, or otherwise transfer your personal information to third parties 
-              without your consent, except as described in this policy.
-            </p>
-
-            <h3>Service Providers</h3>
-            <p>
-              We may share your information with trusted service providers who assist us in operating 
-              our website and conducting our business.
-            </p>
-
-            <h3>Data Security</h3>
-            <p>
-              We implement appropriate security measures to protect your personal information against 
-              unauthorized access, alteration, disclosure, or destruction.
-            </p>
-
-            <h3>Your Rights</h3>
-            <p>You have the right to:</p>
-            <ul>
-              <li>Access your personal information</li>
-              <li>Correct inaccurate information</li>
-              <li>Request deletion of your information</li>
-              <li>Opt out of marketing communications</li>
-            </ul>
-
-            <h3>Contact Us</h3>
-            <p>
-              If you have questions about this privacy policy, please contact us at:
-            </p>
-
-            <div className="mt-8 p-4 bg-lime-50 border border-lime-200 rounded-lg">
-              <p className="font-medium text-lime-800">
-                Lanka Travel Bee Privacy Team
-              </p>
-              <p className="text-lime-700">
-                Email: privacy@lankatravelbee.com<br />
-                Phone: +94 70 325 4545<br />
-                Address: Colombo, Sri Lanka
-              </p>
-              <p className="text-sm text-lime-600 mt-2">
-                Last updated: {new Date().toLocaleDateString()}
-              </p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
+      </LegalSection>
+    </LegalLayout>
   );
 }

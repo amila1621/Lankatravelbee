@@ -279,7 +279,8 @@ export const EnhancedQuoteForm = () => {
 
 
   return (
-    <div className="bg-gray-50 min-h-screen py-12">
+    <>
+    <div className="bg-gray-50 min-h-screen py-12 pb-28 sm:pb-24">
       <div className="container mx-auto px-4 max-w-6xl">
         {/* Form Header */}
         <motion.div 
@@ -360,7 +361,7 @@ export const EnhancedQuoteForm = () => {
           </motion.div>
         )}
 
-        <form onSubmit={handleSubmit} className="w-full">
+        <form id="quote-form" onSubmit={handleSubmit} className="w-full">
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
             {/* Personal Information Card */}
             <motion.div 
@@ -570,39 +571,8 @@ export const EnhancedQuoteForm = () => {
               <p className="text-gray-600 mb-8 max-w-2xl mx-auto">
                 Our travel experts will review your request and get back to you within 24 hours with a personalized quote and recommendations.
               </p>
-              
-              <motion.button
-                type="submit"
-                disabled={isLoading}
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                className={`
-                  bg-gradient-to-r from-green-600 to-green-700 hover:from-green-700 hover:to-green-800 
-                  text-white font-semibold py-4 px-12 rounded-full shadow-lg hover:shadow-xl 
-                  transition-all duration-300 transform focus:outline-none focus:ring-4 focus:ring-green-300
-                  ${isLoading ? 'opacity-75 cursor-not-allowed' : ''}
-                  flex items-center justify-center space-x-3 mx-auto
-                `}
-              >
-                {isLoading ? (
-                  <>
-                    <svg className="animate-spin h-5 w-5" viewBox="0 0 24 24">
-                      <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none" />
-                      <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
-                    </svg>
-                    <span>Processing Request...</span>
-                  </>
-                ) : (
-                  <>
-                    <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
-                      <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-8.293l-3-3a1 1 0 00-1.414 1.414L10.586 9H7a1 1 0 100 2h3.586l-1.293 1.293a1 1 0 101.414 1.414l3-3a1 1 0 000-1.414z" clipRule="evenodd" />
-                    </svg>
-                    <span>Get My Free Quote</span>
-                  </>
-                )}
-              </motion.button>
-              
-              <div className="mt-6 flex items-center justify-center space-x-6 text-sm text-gray-500">
+
+              <div className="flex items-center justify-center space-x-6 text-sm text-gray-500">
                 <div className="flex items-center space-x-2">
                   <svg className="w-4 h-4 text-green-500" fill="currentColor" viewBox="0 0 20 20">
                     <path fillRule="evenodd" d="M2.166 4.999A11.954 11.954 0 0010 1.944 11.954 11.954 0 0017.834 5c.11.65.166 1.32.166 2.001 0 5.225-3.34 9.67-8 11.317C5.34 16.67 2 12.225 2 7c0-.682.057-1.35.166-2.001zm11.541 3.708a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
@@ -627,6 +597,45 @@ export const EnhancedQuoteForm = () => {
         </form>
       </div>
     </div>
+
+    {/* Sticky bottom CTA bar — keeps the submit action reachable while the form scrolls */}
+    <div className="fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-gray-200 shadow-[0_-4px_20px_rgba(0,0,0,0.08)]">
+      <div className="container mx-auto max-w-6xl px-4 py-3 flex items-center justify-between gap-4">
+        <div className="hidden sm:block text-sm text-gray-600">
+          <span className="font-semibold text-gray-800">Free &amp; no obligation</span> · 24hr response
+        </div>
+        <button
+          type="submit"
+          form="quote-form"
+          disabled={isLoading}
+          className={`
+            w-full sm:w-auto bg-gradient-to-r from-green-600 to-green-700 hover:from-green-700 hover:to-green-800
+            text-white font-semibold py-3 px-8 rounded-full shadow-lg hover:shadow-xl
+            transition-all duration-300 focus:outline-none focus:ring-4 focus:ring-green-300
+            ${isLoading ? 'opacity-75 cursor-not-allowed' : ''}
+            flex items-center justify-center space-x-3
+          `}
+        >
+          {isLoading ? (
+            <>
+              <svg className="animate-spin h-5 w-5" viewBox="0 0 24 24">
+                <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none" />
+                <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z" />
+              </svg>
+              <span>Processing Request...</span>
+            </>
+          ) : (
+            <>
+              <svg className="w-5 h-5" fill="currentColor" viewBox="0 0 20 20">
+                <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-8.293l-3-3a1 1 0 00-1.414 1.414L10.586 9H7a1 1 0 100 2h3.586l-1.293 1.293a1 1 0 101.414 1.414l3-3a1 1 0 000-1.414z" clipRule="evenodd" />
+              </svg>
+              <span>Get My Free Quote</span>
+            </>
+          )}
+        </button>
+      </div>
+    </div>
+    </>
   );
 };
 

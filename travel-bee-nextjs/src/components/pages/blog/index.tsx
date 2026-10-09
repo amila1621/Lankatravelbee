@@ -154,7 +154,7 @@ const BlogIndex = () => {
         <div className="bg-gradient-to-r from-primary to-primary/80 text-white">
           <div className="container mx-auto rounded-lg px-4 py-8 md:py-12">
             <Breadcrumb 
-              title="Our Blog"
+              title="Our Travel Blog"
               items={[
                 { name: 'Home', path: '/' },
                 { name: 'Blog', path: '/blog' }
@@ -166,16 +166,7 @@ const BlogIndex = () => {
 
         <div className="max-w-6xl mx-auto px-6 py-12">
           {/* Hero section - Updated to match WellnessProgramPage style */}
-          <div className="bg-amber-500 rounded-2xl p-8 text-white mb-12">
-            <span className="text-xs uppercase tracking-wider font-medium bg-white/20 px-2 py-1 rounded-full inline-block mb-3">
-              TRAVEL INSIGHTS
-            </span>
-            <h1 className="text-4xl md:text-5xl font-bold mb-4">Our Travel Blog</h1>
-            <p className="text-xl opacity-90 max-w-2xl mb-6">Stories, tips, and guides to inspire your Sri Lankan adventure</p>
-            <button className="bg-white text-amber-600 px-6 py-3 rounded-full font-medium hover:bg-amber-50 transition-colors">
-              Latest Posts
-            </button>
-          </div>
+          
           
           {blogs.length === 0 ? (
             <div className="text-center py-10">
