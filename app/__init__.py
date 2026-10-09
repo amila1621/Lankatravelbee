@@ -8,18 +8,17 @@ from flask_migrate import Migrate
 from flask_mail import Mail
 from flask_cors import CORS
 from config import Config
-from .extensions import db, login_manager
+from .extensions import db, login_manager, migrate, mail
 from .models import TourType
 from .utils import generate_breadcrumbs
 from flask import Blueprint
+
 # Set up logging
 logging.basicConfig(filename='app.log', level=logging.DEBUG)
 logger = logging.getLogger(__name__)
 
 # Initialize Flask extensions
-mail = Mail()
 csrf = CSRFProtect()
-migrate = Migrate()
 
 def is_maintenance_mode():
     return False  # Change this to True when you want to enable maintenance mode
@@ -28,15 +27,19 @@ def create_app(config_class=Config):
     logger.debug("Starting create_app function")
     app = Flask(__name__)
     app.config.from_object(config_class)
-
-    # Initialize CORS
-    CORS(app, resources={r"/api/*": {"origins": "*"}})
+    
+    # Completely disable CSRF
+    app.config['WTF_CSRF_CHECK_DEFAULT'] = False
+    app.config['WTF_CSRF_ENABLED'] = False
+    
+    # Configure CORS
+    CORS(app, resources={r"/*": {"origins": "*"}}, supports_credentials=True)
 
     # Cache configuration
     app.config['SEND_FILE_MAX_AGE_DEFAULT'] = timedelta(days=7)
 
     logger.debug("Initializing extensions")
-    csrf.init_app(app)
+    # Removed csrf.init_app(app) to fully disable CSRF
     db.init_app(app)
     migrate.init_app(app, db)
     login_manager.init_app(app)
@@ -56,7 +59,7 @@ def create_app(config_class=Config):
     # Verify SECRET_KEY is set
     if 'SECRET_KEY' in app.config:
         logger.info("SECRET_KEY is set in the application config")
-        if app.config['SECRET_KEY'] == 'REMOVED_SECRET':
+        if app.config['SECRET_KEY'] == 'fallback-secret-key':
             logger.warning("Default SECRET_KEY is being used.")
     else:
         logger.error("SECRET_KEY is not set in the application config")
@@ -88,6 +91,14 @@ def create_app(config_class=Config):
             response.headers['Expires'] = '0'
         return response
 
+    # Add a simpler, more reliable CORS handler for all responses
+    @app.after_request
+    def add_cors_headers(response):
+        response.headers.add('Access-Control-Allow-Origin', '*')
+        response.headers.add('Access-Control-Allow-Headers', 'Content-Type,Authorization,X-CSRF-Token')
+        response.headers.add('Access-Control-Allow-Methods', 'GET,PUT,POST,DELETE,OPTIONS')
+        return response
+
     logger.debug("Registering CLI commands")
     from .commands import create_admin, init_db
     app.cli.add_command(create_admin)
@@ -101,6 +112,11 @@ def create_app(config_class=Config):
     def utility_processor():
         return dict(generate_breadcrumbs=generate_breadcrumbs)
 
+    # Start the weekly auto-blog scheduler (once per process)
+    if not app.config.get('TESTING'):
+        from app.auto_blog.scheduler import create_scheduler
+        create_scheduler(app)
+
     logger.debug("create_app function completed")
     return app
 
@@ -111,4 +127,4 @@ def load_user(user_id):
 
 logger.debug("Importing models")
 from . import models
-logger.debug("Models imported") 
+logger.debug("Models imported")

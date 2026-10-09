@@ -1,0 +1,117 @@
+import type { Metadata } from "next";
+import "./globals.css";
+import Header from "../components/layout/Header";
+import Footer from "../components/layout/footer";
+import WhatsAppFloat from "../components/common/WhatsAppFloat";
+import Script from "next/script";
+
+export const metadata: Metadata = {
+  title: "Lanka Travel Bee - Discover the Beauty of Sri Lanka",
+  description: "Discover Sri Lanka with Lanka Travel Bee! We offer personalized Sri Lanka tour packages and reliable car and driver hire services in Sri Lanka.",
+  keywords: "Sri Lanka tours, Sri Lanka travel, Lanka Travel Bee, travel packages, Sri Lanka vacation, Sri Lanka tourism, driver hire, Sri Lanka driver hire, Colombo tours, cultural tours, adventure tours, honeymoon packages",
+  
+  // Open Graph
+  openGraph: {
+    title: "Lanka Travel Bee - Discover the Beauty of Sri Lanka",
+    description: "Discover Sri Lanka with Lanka Travel Bee! We offer personalized Sri Lanka tour packages and reliable car and driver hire services in Sri Lanka.",
+    url: "https://lankatravelbee.com",
+    siteName: "Lanka Travel Bee",
+    images: [
+      {
+        url: "https://lankatravelbee.com/assets/images/og-image.jpg",
+        width: 1200,
+        height: 630,
+        alt: "Lanka Travel Bee - Sri Lanka Tours",
+      },
+    ],
+    locale: "en_US",
+    type: "website",
+  },
+
+  // Twitter
+  twitter: {
+    card: "summary_large_image",
+    title: "Lanka Travel Bee - Discover the Beauty of Sri Lanka",
+    description: "Discover Sri Lanka with Lanka Travel Bee! We offer personalized Sri Lanka tour packages and reliable car and driver hire services in Sri Lanka.",
+    images: ["https://lankatravelbee.com/assets/images/og-image.jpg"],
+    site: "@lankatravelbee",
+    creator: "@lankatravelbee",
+  },
+
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: {
+      index: true,
+      follow: true,
+      "max-video-preview": -1,
+      "max-image-preview": "large",
+      "max-snippet": -1,
+    },
+  },
+
+  // Icons and manifest
+  icons: {
+    icon: "/favicon.ico",
+    apple: "/apple-touch-icon.png",
+  },
+  manifest: "/manifest.json",
+
+  // Additional SEO metadata
+  category: "Travel & Tourism",
+  classification: "Travel Agency",
+  other: {
+    "apple-mobile-web-app-capable": "yes",
+    "apple-mobile-web-app-status-bar-style": "default",
+    "apple-mobile-web-app-title": "Lanka Travel Bee",
+    "mobile-web-app-capable": "yes",
+    "theme-color": "#5b8e2d",
+    "msapplication-TileColor": "#5b8e2d",
+  },
+};
+
+export default function RootLayout({
+  children,
+}: Readonly<{
+  children: React.ReactNode;
+}>) {
+  return (
+    <html lang="en">
+      <head>
+        {/* Preconnect to third-party origins */}
+        <link rel="preconnect" href="https://www.googletagmanager.com" />
+        <link rel="preconnect" href="https://www.google-analytics.com" />
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
+
+        {/* Google Tag Manager */}
+        <Script id="gtm-head" strategy="afterInteractive">{`
+          (function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+          new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+          j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+          'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+          })(window,document,'script','dataLayer','GTM-TLB8N8FN');
+        `}</Script>
+
+      </head>
+      <body className="antialiased">
+        {/* Google Tag Manager (noscript) */}
+        <noscript>
+          <iframe
+            src="https://www.googletagmanager.com/ns.html?id=GTM-TLB8N8FN"
+            height="0"
+            width="0"
+            style={{ display: 'none', visibility: 'hidden' }}
+          />
+        </noscript>
+        <div className="min-h-screen flex flex-col">
+          <Header />
+          <main className="flex-grow">
+            {children}
+          </main>
+          <Footer />
+        </div>
+        <WhatsAppFloat />
+      </body>
+    </html>
+  );
+}

@@ -48,13 +48,15 @@
                                             </div>
                                             <div class="modal-footer">
                                                 <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+                                                <!-- Fix the URL to use the correct blueprint name -->
+                                                <a href="{{ url_for('admin_blueprint.delete_tour', id=tour.id) }}" class="btn btn-danger">Delete</a>
                                             </div>
                                         </div>
                                     </div>
                                 </div>
                             </td>
                         </tr>
-                    {% endfor %}  <!-- Add this line to close the for loop -->
+                    {% endfor %}
                 </tbody>
             </table>
         </div>

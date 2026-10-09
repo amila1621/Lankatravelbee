@@ -15,27 +15,32 @@ basedir = os.path.abspath(os.path.dirname(__file__))
 class Config:
     # Basic configuration
     SECRET_KEY = REMOVED_SECRET'SECRET_KEY') or 'fallback-secret-key'
+    CSRF_ENABLED = True
+    WTF_CSRF_SECRET_KEY = REMOVED_SECRET'CSRF_SECRET_KEY', 'default-csrf-secret-key')
     
     # Database configuration
     db_url = REMOVED_SECRET'DATABASE_URL')
     if db_url:
         # Remove any leading '=' or 'DATABASE_URL='
         db_url = db_url.lstrip('=').removeprefix('DATABASE_URL=')
-    SQLALCHEMY_DATABASE_URI = db_url or 'postgresql://itinysaq_admin:REMOVED_SECRET@localhost/itinysaq_travel_bee'
+    SQLALCHEMY_DATABASE_URI = db_url or 'postgresql://username:password@localhost/database_name'
     SQLALCHEMY_TRACK_MODIFICATIONS = False
     
     # Form and upload configuration
     WTF_CSRF_ENABLED = True
     UPLOAD_FOLDER = 'static/images'
     
-    # Mail configuration
-    MAIL_SERVER = 'itint.site'
-    MAIL_PORT = 465
-    MAIL_USE_TLS = False
-    MAIL_USE_SSL = True
-    MAIL_USERNAME = REMOVED_SECRET'MAIL_USERNAME')
-    MAIL_PASSWORD = REMOVED_SECRET'MAIL_PASSWORD')
-    MAIL_DEFAULT_SENDER = REMOVED_SECRET'MAIL_DEFAULT_SENDER')
+    # Email configuration - Updated for Zoho
+    MAIL_SERVER = REMOVED_SECRET'MAIL_HOST', 'smtp.zoho.com')
+    MAIL_PORT = int(REMOVED_SECRET'MAIL_PORT', 587))
+    MAIL_USE_TLS = REMOVED_SECRET'MAIL_ENCRYPTION', 'tls').lower() == 'tls'
+    MAIL_USE_SSL = REMOVED_SECRET'MAIL_ENCRYPTION', '').lower() == 'ssl'
+    MAIL_USERNAME = REMOVED_SECRET'MAIL_USERNAME', 'info@lankatravelbee.com')
+    MAIL_PASSWORD = REMOVED_SECRET'MAIL_PASSWORD', 'your_email_password')
+    MAIL_DEFAULT_SENDER = REMOVED_SECRET'MAIL_FROM_ADDRESS', 'info@lankatravelbee.com')
+    MAIL_MAX_EMAILS = 5
+    MAIL_ASCII_ATTACHMENTS = False
+    MAIL_DEBUG = True  # Enable debug output in emails
 
     # CORS configuration
     CORS_ORIGINS = [
@@ -43,8 +48,12 @@ class Config:
         'https://lankatravelbee.com'
     ]
     
+    # Auto-blog pipeline API keys
+    ANTHROPIC_API_KEY = REMOVED_SECRET'ANTHROPIC_API_KEY', '')
+    UNSPLASH_ACCESS_KEY = REMOVED_SECRET'UNSPLASH_ACCESS_KEY', '')
+
     # Flask security options
-    SESSION_COOKIE_SECURE = True
+    SESSION_COOKIE_SECURE = False  # Set to True in production with HTTPS
     SESSION_COOKIE_HTTPONLY = True
     SESSION_COOKIE_SAMESITE = 'Lax'
 

@@ -1,9 +1,38 @@
 {% extends "admin_base.html" %}
+{% block title %}Edit Car{% endblock %}
 {% block content %}
 <h1 class="mb-4">Edit Car</h1>
 
-<form method="POST" enctype="multipart/form-data">
+{% if form.errors %}
+<div class="alert alert-danger">
+    <h4>Please fix the following errors:</h4>
+    <ul>
+        {% for field_name, field_errors in form.errors.items() %}
+            {% for error in field_errors %}
+                <li>{{ getattr(form, field_name).label.text }}: {{ error }}</li>
+            {% endfor %}
+        {% endfor %}
+    </ul>
+</div>
+{% endif %}
+
+{% if success_message %}
+<div class="alert alert-success">
+    {{ success_message }}
+</div>
+{% endif %}
+
+{% if error_message %}
+<div class="alert alert-danger">
+    {{ error_message }}
+</div>
+{% endif %}
+
+<form id="editCarForm" method="POST" enctype="multipart/form-data">
     {{ form.hidden_tag() }}
+    <!-- For debugging -->
+    <input type="hidden" name="car_id" value="{{ car.id }}">
+    
     <div class="mb-3">
         {{ form.name.label(class="form-label") }}
         {{ form.name(class="form-control") }}
@@ -47,6 +76,14 @@
         {{ form.luggage_space.label(class="form-label") }}
         {{ form.luggage_space(class="form-control") }}
     </div>
-    {{ form.submit(class="btn btn-primary") }}
+    <div class="mb-3">
+        <button type="submit" class="btn btn-primary">Update Car</button>
+        <a href="{{ url_for('admin_blueprint.manage_cars') }}" class="btn btn-secondary">Cancel</a>
+    </div>
 </form>
+
+<!-- Add this for debugging help -->
+<div class="mt-4">
+    <p><small>Car ID: {{ car.id if car else 'Not set' }}</small></p>
+</div>
 {% endblock %}

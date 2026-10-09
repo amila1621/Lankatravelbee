@@ -1,3 +1,66 @@
+# Python
+__pycache__/
+*/__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+*.so
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+MANIFEST
+
+# Virtual Environment
+venv/
+env/
+ENV/
+.venv/
+
+# Flask
+instance/
+.webassets-cache
+
+# Database
+*.db
+*.sqlite
+*.sql
+
+# Security sensitive files
+.htaccess
+*.pem
+*.key
+*_rsa
+*_rsa.pub
+
+# Environment variables
+.env
+.env.local
+.env.development.local
+.env.test.local
+.env.production.local
+
+# Old React/Vite frontend (removed)
+frontend/
+node_modules/
+dist/
+dist-ssr/
+*.local
+package-lock.json
+package.json
+
 # Logs
 logs
 *.log
@@ -6,11 +69,6 @@ yarn-debug.log*
 yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
-
-node_modules
-dist
-dist-ssr
-*.local
 
 # Editor directories and files
 .vscode/*
@@ -22,3 +80,18 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# MacOS
+.DS_Store
+
+# Archive and build files
+*.tar.gz
+*.zip
+*.tar
+*.bz2
+*.7z
+temp-frontend/
+*-backup/
+*backup*/
+
+# Next.js frontend is in travel-bee-nextjs/ directory and has its own .gitignore

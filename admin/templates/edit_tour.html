@@ -3,8 +3,6 @@
 <div class="container mt-4">
     <h1 class="mb-4">Edit Tour: {{ tour.title }}</h1>
     <form method="POST" action="{{ url_for('admin_blueprint.edit_tour', id=tour.id) }}" enctype="multipart/form-data">
-        {{ form.csrf_token }}
-        {{ form.hidden_tag() }}
         <div class="row">
             <div class="col-md-6">
                 <div class="mb-3">
@@ -87,7 +85,7 @@
         </div>
         <button type="button" id="add-day" class="btn btn-secondary mb-3">Add Another Day</button>
 
-        {{ form.submit_button(class="btn btn-primary") }}
+        {{ form.submit(class="btn btn-primary") }}
     </form>
 </div>
 {% endblock %}

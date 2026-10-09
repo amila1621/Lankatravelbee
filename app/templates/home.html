@@ -4,131 +4,129 @@
 {% block title %}Lanka Travel Bee - Explore Sri Lanka{% endblock %}
 
 {% block hero_background %}/static/images/hot_air_baloon_sri_lanka.webp{% endblock %}
-{% block hero_title %}Discover Sri Lanka<br><span class="smaller-text">Your Journey, Our Expertise</span>{% endblock %}
+{% block hero_title %}Discover Sri Lanka - Your Journey, Our Expertise{% endblock %}
 {% block hero_subtitle %}Embark on an unforgettable adventure with our premium car and driver hire services. From Colombo to the hidden gems of Sri Lanka, experience comfort, convenience, and local insights. <br> Let us be your guide to the wonders of this beautiful island.{% endblock %}
 {% block hero_cta_text %}Start Your Adventure{% endblock %}
-{% block hero_cta_secondary_text %}View Tour Packages{% endblock %}
-{% block hero_cta_secondary_url %}{{ url_for('main.tour_packages') }}{% endblock %}
+
+
+
 
 {% block content %}
 
-<!-- Enhanced Search Section -->
-<section class="search-section">
-    <div class="container">
-        <div class="search-container bg-white shadow rounded-xl p-4 position-relative" style="margin-top: -60px; z-index: 10;">
-            <form action="{{ url_for('main.filtered_tours') }}" method="GET" class="row g-3 align-items-end">
-                <div class="col-12 col-md-5">
-                    <label class="form-label small fw-medium">Destination</label>
-                    <div class="input-group">
-                        <span class="input-group-text bg-transparent border-end-0">
-                            <i class="fas fa-map-marker-alt text-muted"></i>
-                        </span>
-                        <input type="text" class="form-control border-start-0" placeholder="Where do you want to go?" name="search">
-                    </div>
+  <!-- Search Bar -->
+  <!-- <div class="mb-3">
+    <div class="input-group bg-light rounded-pill">
+        <span class="input-group-text bg-transparent border-0">
+            <i class="bi bi-search text-muted"></i>
+        </span>
+        <input type="text" class="form-control bg-transparent border-0" placeholder="Search tours and vehicles">
+    </div>
+</div>  -->
+
+<!-- <div class="container mt-n1">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="toolbar shadow bg-light rounded-pill mb-3 px-4 py-2 m-auto">
+                <div class="d-flex justify-content-center align-items-center">
+                  
+                       
+                        <button class="rounded-pill filter_btn"> Search Tour <span class="filter-icon"><i class="fa-solid fa-sliders"></i></span></button>
+                       
+                    <a href="{{ url_for('main.request_quote') }}" class="btn primary_btn rounded-pill px-3 ml-2">Request a Quote</a>
                 </div>
-                <div class="col-12 col-md-5">
-                    <label class="form-label small fw-medium">Duration</label>
-                    <select class="form-select" name="duration" id="durationFilterTop">
-                        <option value="">Select Duration</option>
-                        <option value="1-day">1 Day Tours</option>
-                        <option value="2-3">2-3 Days</option>
-                        <option value="4-7">4-7 Days</option>
-                        <option value="8-14">8-14 Days</option>
-                        <option value="15+">15+ Days</option>
-                    </select>
-                </div>
-                <div class="col-12 col-md-2">
-                    <button type="submit" class="btn primary_btn w-100 py-2">
-                        <i class="fas fa-search me-1"></i> Search Tours
-                    </button>
-                </div>
-            </form>
+            </div>
         </div>
     </div>
-</section>
+</div> -->
 
-<!-- Tour Categories Section - Redesigned with Card Images -->
-<section class="tour-categories py-5">
+<!-- Filter Modal -->
+
+
+<!--<section>
+    <div class="container mt-5">
+
+        <div class="row">
+           
+            <div class="col-md-6">
+                <div class="most-popular-tours">
+                 
+                    <h2 class="mb-4 moblie-title">Our Most Popular Destinations</h2>
+                   
+                   
+                  
+                </div>
+
+                <div class="intro-image"><img src="static/images/yala-sri-lanka.png" alt=""></div> 
+            </div>
+            <div class="col-md-6">
+               
+             <h2 class="h2-titels mt-4"> Discover Personalized Itineraries and Hidden Gems Across Sri Lanka with Our Expert Local Guides and Private Drivers. Let Us Craft Your Dream Journey Today!</h2>
+               <p class="mt-4 d-none d-md-block">At Lanka Travel Bee, we craft personalized journeys that showcase the stunning beauty and rich cultural heritage of Sri Lanka. Our local experts create tailor-made itineraries that allow you to explore hidden gems. <br> Our tours with private drivers are designed to give you the freedom to explore the island, whether you’re seeking adventure, relaxation, or cultural discovery. <br> Lanka Travel Bee ensures each trip is uniquely designed to match your passions and desires. Discover Sri Lanka like never before—your unforgettable journey starts with us.</p>
+     </div>
+        </div>
+       
+    </div>
+</section> -->
+
+
+<section class="tour-categories py-4">
     <div class="container">
-        <h2 class="p-2 mb-4"><span class="bbb_title">Tour Categories</span></h2>
-        <div class="row g-4">
+        <!-- Parent Categories Grid -->
+        
+        <!-- <h2 class=" p-2 moblie-title"><span class="bbb_title">Tour Categories</span></h2> -->
+        <div class="row g-3 mt-5 mb-5">
             {% for category in parent_categories %}
-            <div class="col-6 col-md-3">
-                <div class="category-card h-100">
-                    <div class="card h-100 border-0 shadow-sm overflow-hidden position-relative">
-                        <div class="category-image-overlay"></div>
-                        <!-- Try to match default height -->
-                        <img 
-                            src="{{ url_for('static', filename='uploads/' + category.image) if category.image else url_for('static', filename='images/default-category.jpg') }}" 
-                            class="card-img h-100" 
-                            alt="{{ category.name }}" 
-                            style="object-fit: cover; height: 240px;"
-                        >
-                        <div class="card-img-overlay d-flex flex-column justify-content-end text-white p-3">
-                            <h3 class="h5 fw-bold mb-2">{{ category.name }} Tours</h3>
-                            {% set total_tours = namespace(count=0) %}
-                            {% for subcategory in category.subcategories %}
-                                {% set total_tours.count = total_tours.count + subcategory.tour_count %}
-                            {% endfor %}
-                            <p class="small opacity-75 mb-2">{{ total_tours.count }} Tours Available</p>
-                            <a href="{{ url_for('main.tour_packages', category_slug=category.slug) }}" class="text-white small stretched-link">
-                                Explore More <i class="fas fa-arrow-right ms-1"></i>
-                            </a>
-                        </div>
+            <div class="col-6 col-md-4 col-lg-3">
+                <div class="category-card " data-category-id="{{ category.id }}">
+                    <div class="card border-0 shadow-sm m-0">
+                        <a href="{{ url_for('main.tour_packages', category_slug=category.slug) }}" 
+                        class="stretched-link"></a>
+                            <div class="card-body p-0 text-center d-flex justify-content-between align-items-center">
+                                <div class="tour-category-title-left px-3 py-1 text-light"> <h4 class="h6 mb-2 pt-2">{{ category.name }} Tours</h4></div>
+                                <div class="tour-category-title-right px-3 py-1 text-light"> {% set total_tours = namespace(count=0) %}
+                                    {% for subcategory in category.subcategories %}
+                                        {% set total_tours.count = total_tours.count + subcategory.tour_count %}
+                                    {% endfor %}
+                                    <p class="text-muted mb-0">{{ total_tours.count }} Tours</p></div>
+                               
+                               
+                              
+                            </div>
                     </div>
                 </div>
             </div>
             {% endfor %}
         </div>
-    </div>
-</section>
 
-<!-- Subcategories Section - Improved from Carousel to Grid -->
-<section class="subcategory-section py-5 bg-white">
-    <div class="container">
-        <div class="d-flex justify-content-between align-items-center mb-4">
-            <h2 class="mb-0"><span class="bbb_title">Popular Tours</span></h2>
-            <a href="{{ url_for('main.tour_packages') }}" class="text-primary text-decoration-none">
-                View All Tours <i class="fas fa-arrow-right ms-1"></i>
-            </a>
-        </div>
-        
-        <div class="row g-4">
+    
+       <!-- Sub Categories Carousel -->
+
+<h2 class=" p-2 moblie-title"><span class="bbb_title">Explore Bee Tours </span></h2>
+<div class="subcategory-carousel-container">
+    <div class="bbb_slider_container"> 
+        <div class="owl-carousel owl-theme subcategory-carousel">
             {% for category in parent_categories %}
                 {% for subcategory in category.subcategories %}
-                    {% if subcategory.tour_count > 0 and loop.index <= 3 %}
-                    <div class="col-md-4">
-                        <div class="card h-100 border border-light shadow-sm overflow-hidden">
-                            <div class="position-relative">
-                                {% if subcategory.image %}
-                                <img 
-                                    src="{{ url_for('static', filename='uploads/' + subcategory.image) }}" 
-                                    class="card-img-top" 
-                                    alt="{{ subcategory.name }}" 
-                                    style="height: 180px; object-fit: cover;"
-                                    onerror="this.src='{{ url_for('static', filename='images/default-category.jpg') }}'"
-                                >
-                                {% else %}
-                                <img 
-                                    src="{{ url_for('static', filename='images/default-category.jpg') }}" 
-                                    class="card-img-top" 
-                                    alt="{{ subcategory.name }}"
-                                    style="height: 180px; object-fit: cover;"
-                                >
-                                {% endif %}
-                                <div class="position-absolute top-0 start-0 m-3 px-3 py-1 bg-white rounded-pill small">
-                                    {{ category.name }}
-                                </div>
-                            </div>
-                            <div class="card-body p-4">
-                                <h3 class="fw-bold h5 mb-2">{{ subcategory.name }}</h3>
-                                <p class="text-muted mb-4">{% if subcategory.description %}{{ subcategory.description }}{% else %}Explore beautiful destinations and experiences{% endif %}</p>
-                                <div class="d-flex justify-content-between align-items-center">
-                                    <span class="small text-muted">{{ subcategory.tour_count }} tours available</span>
-                                    <a href="{{ url_for('main.tour_packages', category_slug=category.slug) }}" class="text-primary small text-decoration-none">
-                                        View Tours
-                                    </a>
-                                </div>
+                    {% if subcategory.tour_count > 0 %}
+                    <div class="item">
+                        <div class="card m-0 h-100 tour-card">
+                            <a href="{{ url_for('main.tour_packages', category_slug=category.slug) }}" 
+                                   class="stretched-link"></a>
+                            <div class="card-body p-0 d-flex justify-content-between">
+                                
+                                <div class="p-3"><h4 class="card-title h6 mb-1">{{ subcategory.name }}</h4>
+                                    <p class="card-text small text-muted mb-1">{{ subcategory.tour_count }} tours</p>
+                                    <small class="text-primary d-block">{{ category.name }}</small></div>
+                                    <div class="me-2 tour-image-box"> {% if subcategory.image %}
+                                        <img src="{{ url_for('static', filename='uploads/' + subcategory.image) }}" 
+                                             class="card-img-top" 
+                                             alt="{{ subcategory.name }}"
+                                             onerror="this.src='{{ url_for('static', filename='images/default-category.jpg') }}'"
+                                             style="height: 120px; object-fit: cover;">
+                                        {% endif %}</div>
+                                
+                                
+                               
                             </div>
                         </div>
                     </div>
@@ -136,459 +134,187 @@
                 {% endfor %}
             {% endfor %}
         </div>
+        <div class="bbb_slider_nav">
+            <div class="bbb_prev bbb_nav"><i class="fas fa-angle-left ml-auto"></i></div>
+            <div class="bbb_next bbb_nav"><i class="fas fa-angle-right ml-auto"></i></div>
+        </div>
+    </div>
+</div>
     </div>
 </section>
 
-<!-- Rent a Car with Driver Section - Redesigned -->
-<section class="rent-car py-5 bg-light">
+
+
+<!-- Rent a Car with Driver Section -->
+<section class="rent-car py-2">
     <div class="container">
-        <div class="d-flex justify-content-between align-items-center mb-4">
-            <h2 class="mb-0"><span class="bbb_title">Rent a Car with Driver</span></h2>
-            <a href="{{ url_for('main.car_rentals') }}" class="text-primary text-decoration-none">
-                View All Cars <i class="fas fa-arrow-right ms-1"></i>
-            </a>
+        <div class="row">
+            
+            <div class="col-lg-12 mt-3">
+                <h2 class=" p-2 moblie-title"><span class="bbb_title">Find your Rent a Car with Driver</span></h2>
+                <div class="bbb_slider_container">
+                    <div class="owl-carousel owl-theme bbb_slider">
+                        {% for car in cars %}
+                        <div class="item">
+                            {% include 'partials/car_card.html' %}
+                        </div>
+                        {% endfor %}
+                        
+                    </div>
+                    <div class="bbb_slider_nav">
+                        <div class="bbb_prev bbb_nav"><i class="fas fa-angle-left ml-auto"></i></div>
+                        <div class="bbb_next bbb_nav"><i class="fas fa-angle-right ml-auto"></i></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+
+<div class="container py-5">
+    <h2 class="mb-2 px-2 moblie-title">Explore Sri Lanka with Bee</h2>
+    
+    <div class="row">
+        <!-- Duration Filter Sidebar -->
+        <div class="col-md-12">
+            <div class="col-md-3">
+                <div class="duration-filter mb-4">
+                    <h5 class="filter-heading">Duration</h5>
+                    <select class="form-select" id="durationFilter" name="duration">
+                        <option value="">All Durations</option>
+                        <option value="1-day" {% if filters.duration == '1-day' %}selected{% endif %}>1 Day Tours</option>
+                        <option value="2-3" {% if filters.duration == '2-3' %}selected{% endif %}>2-3 Days</option>
+                        <option value="4-7" {% if filters.duration == '4-7' %}selected{% endif %}>4-7 Days</option>
+                        <option value="8-14" {% if filters.duration == '8-14' %}selected{% endif %}>8-14 Days</option>
+                        <option value="15+" {% if filters.duration == '15+' %}selected{% endif %}>15+ Days</option>
+                    </select>
+                </div>
+            </div>
+        
         </div>
         
-        <div class="row g-4">
-            {% for car in cars %}
-            {% if loop.index <= 3 %}
-            <div class="col-md-4">
-                <div class="card h-100 border border-light shadow-sm overflow-hidden">
-                    <div class="position-relative">
-                        {% if car.image %}
-                        <img 
-                            src="{{ url_for('static', filename='uploads/' + car.image) }}" 
-                            class="card-img-top" 
-                            alt="{{ car.name }}" 
-                            style="height: 180px; object-fit: cover;"
-                        >
-                        {% else %}
-                        <img 
-                            src="{{ url_for('static', filename='images/default-car.jpg') }}" 
-                            class="card-img-top" 
-                            alt="{{ car.name }}"
-                            style="height: 180px; object-fit: cover;"
-                        >
-                        {% endif %}
-                        <div class="position-absolute top-0 start-0 m-3 px-3 py-1 bg-primary text-white rounded-pill small">
-                            {{ car.category.value }}
-                        </div>
-                    </div>
-                    
-                    <div class="card-body p-4">
-                        <div class="d-flex justify-content-between align-items-start mb-3">
-                            <h3 class="fw-bold h5">{{ car.name }}</h3>
-                            <div class="d-flex align-items-center">
-                                <i class="fas fa-star text-warning"></i>
-                                <span class="ms-1 small fw-medium">4.8</span>
-                            </div>
-                        </div>
-                        
-                        <div class="row g-3 text-center mb-4">
-                            <div class="col-4">
-                                <i class="fas fa-users text-muted mb-1"></i>
-                                <p class="small text-muted mb-0">{{ car.capacity }} Seats</p>
-                            </div>
-                            <div class="col-4">
-                                <i class="fas fa-tachometer-alt text-muted mb-1"></i>
-                                <p class="small text-muted mb-0">
-                                    {% if car.has_ac %}AC{% else %}Non-AC{% endif %}
-                                </p>
-                            </div>
-                            <div class="col-4">
-                                <i class="fas fa-car text-muted mb-1"></i>
-                                <p class="small text-muted mb-0">{{ car.luggage_space or 'Standard' }}</p>
-                            </div>
-                        </div>
-
-                        <div class="d-flex justify-content-between align-items-center pt-3 border-top">
-                            <div>
-                                <span class="h4 fw-bold text-primary">${{ car.price_per_day }}</span>
-                                <span class="text-muted small">/day</span>
-                            </div>
-                            <a href="{{ url_for('main.request_quote', car_id=car.id) }}" class="btn primary_btn px-4">
-                                Book Now
-                            </a>
-                        </div>
-                    </div>
-                </div>
+        <!-- Tours Grid -->
+        <div class="col-md-12">
+            <div class="row gx-2" id="tourContainer">
+                {% for tour in initial_tours %}
+                    {% include 'partials/tour_card.html' %}
+                {% endfor %}
             </div>
-            {% endif %}
-            {% endfor %}
-        </div>
-    </div>
-</section>
 
-<!-- Explore Sri Lanka Section - Redesigned -->
-<section class="explore-sri-lanka py-5">
-    <div class="container">
-        <h2 class="mb-4"><span class="bbb_title">Explore Sri Lanka with Bee</span></h2>
-        <div class="row g-4">
-            <!-- Duration Filter Sidebar -->
-            <div class="col-lg-3">
-                <div class="card border-0 shadow-sm p-4 bg-light">
-                    <h5 class="fw-bold mb-3">Filters</h5>
-                    
-                    <div class="mb-3">
-                        <label class="form-label small fw-medium text-muted">Duration</label>
-                        <select class="form-select" id="durationFilter" name="duration">
-                            <option value="">All Durations</option>
-                            <option value="1-day" {% if filters.duration == '1-day' %}selected{% endif %}>1 Day Tours</option>
-                            <option value="2-3" {% if filters.duration == '2-3' %}selected{% endif %}>2-3 Days</option>
-                            <option value="4-7" {% if filters.duration == '4-7' %}selected{% endif %}>4-7 Days</option>
-                            <option value="8-14" {% if filters.duration == '8-14' %}selected{% endif %}>8-14 Days</option>
-                            <option value="15+" {% if filters.duration == '15+' %}selected{% endif %}>15+ Days</option>
-                        </select>
-                    </div>
-                    
-                    <div class="mb-3">
-                        <label class="form-label small fw-medium text-muted">Price Range</label>
-                        <div class="row g-2">
-                            <div class="col-6">
-                                <input type="number" class="form-control" placeholder="Min" name="min_price">
-                            </div>
-                            <div class="col-6">
-                                <input type="number" class="form-control" placeholder="Max" name="max_price">
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-            
-            <!-- Tours Grid -->
-            <div class="col-lg-9">
-                <div class="row g-4" id="tourContainer">
-                    {% for tour in initial_tours %}
-                    {% if loop.index <= 4 %}
-                    <div class="col-md-6">
-                        <div class="card h-100 border-0 shadow-sm overflow-hidden bg-light">
-                            <div class="position-relative">
-                                {% if tour.image %}
-                                <img 
-                                    src="{{ url_for('static', filename='uploads/' + tour.image) }}" 
-                                    class="card-img-top" 
-                                    alt="{{ tour.title }}" 
-                                    style="height: 200px; object-fit: cover;"
-                                >
-                                {% else %}
-                                <img 
-                                    src="{{ url_for('static', filename='images/default-tour.jpg') }}" 
-                                    class="card-img-top" 
-                                    alt="{{ tour.title }}"
-                                    style="height: 200px; object-fit: cover;"
-                                >
-                                {% endif %}
-                                <div class="position-absolute top-0 end-0 m-3 px-3 py-1 bg-white rounded-pill d-flex align-items-center shadow-sm">
-                                    <i class="fas fa-star text-warning me-1"></i>
-                                    <span class="small fw-medium">4.8</span>
-                                    <span class="small text-muted ms-1">(24)</span>
-                                </div>
-                            </div>
-                            
-                            <div class="card-body p-4">
-                                <h3 class="fw-bold h5 mb-3">{{ tour.title }}</h3>
-                                
-                                <div class="d-flex align-items-center gap-3 mb-4">
-                                    <div class="d-flex align-items-center text-muted">
-                                        <i class="far fa-calendar-alt me-1"></i>
-                                        <span class="small">{{ tour.duration }}</span>
-                                    </div>
-                                    <div class="d-flex align-items-center text-muted">
-                                        <i class="fas fa-map-marker-alt me-1"></i>
-                                        <span class="small">{{ tour.subcategory.name if tour.subcategory else 'Sri Lanka' }}</span>
-                                    </div>
-                                </div>
-
-                                <div class="d-flex justify-content-between align-items-center pt-3 border-top">
-                                    <div>
-                                        <span class="h4 fw-bold text-primary">${{ '299' }}</span>
-                                        <span class="text-muted small">/person</span>
-                                    </div>
-                                    <a href="{{ url_for('main.tour_detail', slug=tour.slug) }}" class="btn primary_btn px-4">
-                                        View Details
-                                    </a>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                    {% endif %}
-                    {% endfor %}
-                </div>
-
-                <div class="text-center mt-4">
-                    <button id="loadMoreBtn" class="btn primary_btn rounded-pill px-5 py-2">
-                        Load More Tours
-                    </button>
-                </div>
+            <div class="text-center mt-4">
+                <button id="loadMoreBtn" class="btn rounded-pill primary_btn">Load More</button>
             </div>
         </div>
     </div>
-</section>
-
-<!-- Why Sri Lanka Section - Improved Layout -->
-<section class="why-sri-lanka py-5 bg-white">
-    <div class="container">
-        <div class="row align-items-center g-5">
-            <div class="col-lg-8">
-                <h2 class="h2 fw-bold mb-4">Why <span class="text-primary">Sri Lanka?</span></h2>
-                <p class="text-muted mb-5">
-                    Sri Lanka offers a perfect mix of adventure and tranquility. From ancient temples and wild elephants to golden beaches and vibrant cities, Sri Lanka is rich in diversity. Discover misty mountains, tea plantations, and colorful festivals that showcase the unique culture. Sri Lanka is a dream destination with endless opportunities for relaxation and unforgettable experiences.
-                </p>
-
-                <h2 class="h2 fw-bold mb-4">Why <span class="text-primary">Lanka Travel Bee?</span></h2>
-                <p class="text-muted mb-4">
-                    At Lanka Travel Bee, our expert local knowledge and connections give you access to hidden gems and personalized itineraries. We manage every detail, from luxury stays to cultural experiences, ensuring a stress-free journey. Our trusted services, like car hire with drivers, let you explore Sri Lanka effortlessly. With a focus on quality and customization, we turn your trip into a memorable adventure.
-                </p>
-                
-                <a href="{{ url_for('main.about') }}" class="text-primary text-decoration-none">
-                    Learn More About Us <i class="fas fa-arrow-right ms-1"></i>
-                </a>
-            </div>
-            
-            <div class="col-lg-4">
-                <img 
-                    src="/static/images/sri-lanka-map-outline.png" 
-                    class="img-fluid rounded-circle shadow-lg" 
-                    alt="Sri Lanka Map"
-                >
-            </div>
-        </div>
-    </div>
-</section>
-
-<!-- Blog Section - Redesigned -->
-<section class="blog-section py-5 bg-light">
-    <div class="container">
-        <div class="d-flex justify-content-between align-items-center mb-4">
-            <h2 class="mb-0"><span class="bbb_title">Latest from Our Blog</span></h2>
-            <a href="{{ url_for('main.blog_list') }}" class="text-primary text-decoration-none">
-                View All Posts <i class="fas fa-arrow-right ms-1"></i>
-            </a>
-        </div>
-
-        <div class="row g-4">
-            {% for post in latest_blog_posts %}
-            <div class="col-md-4">
-                <div class="card h-100 border-0 shadow-sm overflow-hidden bg-light">
-                    {% if post.feature_image %}
-                    <img 
-                        src="{{ url_for('static', filename='uploads/' + post.feature_image) }}" 
-                        class="card-img-top" 
-                        alt="{{ post.title }}" 
-                        style="height: 180px; object-fit: cover;"
-                    >
-                    {% else %}
-                    <img 
-                        src="{{ url_for('static', filename='images/default-blog-image.jpg') }}" 
-                        class="card-img-top" 
-                        alt="{{ post.title }}"
-                        style="height: 180px; object-fit: cover;"
-                    >
-                    {% endif %}
-                    <div class="card-body p-4">
-                        <span class="text-muted small d-block mb-2">{{ post.created_at.strftime('%B %d, %Y') }}</span>
-                        <h3 class="fw-bold h5 mb-3">{{ post.title }}</h3>
-                        <p class="text-muted mb-4">{{ post.content|truncate(100) }}</p>
-                        <a href="{{ url_for('main.blog_detail', slug=post.slug) }}" class="text-primary text-decoration-none">
-                            Read More <i class="fas fa-arrow-right ms-1"></i>
-                        </a>
-                    </div>
-                </div>
-            </div>
-            {% endfor %}
-        </div>
-    </div>
-</section>
-
-<!-- Mobile Bottom CTA - Added -->
-<div class="d-md-none fixed-bottom bg-white border-top py-3 px-4 d-grid">
-    <a href="{{ url_for('main.request_quote') }}" class="btn primary_btn rounded-pill py-2 fw-bold">
-        Start Planning Your Trip
-    </a>
 </div>
 
-<!-- Add this script to handle load more functionality -->
-<script>
-document.addEventListener('DOMContentLoaded', function() {
-    // Duration filter synchronization
-    const durationFilterTop = document.getElementById('durationFilterTop');
-    const durationFilter = document.getElementById('durationFilter');
-    
-    if (durationFilterTop && durationFilter) {
-        durationFilterTop.addEventListener('change', function() {
-            durationFilter.value = this.value;
-        });
-        
-        durationFilter.addEventListener('change', function() {
-            durationFilterTop.value = this.value;
-            loadFilteredTours();
-        });
-    }
-    
-    // Initialize load more button
-    const loadMoreBtn = document.getElementById('loadMoreBtn');
-    if (loadMoreBtn) {
-        let page = 1;
-        loadMoreBtn.addEventListener('click', function() {
-            page++;
-            loadMoreTours(page);
-        });
-    }
-    
-    function loadMoreTours(page) {
-        const tourContainer = document.getElementById('tourContainer');
-        const duration = durationFilter.value;
-        
-        fetch(`/api/tours?page=${page}&per_page=4&duration=${duration}`)
-            .then(response => response.json())
-            .then(data => {
-                if (data.tours && data.tours.length > 0) {
-                    data.tours.forEach(tour => {
-                        const tourCard = createTourCard(tour);
-                        tourContainer.insertAdjacentHTML('beforeend', tourCard);
-                    });
-                    
-                    // Hide load more button if no more tours
-                    if (!data.has_next) {
-                        loadMoreBtn.style.display = 'none';
-                    }
-                } else {
-                    loadMoreBtn.style.display = 'none';
-                }
-            })
-            .catch(error => console.error('Error loading more tours:', error));
-    }
-    
-    function loadFilteredTours() {
-        const tourContainer = document.getElementById('tourContainer');
-        const duration = durationFilter.value;
-        
-        fetch(`/api/tours?page=1&per_page=4&duration=${duration}`)
-            .then(response => response.json())
-            .then(data => {
-                // Clear existing tours
-                tourContainer.innerHTML = '';
+
+
+
+
+<!-- Discover Sri Lanka Section -->
+<section class="discover-sl py-5">
+    <div class="container">
+        <div class="row justify-content-between">
+            <div class="col-md-7">
+                <h2>Why <span class="text-primary">Sri Lanka ? </span></h2>
+                <p>Sri Lanka offers a perfect mix of adventure and tranquility. From ancient temples and wild elephants to golden beaches and vibrant cities, Sri Lanka is rich in diversity. Discover misty mountains, tea plantations, and colorful festivals that showcase the unique culture. Sri Lanka is a dream destination with endless opportunities for relaxation and unforgettable experiences.</p>
+
+                <h2>Why <span class="text-primary">Lanka Travel Bee ? </span></h2>
+               <p>At Lanka Travel Bee, our expert local knowledge and connections give you access to hidden gems and personalized itineraries. We manage every detail, from luxury stays to cultural experiences, ensuring a stress-free journey. Our trusted services, like car hire with drivers, let you explore Sri Lanka effortlessly. With a focus on quality and customization, we turn your trip into a memorable adventure.</p>
+              
                 
-                if (data.tours && data.tours.length > 0) {
-                    data.tours.forEach(tour => {
-                        const tourCard = createTourCard(tour);
-                        tourContainer.insertAdjacentHTML('beforeend', tourCard);
-                    });
-                    
-                    // Show load more button if more tours exist
-                    loadMoreBtn.style.display = data.has_next ? 'block' : 'none';
-                } else {
-                    tourContainer.innerHTML = '<div class="col-12 text-center py-5"><p>No tours found matching your criteria.</p></div>';
-                    loadMoreBtn.style.display = 'none';
-                }
-            })
-            .catch(error => console.error('Error loading filtered tours:', error));
-    }
-    
-    function createTourCard(tour) {
-        return `
-        <div class="col-md-6">
-            <div class="card h-100 border-0 shadow-sm overflow-hidden bg-light">
-                <div class="position-relative">
-                    <img 
-                        src="${tour.image}" 
-                        class="card-img-top" 
-                        alt="${tour.title}" 
-                        style="height: 200px; object-fit: cover;"
-                        onerror="this.src='{{ url_for('static', filename='images/default-tour.jpg') }}'"
-                    >
-                    <div class="position-absolute top-0 end-0 m-3 px-3 py-1 bg-white rounded-pill d-flex align-items-center shadow-sm">
-                        <i class="fas fa-star text-warning me-1"></i>
-                        <span class="small fw-medium">4.8</span>
-                        <span class="small text-muted ms-1">(24)</span>
+                <a href="/about" class="btn btn-link">Read More</a>
+                
+            </div>
+            <div class="col-md-4">
+                <img src="/static/images/sri-lanka-map-outline.png" class="img-fluid rounded-pill" alt="Sri Lanka Landscape">
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<!-- Testimonials -->
+<!-- <section class="testimonials py-5">
+    <div class="container">
+        <h2 class="  mb-4">What Our Clients Say</h2>
+        <div class="row">
+            <div class="col-md-4 mb-3">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <blockquote class="blockquote">
+                            <p>This is a testimonial. It's a short quote or statement that represents the opinion of the person giving it.</p>
+                            <footer class="blockquote-footer">John Doe</footer>
+                        </blockquote>
                     </div>
                 </div>
-                
-                <div class="card-body p-4">
-                    <h3 class="fw-bold h5 mb-3">${tour.title}</h3>
-                    
-                    <div class="d-flex align-items-center gap-3 mb-4">
-                        <div class="d-flex align-items-center text-muted">
-                            <i class="far fa-calendar-alt me-1"></i>
-                            <span class="small">${tour.duration || '3 Days'}</span>
-                        </div>
-                        <div class="d-flex align-items-center text-muted">
-                            <i class="fas fa-map-marker-alt me-1"></i>
-                            <span class="small">${tour.subcategory || 'Sri Lanka'}</span>
-                        </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <blockquote class="blockquote">
+                            <p>This is a testimonial. It's a short quote or statement that represents the opinion of the person giving it.</p>
+                            <footer class="blockquote-footer">Jane Doe</footer>
+                        </blockquote>
                     </div>
-
-                    <div class="d-flex justify-content-between align-items-center pt-3 border-top">
-                        <div>
-                            <span class="h4 fw-bold text-primary">$299</span>
-                            <span class="text-muted small">/person</span>
-                        </div>
-                        <a href="${tour.url}" class="btn primary_btn px-4">
-                            View Details
-                        </a>
+                </div>
+            </div>
+            <div class="col-md-4 mb-3">
+                <div class="card h-100">
+                    <div class="card-body">
+                        <blockquote class="blockquote">
+                            <p>This is a testimonial. It's a short quote or statement that represents the opinion of the person giving it.</p>
+                            <footer class="blockquote-footer">John Smith</footer>
+                        </blockquote>
                     </div>
                 </div>
             </div>
         </div>
-        `;
-    }
-});
-</script>
+    </div>
+</section> -->
 
-<!-- Add this CSS to your stylesheet -->
-<style>
-/* Hero section improvements */
-.smaller-text {
-    font-size: 0.8em;
-}
 
-/* Category card styling */
-.category-card {
-    transition: transform 0.3s ease;
-}
-.category-card:hover {
-    transform: translateY(-5px);
-}
-.category-image-overlay {
-    position: absolute;
-    top: 0;
-    left: 0;
-    right: 0;
-    bottom: 0;
-    background: linear-gradient(to bottom, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.7) 100%);
-    z-index: 1;
-}
-.card-img-overlay {
-    z-index: 2;
-}
+<!-- Blog Section -->
+<section class="blog-section py-5 bg-light">
+    <div class="container">
+        <h2 class="  mb-4">Latest from Our Blog</h2>
+        <div class="row">
+           {% for post in latest_posts %}
+<div class="col-md-4 mb-4">
+    <div class="card h-100">
+        {% if post.feature_image %}
+            <img src="{{ url_for('static', filename='uploads/' + post.feature_image) }}" class="card-img-top" alt="{{ post.title }}">
+        {% else %}
+            <img src="{{ url_for('static', filename='images/default-blog-image.jpg') }}" class="card-img-top" alt="Default Image">
+        {% endif %}
+        <div class="card-body">
+            <h5 class="card-title">{{ post.title }}</h5>
+            <p class="card-text">{{ post.content|truncate(100) }}</p>
+            <a href="{{ url_for('main.blog_post', slug=post.slug) }}" class="btn primary_btn">Read More</a>
+        </div>
+    </div>
+</div>
+{% endfor %}
+        </div>
+        <div class="  mt-4">
+            <a href="{{ url_for('main.blog_list') }}" class="btn primary_btn">View All Posts</a>
+        </div>
+    </div>
+</section>
+    
 
-/* General improvements */
-.bbb_title {
-    position: relative;
-    display: inline-block;
-}
-.bbb_title:after {
-    content: '';
-    display: block;
-    width: 50%;
-    height: 3px;
-    background-color: var(--primary);
-    margin-top: 5px;
-}
 
-/* Mobile improvements */
-@media (max-width: 768px) {
-    .container {
-        padding-left: 20px;
-        padding-right: 20px;
-    }
-    .search-container {
-        margin-top: -30px;
-    }
-    .moblie-title {
-        font-size: 1.5rem;
-    }
-}
-</style>
+
+
+
+
+
 
 {% endblock %}
+
+
+
+

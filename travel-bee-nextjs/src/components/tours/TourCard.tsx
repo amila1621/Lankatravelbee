@@ -1,0 +1,86 @@
+import Link from 'next/link';
+import { motion } from 'framer-motion';
+import { getCategory, getBadgeColor, getPriceLevel, getDuration, getImageUrl } from '@/utils/tourHelpers';
+
+const TourCard = ({ tour, index = 0 }) => {
+  if (!tour) return null;
+  
+  const category = getCategory(tour.title);
+  const badgeColor = getBadgeColor(category);
+  const priceLevel = getPriceLevel(tour.title);
+  const duration = getDuration(tour.title, tour.duration || 'Tour');
+  
+  // Use the helper function to get the correct image URL
+  const imageUrl = getImageUrl(tour.image);
+
+  return (
+    <motion.div
+      initial={{ opacity: 0, y: 20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ delay: index * 0.1 }}
+      className="bg-white rounded-lg overflow-hidden shadow-lg transition-all duration-300 hover:-translate-y-2 hover:shadow-xl"
+    >
+      <div className="relative h-60 overflow-hidden">
+        <img
+          src={imageUrl || '/images/default_tour_image.jpg'}
+          alt={tour.title}
+          className="w-full h-full object-cover transition-transform duration-500 hover:scale-110"
+          onError={(e) => {
+            e.target.src = '/images/default_tour_image.jpg';
+          }}
+        />
+        <div className={`absolute top-4 right-4 py-1 px-3 rounded-full text-sm font-semibold shadow-md ${badgeColor}`}>
+          {duration}
+        </div>
+        <div className="absolute top-4 left-4 py-1 px-3 rounded-full text-sm font-semibold shadow-md bg-white text-gray-800">
+          {category}
+        </div>
+      </div>
+      
+      <div className="p-6">
+        <h3 className="text-xl font-bold text-gray-800 mb-2 line-clamp-2 min-h-[3.5rem]">{tour.title}</h3>
+        
+        <div className="flex items-center mb-3">
+          <div className="text-yellow-500 mr-1">
+            {Array(priceLevel).fill().map((_, i) => (
+              <span key={i} className="text-lg">$</span>
+            ))}
+            <span className="text-gray-300">
+              {Array(3 - priceLevel).fill().map((_, i) => (
+                <span key={i} className="text-lg">$</span>
+              ))}
+            </span>
+          </div>
+          <span className="ml-2 px-2 py-0.5 bg-gray-100 text-gray-600 text-xs rounded-full">
+            {priceLevel === 3 ? 'Premium' : priceLevel === 2 ? 'Standard' : 'Budget'}
+          </span>
+        </div>
+        
+        <p className="text-gray-600 mb-4 line-clamp-2 min-h-[3rem]">
+          {tour.description && tour.description.replace(/<\/?[^>]+(>|$)/g, "") || 'Explore the beauty of Sri Lanka with this amazing tour package.'}
+        </p>
+        
+        <div className="flex justify-between items-center">
+          <Link 
+            href={`/tour/${tour.slug}`}
+            className="text-lime-600 font-medium hover:text-lime-800 transition-colors flex items-center group"
+          >
+            View Details
+            <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 ml-1 transition-transform group-hover:translate-x-1" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 5l7 7-7 7" />
+            </svg>
+          </Link>
+          <Link
+            href="/request-quote"
+            className="bg-lime-600 hover:bg-lime-700 text-white text-sm font-medium px-4 py-2 rounded-full transition-colors flex items-center"
+          >
+            
+            Request a Free Quote
+          </Link>
+        </div>
+      </div>
+    </motion.div>
+  );
+};
+
+export default TourCard;

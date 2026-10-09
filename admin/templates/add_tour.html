@@ -2,8 +2,7 @@
 {% block content %}
 <div class="container mt-4">
     <h1 class="mb-4">Add New Tour</h1>
-    <form method="POST" enctype="multipart/form-data" id="tour-form">
-        {{ form.hidden_tag() }}
+    <form method="POST" action="{{ url_for('admin_blueprint.add_tour') }}" enctype="multipart/form-data" id="tour-form">
         <div class="row">
             <div class="col-md-6">
                 <div class="mb-3">
@@ -42,6 +41,11 @@
                     {{ form.description.label(class="form-label") }}
                     <div id="description-editor" class="quill-editor"></div>
                     {{ form.description(style="display: none;", class="quill-content") }}
+                </div>
+                <div class="mb-3">
+                    {{ form.itinerary.label(class="form-label") }} <span class="text-danger">*</span>
+                    <div id="itinerary-editor" class="quill-editor"></div>
+                    {{ form.itinerary(style="display: none;", class="quill-content") }}
                 </div>
                 <div class="mb-3">
                     {{ form.inclusions.label(class="form-label") }}
@@ -128,6 +132,7 @@
     document.addEventListener('DOMContentLoaded', function() {
         var editors = {
             'description': initQuillEditor('#description-editor', document.getElementById('description')),
+            'itinerary': initQuillEditor('#itinerary-editor', document.getElementById('itinerary')),
             'inclusions': initQuillEditor('#inclusions-editor', document.getElementById('inclusions')),
             'exclusions': initQuillEditor('#exclusions-editor', document.getElementById('exclusions')),
             'additional_info': initQuillEditor('#additional-info-editor', document.getElementById('additional_info'))
@@ -169,6 +174,7 @@
         document.getElementById('tour-form').addEventListener('submit', function(e) {
             e.preventDefault(); // Prevent the form from submitting immediately
 
+            // Update Quill editor content to hidden fields
             document.querySelectorAll('.quill-editor').forEach(function(editor) {
                 var content = editor.querySelector('.ql-editor').innerHTML;
                 var hiddenInput = editor.nextElementSibling;
@@ -177,8 +183,15 @@
                 }
             });
 
-            // Now submit the form
-            this.submit();
+            // Use a different approach to submit the form
+            setTimeout(function() {
+                var formElement = document.getElementById('tour-form');
+                var submitEvent = new Event('submit', {bubbles: false, cancelable: true});
+                formElement.dispatchEvent(submitEvent);
+                
+                // Use the native form submit instead of the element property
+                HTMLFormElement.prototype.submit.call(formElement);
+            }, 10);
         });
     });
 </script>

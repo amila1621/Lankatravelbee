@@ -1,4 +1,6 @@
-{% extends "admin_base.html" %} {% block content %}
+{% extends "admin_base.html" %} 
+{% block title %}Manage Blogs{% endblock %}
+{% block content %}
 <h1>Manage Blogs</h1>
 
 <a href="{{ url_for('admin_blueprint.add_blog') }}" class="btn btn-primary mb-3"
@@ -29,7 +31,7 @@
           method="POST"
           class="d-inline"
         >
-          <input type="hidden" name="csrf_token" value="{{ csrf_token() }}" />
+          {{ form.hidden_tag() if form else csrf_token() }}
           <button
             type="submit"
             class="btn btn-sm btn-danger"

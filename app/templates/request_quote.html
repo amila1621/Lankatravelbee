@@ -1,6 +1,6 @@
 {% extends "base.html" %}
-{% block title %}Request a Quote - LKgetaways{% endblock %}
-{% block description %}Request a personalized quote for your travel needs in Sri Lanka with LKgetaways.{% endblock %}
+{% block title %}Request a Quote - Lanka Travel Bee{% endblock %}
+{% block description %}Request a personalized quote for your travel needs in Sri Lanka with Lanka Travel Bee.{% endblock %}
 
 {% block inner_hero_background %}/static/images/request-quote-inner.avif{% endblock %}
 {% block inner_hero_title %}Request a Quote{% endblock %}
@@ -74,9 +74,9 @@
                                 {{ form.num_adults.label(class="form-label") }}
                                 {{ form.num_adults(class="form-control", type="number", min="1") }}
                             </div>
-                            <div class="col-md-6">
+                           <div class="col-md-6">
                                 {{ form.num_children.label(class="form-label") }}
-                                {{ form.num_children(class="form-control", type="number", min="0") }}
+                                {{ form.num_children(class="form-control", type="number", min="0", value="0") }}
                             </div>
                         </div>
                         <div class="row g-2 mt-2">

@@ -2,7 +2,7 @@ from flask_wtf import FlaskForm
 from flask_wtf.file import FileField, FileAllowed
 from wtforms import StringField, TextAreaField, PasswordField, IntegerField, FloatField, SubmitField, BooleanField, SelectField, FieldList, FormField
 from wtforms.validators import DataRequired, NumberRange, Optional, Length, ValidationError
-from app.models import VehicleCategory, TourParentCategory, TourSubCategory, TourDay
+from app.models import VehicleCategory, TourParentCategory, TourSubCategory, TourDay, SpecialExcursion
 import re
 import logging
 
@@ -44,7 +44,7 @@ class TourForm(FlaskForm):
     subcategory = SelectField('Tour Subcategory', coerce=int, validators=[DataRequired()])
     duration = StringField('Duration', validators=[DataRequired(), Length(max=50)])
     tour_days = FieldList(FormField(TourDayForm), min_entries=1)
-    submit_button = SubmitField('Submit Tour') 
+    submit = SubmitField('Submit Tour')
 
     def __init__(self, *args, **kwargs):
         super(TourForm, self).__init__(*args, **kwargs)
@@ -54,7 +54,7 @@ class TourForm(FlaskForm):
     def populate_obj(self, obj):
         logger.info(f"Starting to populate Tour object: {obj}")
         for name, field in self._fields.items():
-            if name not in ['parent_category', 'subcategory', 'tour_days', 'submit_button', 'image']:
+            if name not in ['parent_category', 'subcategory', 'tour_days', 'submit', 'image']:
                 try:
                     logger.debug(f"Populating field: {name}")
                     if isinstance(field.data, str):
@@ -127,3 +127,32 @@ class BlogForm(FlaskForm):
     meta_description = StringField('Meta Description', validators=[Length(max=160)])
     meta_keywords = StringField('Meta Keywords', validators=[Length(max=200)])
     submit = SubmitField('Submit Blog Post')
+
+class SpecialExcursionForm(FlaskForm):
+    class Meta:
+        csrf = False  # Disable CSRF for this form
+        
+    title = StringField('Excursion Title', validators=[DataRequired(), Length(max=200)])
+    subtitle = StringField('Excursion Subtitle', validators=[Optional(), Length(max=300)])
+    description = TextAreaField('Description', validators=[Optional()])
+    itinerary = TextAreaField('Itinerary', validators=[Optional()])
+    price = FloatField('Price', validators=[Optional(), NumberRange(min=0)])
+    duration = StringField('Duration', validators=[Optional(), Length(max=50)])
+    max_participants = IntegerField('Maximum Participants', validators=[Optional(), NumberRange(min=1)])
+    location = StringField('Location', validators=[Optional(), Length(max=100)])
+    meeting_point = StringField('Meeting Point', validators=[Optional(), Length(max=100)])
+    inclusions = TextAreaField('Inclusions', validators=[Optional()])
+    exclusions = TextAreaField('Exclusions', validators=[Optional()])
+    additional_info = TextAreaField('Additional Information', validators=[Optional()])
+    additional_info_title = StringField('Additional Info Title', validators=[Optional(), Length(max=200)])
+    cta_title = StringField('Call to Action Title', validators=[Optional(), Length(max=200)])
+    cta_description = TextAreaField('Call to Action Description', validators=[Optional()])
+    image = FileField('Excursion Image', validators=[FileAllowed(['jpg', 'png', 'jpeg', 'avif', 'webp'], 'Images only!')])
+    is_active = BooleanField('Active', default=True)
+    tour_id = SelectField('Related Tour (Optional)', coerce=lambda x: int(x) if x and x != '0' else None, validators=[Optional()])
+    
+    def __init__(self, *args, **kwargs):
+        super(SpecialExcursionForm, self).__init__(*args, **kwargs)
+        from app.models import Tour
+        # Add a blank option as first choice
+        self.tour_id.choices = [('', '-- None --')] + [(str(t.id), t.title) for t in Tour.query.order_by('title')]

@@ -4,7 +4,7 @@ from app.extensions import db
 from app.models import User
 import logging
 
-logging.basicConfig(filename='/home/itinysaq/lkgetaways.com/commands.log', level=logging.DEBUG)
+logging.basicConfig(filename='/home/itinysaq/lankatravelbee.com/commands.log', level=logging.DEBUG)
 logger = logging.getLogger(__name__)
 
 @click.command('create-admin')
